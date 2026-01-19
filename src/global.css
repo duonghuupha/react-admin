@@ -1,0 +1,56 @@
+* {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+}
+
+.user-info {
+    cursor: pointer;
+}
+
+.username {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+/* Hover dropdown for navbar user */
+.user-dropdown:hover>.dropdown-menu {
+    display: block;
+    margin-top: 0;
+}
+
+/* Tránh bị mất focus khi rê chuột */
+.user-dropdown>.dropdown-toggle::after {
+    margin-left: 6px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    top: 56px;
+    /* chiều cao navbar */
+    left: 0;
+    width: 200px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* CONTENT */
+.content {
+    margin-top: 56px;
+    margin-left: 240px;
+    padding: 20px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+}
+
+/* MENU */
+.sidebar .nav-link {
+    color: #333;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #f1f1f1;
+}
