@@ -1,49 +1,55 @@
-function Sidebar() {
-    return (
-        <aside className="sidebar bg-light border-end position-fixed">
-            <ul className="nav flex-column pt-3">
-                <li className="nav-item">
-                    <a className="nav-link d-flex align-items-center" data-bs-toggle="collapse" href="#menuDashboard" role="button">
-                        <i className="bi bi-speedometer2 me-2"></i>
-                        Dashboard
-                        <i className="bi bi-chevron-down ms-auto"></i>
-                    </a>
-                    <div className="collapse show" id="menuDashboard">
-                        <ul className="nav flex-column ms-3">
-                            <li className="nav-item">
-                                <a className="nav-link" href="#">Tổng quan</a>
-                            </li>
-                            <li className="nav-item">
-                                <a className="nav-link" href="#">Thống kê</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-                {/* System */}
-                <li className="nav-item">
-                    <a
-                        className="nav-link d-flex align-items-center"
-                        data-bs-toggle="collapse"
-                        href="#menuSystem"
-                        role="button"
-                    >
-                        <i className="bi bi-gear me-2"></i>
-                        Hệ thống
-                        <i className="bi bi-chevron-down ms-auto"></i>
-                    </a>
+import { useState } from "react";
+import sidebarMenu from '../data/sidebarMenu'
 
-                    <div className="collapse" id="menuSystem">
-                        <ul className="nav flex-column ms-3">
-                            <li className="nav-item">
-                                <a className="nav-link" href="#">Người dùng</a>
-                            </li>
-                            <li className="nav-item">
-                                <a className="nav-link" href="#">Phân quyền</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
+function Sidebar({ isOpen }) {
+
+    const [openIndex, setOpenIndex] = useState(null)
+    const [activeKey, setActiveKey] = useState(null)
+
+    const toggleMenu = (index) => {
+            setOpenIndex(openIndex == index ? null : index)
+    }
+
+    return (
+        <aside className={`sidebar-fixed ${isOpen ? 'open' : ''}`}>
+            <nav className="sidebar-menu">
+                {sidebarMenu.map((menu, index) => {
+                    const isOpenMenu = openIndex === index
+                    const isActiveMenu = menu.children.some(
+                        c => c.key === activeKey
+                    )
+
+                    return (
+                        <div key={menu.key} className={`menu-item ${isActiveMenu ? 'active' : ''} ${isOpenMenu ? 'open' : ''}`}>
+                            <div className="menu-title" onClick={() => toggleMenu(index)}>
+                                <span className="menu-left">
+                                    <span className="menu-icon">
+                                        <i className={`bi ${menu.icon}`}></i>
+                                    </span>
+                                    {menu.title}
+                                </span>
+                                <span className={`menu-arrow ${isOpenMenu ? 'open' : ''}`}>
+                                    <i className="bi bi-chevron-right"></i>
+                                </span>
+                            </div>
+
+                            {isOpenMenu && (
+                                <div className="submenu">
+                                    {menu.children.map(child => (
+                                        <div
+                                            key={child.key}
+                                            className={`submenu-item ${activeKey === child.key ? 'active' : ''}`}
+                                            onClick={() => setActiveKey(child.key)}
+                                        >
+                                            {child.title}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )
+                })}
+            </nav>
         </aside>
     );
 }
