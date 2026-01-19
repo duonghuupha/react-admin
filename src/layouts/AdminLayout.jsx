@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
 import Footer from '../components/Footer'
+import Breadcrumb from '../components/Breadcrumb';
 
 function AdminLayout({children}){
     const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -16,6 +17,7 @@ function AdminLayout({children}){
             )}
 
             <main className='content'>
+                <Breadcrumb/>
                 {children}
             </main>
 

@@ -13,8 +13,8 @@ const sidebarMenu = [
 		title: 'User Management',
 		icon: 'bi-people',
 		children: [
-			{ key: 'user-list', title: 'Users' },
-			{ key: 'roles', title: 'Roles' }
+			{ key: 'user-list', title: 'Users', path: '/users' },
+			{ key: 'roles', title: 'Roles', path: '/roles' }
 		]
 	},
 	{
