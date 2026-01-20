@@ -17,8 +17,8 @@ body {
     --breadcrumb-height: 40px;
 }
 
-@media (max-width: 991px){
-    :root{
+@media (max-width: 991px) {
+    :root {
         --navbar-height: 96px;
     }
 }
@@ -79,10 +79,11 @@ body {
 
 /* USER */
 .navbar-user {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    max-width: 180px;
+    gap: 6px;
+    cursor: pointer;
 }
 
 .navbar-avatar {
@@ -93,11 +94,82 @@ body {
 }
 
 .navbar-username {
+    max-width: 140px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
+.navbar-notify {
+    position: relative;
+}
+
+.notify-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+.dropdown-menu-custom {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 220px;
+    background: var(--bg-content);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all .2s ease;
+    z-index: 2000;
+}
+
+.dropdown-hover:hover .dropdown-menu-custom {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu-custom.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    color: var(--text-main);
+}
+
+.dropdown-item:hover {
+    background: rgba(0, 0, 0, .05);
+}
+
+/* Notify list */
+.notify-dropdown {
+    width: 300px;
+}
+
+.notify-list {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.notify-item {
+    padding: 8px 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
 
 /* SIDEBAR */
 .sidebar-fixed {
@@ -224,7 +296,7 @@ body {
     left: 0;
     right: 0;
     height: var(--footer-height);
-    
+
     border-top: 1px solid #ddd;
     display: flex;
     align-items: center;
