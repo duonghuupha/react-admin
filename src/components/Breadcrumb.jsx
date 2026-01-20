@@ -13,6 +13,7 @@ function Breadcrumb(){
                 parent == menu.title;
                 child = item.title;
             }
+            console.log(parent);
         });
     });
 
