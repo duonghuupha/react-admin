@@ -1,3 +1,5 @@
+import ThemeToggle from './ThemeToggle';
+
 function Navbar({onToggleSidebar}){
     const username = "Nguyen Van Ten Rat La Dai De Test Ellipsis"
     return (
@@ -19,6 +21,7 @@ function Navbar({onToggleSidebar}){
                 </div>
 
                 <div className="navbar-right">
+                    <ThemeToggle/>
                     <button className="navbar-icon">
                         <i className="bi bi-bell"></i>
                     </button>

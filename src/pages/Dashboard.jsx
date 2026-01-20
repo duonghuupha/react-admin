@@ -1,11 +1,9 @@
 function Dashboard(){
     return (
         <>
-            <div className="content-body">
-                {Array.from({ length: 50 }).map((_, i) => (
-                <p key={i}>Nội dung dòng {i + 1}</p>
-                ))}
-            </div>
+            {Array.from({ length: 50 }).map((_, i) => (
+            <p key={i}>Nội dung dòng {i + 1}</p>
+            ))}
         </>
     );
 }

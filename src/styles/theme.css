@@ -1,0 +1,99 @@
+:root {
+    --bg-main: #f8f9fa;
+    --bg-sidebar: #e9ecef;
+    --bg-navbar: #f8f9fa;
+    --bg-content: #ffffff;
+    --bg-footer: #f8f9fa;
+    --text-main: #212529;
+    --border-color: #dee2e6;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --text-active: #0d6efd;
+    --color-border: #ddd;
+    --bg-menu-hover: #dee2e6;
+    --bg-menu-active: #ced4da;
+    --bg-submenu: #f1f3f5;
+    --bg-submenu-active: #adb5db;
+    --bg-submenu-hover: #e9ecef;
+}
+
+[data-theme="dark"] {
+    --bg-main: #121212;
+    --bg-sidebar: #1e1e1e;
+    --bg-navbar: #1e1e1e;
+    --bg-content: #181818;
+    --text-main: #f1f1f1;
+    --border-color: #333;
+    --text-main: #e9ecef;
+    --text-muted: #adb5bd;
+    --text-active: #4dabf7;
+    --color-border: #333;
+    --bg-menu-hover: #333;
+    --bg-menu-active: #333;
+    --bg-submenu: #333;
+    --bg-submenu-active: #685555;
+    --bg-submenu-hover: #807f7f
+}
+
+/* ÁP DỤNG */
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.navbar-fixed {
+    background: var(--bg-navbar);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.navbar-icon{
+    color: var(--text-main);
+}
+
+.sidebar-fixed {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.menu-title:hover{
+    background: var(--bg-menu-hover);
+}
+
+.menu-item.active>.menu-title {
+    background: var(--bg-menu-active);
+}
+
+.menu-icon i {
+    color: var(--text-main);
+}
+
+.submenu{
+    background: var(--bg-submenu);
+}
+
+.submenu-item:hover{
+    background: var(--bg-submenu-hover);
+}
+
+.submenu-item.active {
+    background: var(--bg-submenu-active);
+}
+
+.content {
+    background: var(--bg-content);
+    color: var(--text-main);
+}
+
+.breadcrumb-fixed {
+    color: var(--text-main);
+    background: var(--bg-navbar);
+    border-bottom: 1px solid var(--color-border)
+}
+
+.footer-fixed {
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-navbar);
+    color: var(--text-main);
+}

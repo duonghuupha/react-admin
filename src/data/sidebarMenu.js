@@ -11,10 +11,11 @@ const sidebarMenu = [
 	{
 		key: 'users',
 		title: 'User Management',
-		icon: 'bi-people',
+		icon: 'bi-people',	
+		roles: ["admin"],
 		children: [
-			{ key: 'user-list', title: 'Users', path: '/users' },
-			{ key: 'roles', title: 'Roles', path: '/roles' }
+			{ key: 'user-list', title: 'Users', path: '/users', roles: ["admin", "manager"]},
+			{ key: 'roles', title: 'Roles', path: '/roles', roles: ["admin"]}
 		]
 	},
 	{

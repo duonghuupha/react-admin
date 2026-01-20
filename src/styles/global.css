@@ -17,6 +17,12 @@ body {
     --breadcrumb-height: 40px;
 }
 
+@media (max-width: 991px){
+    :root{
+        --navbar-height: 96px;
+    }
+}
+
 /* NAVBAR */
 .navbar-fixed {
     position: fixed;
@@ -173,6 +179,15 @@ body {
     transform: rotate(90deg);
 }
 
+.menu-item.active>.menu-title {
+    background: #ced4da;
+}
+
+.submenu-item.active {
+    background: #adb5db;
+    font-weight: 500;
+}
+
 /* SUB MENU */
 @keyframes submenuFadeSlide {
     from {
@@ -209,7 +224,7 @@ body {
     left: 0;
     right: 0;
     height: var(--footer-height);
-    background: #f8f9fa;
+    
     border-top: 1px solid #ddd;
     display: flex;
     align-items: center;
@@ -233,13 +248,15 @@ body {
 .breadcrumb-fixed {
     position: sticky;
     top: 0;
+    /* QUAN TRỌNG */
     height: var(--breadcrumb-height);
     background: #f1f3f5;
     border-bottom: 1px solid #ddd;
     display: flex;
     align-items: center;
     padding: 0 16px;
-    z-index: 10;
+    z-index: 1020;
+    /* cao hơn content, thấp hơn navbar */
 }
 
 /* CONTENT BODY */

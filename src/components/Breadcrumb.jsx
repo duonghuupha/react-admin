@@ -10,10 +10,9 @@ function Breadcrumb(){
     sidebarMenu.forEach((menu) => {
         menu.children.forEach((item) => {
             if(item.path === pathname){
-                parent == menu.title;
+                parent = menu.title;
                 child = item.title;
             }
-            console.log(parent);
         });
     });
 

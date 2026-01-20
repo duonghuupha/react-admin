@@ -3,19 +3,31 @@ import { useLocation, useNavigate } from "react-router-dom";
 import sidebarMenu from '../data/sidebarMenu'
 
 
-function Sidebar({ isOpen }) {
+function Sidebar({ isOpen, onItemClick }) {
 
     const [openIndex, setOpenIndex] = useState(null)
     const [activeKey, setActiveKey] = useState(null)
     const location = useLocation()
     const navigate = useNavigate()
+    const userRole = "admin"
+
+    const filteredMenu = sidebarMenu
+        .filter(menu => {
+            return !menu.roles || menu.roles.includes(userRole);
+        })
+        .map(menu => ({
+            ...menu,
+            children: menu.children.filter(child => {
+                return !child.roles || child.roles.includes(userRole);
+            })
+        }));
 
     const toggleMenu = (index) => {
             setOpenIndex(openIndex == index ? null : index)
     }
 
     useEffect(() => {
-        sidebarMenu.forEach((menu, index) => {
+        filteredMenu.forEach((menu, index) => {
             menu.children.forEach(child => {
                 if(child.path === location.pathname){
                     setOpenIndex(index)
@@ -27,7 +39,7 @@ function Sidebar({ isOpen }) {
     return (
         <aside className={`sidebar-fixed ${isOpen ? 'open' : ''}`}>
             <nav className="sidebar-menu">
-                {sidebarMenu.map((menu, index) => {
+                {filteredMenu.map((menu, index) => {
                     const isOpenMenu = openIndex === index
 
                     const isActiveMenu = menu.children.some(
@@ -53,7 +65,14 @@ function Sidebar({ isOpen }) {
                                     {menu.children.map((child) => {
                                         const isActive = child.path === location.pathname
                                         return (
-                                            <div key = {child.key} className={`submenu-item ${isActive ? "active" : ""}`} onClick={() => navigate(child.path)}>
+                                            <div 
+                                                key = {child.key} 
+                                                className={`submenu-item ${isActive ? "active" : ""}`} 
+                                                onClick={() => {
+                                                    navigate(child.path);
+                                                    onItemClick && onItemClick();
+                                                }}
+                                            >
                                                 {child.title}
                                             </div>
                                         );
