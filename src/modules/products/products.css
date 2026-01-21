@@ -1,0 +1,190 @@
+/* ===============================
+   MODULE LAYOUT
+   =============================== */
+
+.module-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+.module-header {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+.module-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* ===== SEARCH / ACTION ===== */
+.module-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.module-actions input {
+    height: 36px;
+    min-width: 240px;
+    padding: 0 12px;
+    border: 1px solid #dcdfe3;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.module-actions input:focus {
+    outline: none;
+    border-color: #3c8dbc; /* AdminLTE blue */
+}
+
+.btn-primary {
+    height: 36px;
+    padding: 0 14px;
+    background: #3c8dbc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #367fa9;
+}
+
+/* ===== TABLE ZONE ===== */
+.module-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #dcdfe3;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* HEADER & FOOTER FIX */
+.table-header,
+.table-footer {
+    flex-shrink: 0;
+    background: #f4f6f9;
+}
+
+.table-footer {
+    padding: 8px 12px;
+    border-top: 1px solid #dcdfe3;
+}
+
+/* ===== TABLE BODY SCROLL ===== */
+.table-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* TABLE BASIC */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+/* FIX THEAD */
+.table-header th {
+    position: sticky;
+    top: 0;
+    background: #f4f6f9;
+    z-index: 2;
+}
+
+/* ===== TABLE ACTION BUTTON ===== */
+.table-body button {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.table-body button:first-child {
+    background: #00a65a;
+    color: #fff;
+    margin-right: 6px;
+}
+
+.table-body button:last-child {
+    background: #dd4b39;
+    color: #fff;
+}
+
+.table-body button:hover {
+    opacity: 0.9;
+}
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid #dcdfe3;
+    background: #f9fafc;
+}
+
+.pagination-center {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+    font-size:13px;
+}
+
+.pagination-right {
+    font-size: 13px;
+    color: #555;
+}
+
+.table-header {
+    background: #ecf0f5;
+    border-bottom: 1px solid #d2d6de;
+}
+
+.table-header th {
+    font-weight: 600;
+    color: #333;
+}
+
+/* ===== FOOTER ===== */
+.table-footer {
+    background: #ecf0f5;
+}
+
+@media (max-width: 768px) {
+    .module-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .module-actions input,
+    .btn-primary {
+        width: 100%;
+    }
+
+    .module-table {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    .table-footer {
+        font-size: 12px;
+    }
+}
