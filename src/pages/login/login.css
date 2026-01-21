@@ -1,0 +1,134 @@
+/* ===== LOGIN PAGE ===== */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e9efff, #f4f6f9);
+    display: flex;
+    justify-content: center;
+    padding-top: 120px;
+}
+
+.login-box {
+    width: 360px;
+}
+
+/* ===== LOGO ===== */
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.4);
+}
+
+.logo-text {
+    font-size: 26px;
+    font-weight: 300;
+    color: #333;
+}
+
+.logo-bold {
+    font-weight: 600;
+}
+
+/* ===== CARD ===== */
+.login-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border-top: 4px solid #0d6efd;
+}
+
+.login-title {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* ===== ERROR ===== */
+.login-error {
+    background: #f8d7da;
+    color: #842029;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* ===== FORM ===== */
+.form-group {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 38px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #0d6efd;
+}
+
+.form-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #adb5bd;
+    font-size: 16px;
+}
+
+/* ===== BUTTON ===== */
+.btn-login {
+    width: 100%;
+    height: 42px;
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.4);
+}
+
+.btn-login:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px){
+    .login-page{
+        padding-top:60px;
+    }
+
+    .login-box{
+        width:100%;
+        max-width: 340px;
+        padding:0 12px;
+    }
+}
