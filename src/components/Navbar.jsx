@@ -25,7 +25,7 @@ function Navbar({onToggleSidebar}){
                 <div className="navbar-right">
                     <ThemeToggle/>
 
-                    <div className="navbr-notify" onClick={() => setNotifyOpen(!notifyOpen)}>
+                    <div className="navbar-notify" onClick={() => setNotifyOpen(!notifyOpen)}>
                         <button className="navbar-icon">
                             <i className="bi bi-bell"></i>
                             <span className="notify-badge">3</span>
