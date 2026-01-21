@@ -1,9 +1,23 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
 
 function Navbar({onToggleSidebar}){
     const username = "Nguyen Van Ten Rat La Dai De Test Ellipsis"
     const [notifyOpen, setNotifyOpen] = useState(false);
+    const notifyRef = useRef(false);
+
+    useEffect(() => {
+        function handleClickOutside(event){
+            if(notifyRef.current && !notifyRef.current.contains(event.target)){
+                setNotifyOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
     return (
         <header className="navbar-fixed">
             <div className="navbar-inner">
@@ -25,7 +39,7 @@ function Navbar({onToggleSidebar}){
                 <div className="navbar-right">
                     <ThemeToggle/>
 
-                    <div className="navbar-notify" onClick={() => setNotifyOpen(!notifyOpen)}>
+                    <div className="navbar-notify" onClick={() => setNotifyOpen(!notifyOpen)} ref={notifyRef}>
                         <button className="navbar-icon">
                             <i className="bi bi-bell"></i>
                             <span className="notify-badge">3</span>
