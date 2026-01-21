@@ -1,0 +1,258 @@
+/* =========================
+   DASHBOARD MODULE
+   ========================= */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ===== STAT CARDS ===== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom:24px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: var(--card-bg, #ffffff);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: rgba(13, 110, 253, 0.1); /* primary nhạt */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--primary-color, #0d6efd);
+    margin-right: 12px;
+}
+
+.stat-title {
+    font-size: 13px;
+    color: var(--text-muted, #6c757d);
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-color, #212529);
+}
+
+/* =========================
+   STAT CARD TYPOGRAPHY
+   ========================= */
+
+.stat-card {
+    min-height: 110px;
+    padding: 20px 24px;
+}
+
+.stat-card .stat-title {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.stat-card .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 6px;
+    line-height: 1.2;
+}
+
+/* Icon to hơn */
+.stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+
+/* ===== CONTENT ===== */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ===== BOX (table / chart) ===== */
+
+.dashboard-box {
+    background: var(--card-bg, #ffffff);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-box {
+    border: 1px solid #e3e6ea;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Header có nền */
+.dashboard-box-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    background: #0B5CD3;
+    border-bottom: 1px solid #e3e6ea;
+}
+
+
+.dashboard-box-header {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+/* ===== TABLE TWEAK ===== */
+
+.dashboard-box .table {
+    margin-bottom: 0;
+}
+
+.dashboard-box .table th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted, #6c757d);
+    border-bottom: 1px solid #dee2e6;
+}
+
+.dashboard-box .table td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.dashboard-box.orders-box{
+    min-height: 320px;
+}
+
+.orders-box .dashboard-box-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.orders-box .dashboard-box-header span{
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 14px;
+}
+
+.dashboard-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* =========================
+   STAT CARD COLOR VARIANTS
+   ========================= */
+
+.stat-card {
+    color: #fff;
+}
+
+.stat-card.primary {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+}
+
+.stat-card.success {
+    background: linear-gradient(135deg, #198754, #146c43);
+}
+
+.stat-card.warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #212529;
+}
+
+.stat-card.danger {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+}
+
+.stat-card .stat-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+}
+
+.stat-card .stat-title {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.stat-card.warning .stat-title {
+    color: #212529;
+}
+
+.stat-card .stat-value {
+    color: inherit;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 992px){
+    .dashboard-content{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}

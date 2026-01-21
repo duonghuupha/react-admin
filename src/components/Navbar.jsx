@@ -1,10 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
+import { useAuth } from "../auth/AuthContext";
+import { Navigate, replace, useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 
 function Navbar({onToggleSidebar}){
     const username = "Nguyen Van Ten Rat La Dai De Test Ellipsis"
     const [notifyOpen, setNotifyOpen] = useState(false);
     const notifyRef = useRef(false);
+    const {logout} = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         function handleClickOutside(event){
@@ -17,6 +21,11 @@ function Navbar({onToggleSidebar}){
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
+
+    const handleLogout = () => {
+        logout();
+        navigate("/login", {replace: true});
+    }
 
     return (
         <header className="navbar-fixed">
@@ -37,7 +46,7 @@ function Navbar({onToggleSidebar}){
                 </div>
 
                 <div className="navbar-right">
-                    <ThemeToggle/>
+                    {/*<ThemeToggle/>*/}
 
                     <div className="navbar-notify" onClick={() => setNotifyOpen(!notifyOpen)} ref={notifyRef}>
                         <button className="navbar-icon">
@@ -86,7 +95,7 @@ function Navbar({onToggleSidebar}){
                                 Cài đặt
                             </a>
                             <div className="dropdown-divider"></div>
-                            <button className="dropdown-item text-danger">
+                            <button className="dropdown-item text-danger" onClick={handleLogout}>
                                 <i className="bi bi-box-arrow-right me-2"></i>
                                 Đăng xuất
                             </button>

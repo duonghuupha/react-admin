@@ -1,27 +1,16 @@
-import { Navigate, useLocation } from "react-router-dom";
-import sidebarMenu from '../data/sidebarMenu';
+import { Navigate, useLocation, Outlet } from "react-router-dom";
+import {useAuth} from "./AuthContext";
 
 function RequireRole({children}){
     const location = useLocation();
-    const userRole = 'admin';
-
-    let allow = false;
-
-    sidebarMenu.forEach(menu => {
-        menu.children.forEach(child => {
-            if(child.path === location.pathname){
-                if(!child.roles || child.roles.includes(userRole)){
-                    allow = true;
-                }
-            }
-        });
-    });
-
-    if(!allow){
-        return <Navigate to="/403" replace />;
+    const {user} = useAuth();
+    
+    console.log("RequireRole render, user =", user);
+    if(!user){
+        return <Navigate to="/login" state={{ from: location }} replace/>
     }
 
-    return children;
+    return <Outlet/>;
 }
 
 export default RequireRole

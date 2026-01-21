@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
             localStorage.setItem("token", "mock-token");
             localStorage.setItem("user", JSON.stringify(userData));
             setUser(userData);
-            return;
+            return userData;
         }
 
         throw new Error("Sai tài khoản hoặc mật khẩu");

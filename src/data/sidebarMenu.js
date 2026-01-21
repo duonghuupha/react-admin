@@ -3,28 +3,27 @@ const sidebarMenu = [
 		key: 'dashboard',
 		title: 'Dashboard',
 		icon: 'bi-speedometer2',
-		children: [
-			{ key: 'overview', title: 'Overview', path: '/dashboard' },
-			{ key: 'analytics', title: 'Analytics' }
-		]
+		roles: ["ADMIN"],
+		path: '/dashboard'
 	},
 	{
 		key: 'users',
 		title: 'User Management',
 		icon: 'bi-people',	
-		roles: ["admin"],
+		roles: ["ADMIN"],
 		children: [
-			{ key: 'user-list', title: 'Users', path: '/users', roles: ["admin", "manager"]},
-			{ key: 'roles', title: 'Roles', path: '/roles', roles: ["admin"]}
+			{ key: 'user-list', title: 'Users', path: '/users', roles: ["ADMIN", "manager"]},
+			{ key: 'roles', title: 'Roles', path: '/roles', roles: ["ADMIN"]}
 		]
 	},
 	{
 		key: 'settings',
 		title: 'Settings',
 		icon: 'bi-gear',
+		roles: ["ADMIN"],
 		children: [
-			{ key: 'general', title: 'General' },
-			{ key: 'security', title: 'Security' }
+			{ key: 'general', title: 'General', roles: ["ADMIN"] },
+			{ key: 'security', title: 'Security', roles: ["ADMIN"] }
 		]
 	}
 ]
