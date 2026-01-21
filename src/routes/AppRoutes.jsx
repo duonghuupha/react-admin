@@ -7,6 +7,7 @@ import Login from "../pages/login/Login";
 import Forbidden from "../pages/Forbidden";
 
 import {dashboardRoutes} from "../modules/dashboard";
+import productRoutes from "../modules/products/product.routes";
 
 function AppRoutes() {
     return (
@@ -19,6 +20,10 @@ function AppRoutes() {
                 
                 {dashboardRoutes.map((routes, index) =>(
                     <Route key={index} {...routes}/>
+                ))}
+
+                {productRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 
                 <Route path="403" element={<Forbidden />} />
