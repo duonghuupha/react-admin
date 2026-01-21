@@ -1,10 +1,20 @@
 const sidebarMenu = [
 	{
 		key: 'dashboard',
-		title: 'Dashboard',
+		title: 'Bảng điều khiển',
 		icon: 'bi-speedometer2',
 		roles: ["ADMIN"],
 		path: '/dashboard'
+	},
+	{
+		key: 'category',
+		title: 'Danh mục',
+		icon: 'bi-card-list',	
+		roles: ["ADMIN"],
+		children: [
+			{ key: 'cate-global', title: 'Dùng chung', path: '/cate_global', roles: ["ADMIN"]},
+			{ key: 'cate-product', title: 'Sản phẩm', path: '/cate_product', roles: ["ADMIN"]}
+		]
 	},
 	{
 		key: 'users',
