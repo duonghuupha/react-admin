@@ -1,5 +1,6 @@
 import "../products.css";
 import { useProducts } from "../hooks/useProducts";
+import Pagination from "../../../components/pagination/Pagination"
 
 function ProductsPage(){
 
@@ -99,6 +100,7 @@ function ProductsPage(){
                 </div>
 
                 <div className="table-footer">
+                    {/*
                     <div className="pagination-center">
                         Trang
                         <input
@@ -113,6 +115,17 @@ function ProductsPage(){
                     <div className="pagination-right">
                         Hiển thị {from} - {to} / {total}
                     </div>
+                    */}
+                    <Pagination
+                        page={page}
+                        pageSize={pageSize}
+                        total={total}
+                        onPageChange={(p) => setPage(p)}
+                        onPageSizeChange={(size) => {
+                            setPageSize(size);
+                            setPage(1);
+                        }}
+                    />
                 </div>
             </div>
 

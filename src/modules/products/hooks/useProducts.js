@@ -6,7 +6,7 @@ export function useProducts(){
     const [loading, setLoading] = useState(false);
 
     const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(10);
+    const [pageSize, setPageSize] = useState(20);
     const [total, setTotal] = useState(0);
 
     const [keyword, setKeyword] = useState('');
