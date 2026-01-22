@@ -1,6 +1,6 @@
 import "../products.css";
 import { useProducts } from "../hooks/useProducts";
-import Pagination from "../../../components/pagination/Pagination"
+import Pagination from "../../../common/Pagination"
 
 function ProductsPage(){
 
@@ -24,7 +24,7 @@ function ProductsPage(){
 
             {/* ===== HEADER ===== */}
             <div className="module-header">
-                <h2 className="moudle-title">Danh sách sản phẩm</h2>
+                <h2 className="module-title">Danh sách sản phẩm</h2>
                 <div className="module-actions">
                     <input type="text" placeholder="Tìm kiếm sản phẩm ..." value={keyword} onChange={(e) => {
                         setPage(1); setKeyword(e.target.value);

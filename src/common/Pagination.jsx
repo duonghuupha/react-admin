@@ -1,5 +1,3 @@
-import "./pagination.css";
-
 export default function Pagination({
     page,
     pageSize,
