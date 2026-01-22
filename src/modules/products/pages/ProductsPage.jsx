@@ -65,16 +65,32 @@ function ProductsPage(){
                             ))}
                         </colgroup>
                         <tbody>
-                            {Array.from({length: 20}).map((_, i) =>(
-                                <tr key={i}>
-                                    <td className="text-center">{i + 1}</td>
-                                    <td>Sản phẩm {i}</td>
-                                    <td className="text-right">100.000</td>
-                                    <td className="text-center">{i}</td>
-                                    <td className="text-center">Còn hàng</td>
+                            {loading && (
+                                <tr>
+                                    <td colSpan={6} style={{textAlign: 'center'}}>
+                                        Đang tải dữ liệu ...
+                                    </td>
+                                </tr>
+                            )}
+
+                            {!loading && products.length === 0 && (
+                                <tr>
+                                    <td colSpan={6} style={{textAlign: 'center'}}>
+                                        Không có dữ liệu
+                                    </td>
+                                </tr>
+                            )}
+
+                            {!loading && products.map((item, index) =>(
+                                <tr key={item.id}>
+                                    <td className="text-center">{(index + 1)}</td>
+                                    <td className="">{item.name}</td>
+                                    <td className="text-right">{item.price.toLocaleString()}</td>
+                                    <td className="text-center">{item.stock}</td>
+                                    <td className="text-center">{item.status}</td>
                                     <td className="text-center">
-                                        <button>Sửa</button>
-                                        <button>Xóa</button>
+                                        <button className="btn btn-edit">Sửa</button>
+                                        <button className="btn btn-delete">Xóa</button>
                                     </td>
                                 </tr>
                             ))}
@@ -84,36 +100,44 @@ function ProductsPage(){
 
                 <div className="table-footer">
                     <div className="pagination-center">
-                        Trang 1 / 20
+                        Trang
+                        <input
+                            type="number"
+                            min="1"
+                            max={totalPage}
+                            value={page}
+                            onChange={(e) => setPage(Number(e.target.value))}
+                        />
+                         / {totalPage}
                     </div>
                     <div className="pagination-right">
-                        Hiển thị 1 - 10 / 200
+                        Hiển thị {from} - {to} / {total}
                     </div>
                 </div>
             </div>
 
             {/* ===== CARD LIST (MOBILE) ===== */}
             <div className="mobile-list">
-                {Array.from({length: 20}).map((_, i) => (
-                    <div className="product-card" key={i}>
+                {products.map((item, index) => (
+                    <div className="product-card" key={item.id}>
                         <div className="card-row">
                             <span className="label">Tên</span>
-                            <span className="value">Sản phẩm {i}</span>
+                            <span className="value">{item.name}</span>
                         </div>
 
                         <div className="card-row">
                             <span className="label">Giá</span>
-                            <span className="value">100.000</span>
+                            <span className="value">{item.price.toLocaleString()}</span>
                         </div>
 
                         <div className="card-row">
                             <span className="label">Tồn kho</span>
-                            <span className="value">{i}</span>
+                            <span className="value">{item.stock}</span>
                         </div>
 
                         <div className="card-row">
                             <span className="label">Trạng thái</span>
-                            <span className="value">Còn hàng</span>
+                            <span className="value">{item.status}</span>
                         </div>
 
                         <div className="card-actions">
@@ -126,8 +150,18 @@ function ProductsPage(){
 
             {/* ===== FOOTER (MOBILE PAGINATION) ===== */}
             <div className="module-footer mobile-only">
-                <div>Trang 1 / 20</div>
-                <div className="info">Hiển thị 1 - 10 / 200</div>
+                <div>
+                    Trang
+                    <input
+                        type="number"
+                        min="1"
+                        max={totalPage}
+                        value={page}
+                        onChange={(e) => setPage(Number(e.target.value))}
+                    />
+                     / {totalPage}
+                    </div>
+                <div className="info">Hiển thị {from} - {to} / {total}</div>
             </div>
 
         </div>

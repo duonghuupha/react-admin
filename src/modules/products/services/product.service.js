@@ -1,19 +1,20 @@
-const mockProducts = Array.from({length: 200}, (_, i) => ({
-    id: i + 1,
-    name: `Sản phẩm ${i + 1}`,
-    price: 100000,
-    stock: i % 15,
-    status: i % 5 === 0 ? 'Hết hàng' : 'Còn hàng'
-}));
+const mockProducts = Array.from({ length: 200 }).map((_, i) => {
+    const stock = Math.floor(Math.random() * 100); // 0 - 99
 
-export function fetchProducts({
-    page = 1,
-    pageSize = 10,
-    keyword = ''
-}) {
+    return {
+        id: i + 1,
+        name: `Sản phẩm ${i + 1}`,
+        price: 10000 + i * 500,
+        stock,
+        status: stock === 0 ? 'Hết hàng' : 'Còn hàng',
+    };
+});
+
+
+export function fetchProducts({page, pageSize, keyword}) {
     return new Promise ((resolve) => {
         setTimeout(() => {
-            let data = [...mockProducts];
+            let data = mockProducts;
 
             if(keyword){
                 data = data.filter(p => 

@@ -14,9 +14,10 @@ export function useProducts(){
     useEffect(() => {
         loadData();
 
-    },[page. pageSize, keyword]);
+    },[page, pageSize, keyword]);
 
     async function loadData(){
+        console.log(page)
         setLoading(true);
         const res = await fetchProducts({page, pageSize, keyword});
         setProducts(res.data);
