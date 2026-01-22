@@ -468,4 +468,14 @@ body {
         left: 0;
         /*content chiếm toàn bộ*/
     }
+
+    .notify-dropdown {
+        width: calc(100vw - 50px);
+        right: 12px;
+        left: 12px;
+    }
+
+    .navbar-notify .dropdown-menu-custom{
+    width: 220px;
+}
 }
