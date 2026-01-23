@@ -1,5 +1,5 @@
 import "../products.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useProducts } from "../hooks/useProducts";
 import Pagination from "../../../common/Pagination"
 import Modal from "../../../common/Modal";

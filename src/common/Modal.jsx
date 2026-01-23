@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 function Modal({open, title, onClose, children, footer}){
     useEffect(() => {
@@ -9,23 +10,26 @@ function Modal({open, title, onClose, children, footer}){
     }, [open]);
 
     if(!open) return null;
+    const modalRoot = document.getElementById("modal-root");
+    if (!modalRoot) return null;
 
-    return (
+    return createPortal(
         <div className="modal-overlay" onClick={onClose}>
-            <div className="modal" onClick={(e) => e.stopPropagation}>
-                <div className="modal-header">
+            <div className="app-modal" onClick={(e) => e.stopPropagation()}>
+                <div className="app-modal-header">
                     <h3>{title}</h3>
-                    <button className="modal-close" onClick={onClose}>
-                        <i className="bi bi-times"></i>
+                    <button className="app-modal-close" onClick={onClose}>
+                        <i className="bi bi-x-lg"></i>
                     </button>
                 </div>
-                <div className="modal-body">
+                <div className="app-modal-body">
                     {children}
                 </div>
 
-                {footer && <div className="modal-footer">{footer}</div>}
+                {footer && <div className="app-footer">{footer}</div>}
             </div>
-        </div>
+        </div>,
+        modalRoot
     );
 }
 

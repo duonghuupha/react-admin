@@ -37,8 +37,14 @@ function ProductsForm({data, onSubmit, onCancel}){
             </div>
 
             <div className="form-actions">
-                <button type="button" onClick={onCancel}>Hủy</button>
-                <button type="submit">Lưu</button>
+                <button type="button" className="btn btn-danger" onClick={onCancel}>
+                    <i className="bi bi-x-lg"></i>
+                    Hủy
+                </button>
+                <button type="submit" className="btn btn-success">
+                    <i className="bi bi-floppy"></i>
+                    Lưu
+                </button>
             </div>
         </form>
     );

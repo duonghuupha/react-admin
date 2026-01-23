@@ -34,7 +34,7 @@ function AdminLayout(){
                     <Outlet/>
                 </div>
             </main>
-
+            <div id="modal-root"></div>
             <Footer/>
         </div>
     );
