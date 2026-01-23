@@ -1,6 +1,9 @@
 import "../products.css";
+import { useState } from "react";
 import { useProducts } from "../hooks/useProducts";
 import Pagination from "../../../common/Pagination"
+import Modal from "../../../common/Modal";
+import ProductsForm from './ProductsForm';
 
 function ProductsPage(){
 
@@ -18,6 +21,28 @@ function ProductsPage(){
     const from  = (page - 1) * pageSize + 1;
     const to = Math.min(page * pageSize, total);
 
+    const [open, setOpen] = useState(false);
+    const [editing, setEditing] = useState(null);
+
+    const openCreate = () => {
+        setEditing(null);
+        setOpen(true);
+    }
+
+    const openEdit = (products) => {
+        setEditing(products);
+        setOpen(true);
+    }
+
+    const handleSubmit = (data) => {
+        if (editing){
+            console.log('update', data);
+        }else{
+            console.log('Create', data);
+        }
+        setOpen(false);
+    }
+
 
     return(
         <div className="module-page">
@@ -29,7 +54,7 @@ function ProductsPage(){
                     <input type="text" placeholder="Tìm kiếm sản phẩm ..." value={keyword} onChange={(e) => {
                         setPage(1); setKeyword(e.target.value);
                     }}/>
-                    <button className="btn-primary">
+                    <button className="btn-primary" onClick={openCreate}>
                         <i className="bi bi-plus"></i>
                         Thêm mới
                     </button>
@@ -100,22 +125,6 @@ function ProductsPage(){
                 </div>
 
                 <div className="table-footer">
-                    {/*
-                    <div className="pagination-center">
-                        Trang
-                        <input
-                            type="number"
-                            min="1"
-                            max={totalPage}
-                            value={page}
-                            onChange={(e) => setPage(Number(e.target.value))}
-                        />
-                         / {totalPage}
-                    </div>
-                    <div className="pagination-right">
-                        Hiển thị {from} - {to} / {total}
-                    </div>
-                    */}
                     <Pagination
                         page={page}
                         pageSize={pageSize}
@@ -163,20 +172,28 @@ function ProductsPage(){
 
             {/* ===== FOOTER (MOBILE PAGINATION) ===== */}
             <div className="module-footer mobile-only">
-                <div>
-                    Trang
-                    <input
-                        type="number"
-                        min="1"
-                        max={totalPage}
-                        value={page}
-                        onChange={(e) => setPage(Number(e.target.value))}
-                    />
-                     / {totalPage}
-                    </div>
-                <div className="info">Hiển thị {from} - {to} / {total}</div>
+                <Pagination
+                    page={page}
+                    pageSize={pageSize}
+                    total={total}
+                    onPageChange={(p) => setPage(p)}
+                    onPageSizeChange={(size) => {
+                        setPageSize(size);
+                        setPage(1);
+                    }}
+                />
             </div>
-
+            <Modal
+                open={open}
+                title={editing ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}
+                onClose={() => setOpen(false)}
+            >
+                <ProductsForm
+                    data={editing}
+                    onSubmit={handleSubmit}
+                    onCancel={() => setOpen(false)}
+                />
+            </Modal>
         </div>
     );
 }

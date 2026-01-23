@@ -17,7 +17,6 @@ export function useProducts(){
     },[page, pageSize, keyword]);
 
     async function loadData(){
-        console.log(page)
         setLoading(true);
         const res = await fetchProducts({page, pageSize, keyword});
         setProducts(res.data);
