@@ -1,25 +1,25 @@
 import "../products.css";
 import { useEffect, useState } from "react";
 import { useProducts } from "../hooks/useProducts";
-import Pagination from "../../../common/Pagination"
+import DataTable from "../../../common/DataTable";
+import Pagination from "../../../common/Pagination";
 import Modal from "../../../common/Modal";
 import ProductsForm from './ProductsForm';
 
 function ProductsPage(){
-
-    const columns = [
-        { key: 'index', width: 60 },
-        { key: 'name', width: 300 },
-        { key: 'price', width: 120 },
-        { key: 'stock', width: 90 },
-        { key: 'status', width: 140 },
-        { key: 'action', width: 120 },
-    ];
-
     const { products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, } = useProducts();
     const totalPage = Math.ceil(total/pageSize);
     const from  = (page - 1) * pageSize + 1;
     const to = Math.min(page * pageSize, total);
+
+    const productColumns = [
+        {key: "_index", title: "#", width: "5%"},
+        {key: "name", title: "Tên sản phẩm", width: "30%"},
+        {key: "price", title: "Giá", width: "15%"},
+        {key: "stock", title: "Tồn kho", width: "15%"},
+        {key: "status", title: "Trạng thái", width: "20%"},
+        {key: "action", title: "Thao tác", width: "20%"}
+    ]
 
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState(null);
@@ -64,79 +64,35 @@ function ProductsPage(){
 
             {/* ===== TABLE (DESKTOP) ===== */}
             <div className="module-table desktop-only">
-                <div className="table-header">
-                    <table>
-                        <colgroup>
-                            {columns.map(col => (
-                            <col key={col.key} style={{ width: col.width }} />
-                            ))}
-                        </colgroup>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Tên sản phẩm</th>
-                                <th>Giá</th>
-                                <th>Tồn kho</th>
-                                <th>Trạng thái</th>
-                                <th width="120">Thao tác</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
-
-                <div className="table-body">
-                    <table>
-                        <colgroup>
-                            {columns.map(col => (
-                                <col key={col.key} style={{ width: col.width }} />
-                            ))}
-                        </colgroup>
-                        <tbody>
-                            {loading && (
-                                <tr>
-                                    <td colSpan={6} style={{textAlign: 'center'}}>
-                                        Đang tải dữ liệu ...
-                                    </td>
-                                </tr>
-                            )}
-
-                            {!loading && products.length === 0 && (
-                                <tr>
-                                    <td colSpan={6} style={{textAlign: 'center'}}>
-                                        Không có dữ liệu
-                                    </td>
-                                </tr>
-                            )}
-
-                            {!loading && products.map((item, index) =>(
-                                <tr key={item.id}>
-                                    <td className="text-center">{(index + 1)}</td>
-                                    <td className="">{item.name}</td>
-                                    <td className="text-right">{item.price.toLocaleString()}</td>
-                                    <td className="text-center">{item.stock}</td>
-                                    <td className="text-center">{item.status}</td>
-                                    <td className="text-center">
-                                        <button className="btn btn-edit">Sửa</button>
-                                        <button className="btn btn-delete">Xóa</button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-
-                <div className="table-footer">
-                    <Pagination
-                        page={page}
-                        pageSize={pageSize}
-                        total={total}
-                        onPageChange={(p) => setPage(p)}
-                        onPageSizeChange={(size) => {
-                            setPageSize(size);
-                            setPage(1);
-                        }}
-                    />
-                </div>
+                <DataTable
+                    columns={productColumns}
+                    data={products}
+                    loadding={loading}
+                    renderRow={(item, index) => (
+                        <>
+                            <td className="text-center">
+                                {(page - 1) * pageSize + index + 1}
+                            </td>
+                            <td>{item.name}</td>
+                            <td className="text-right">{item.price.toLocaleString()}</td>
+                            <td className="text-center">{item.stock}</td>
+                            <td className="text-center">{item.status}</td>
+                            <td className="text-center">
+                                <button className="btn btn-success" onClick={() => openEdit(item)}>Sửa</button>
+                                <button className="btn btn-danger">Xóa</button>
+                            </td>
+                        </>
+                    )}
+                    pagination={
+                        <Pagination
+                            page={page}
+                            pageSize={pageSize}
+                            total={total}
+                            onPageChange={setPage}
+                            onPageSizeChange={setPageSize}
+                        />
+                    }
+                />
             </div>
 
             {/* ===== CARD LIST (MOBILE) ===== */}
