@@ -1,40 +1,64 @@
-.form {
+.app-form {
     display: flex;
     flex-direction: column;
+    gap: 16px;
+}
+
+/* mỗi hàng */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
     gap: 12px;
 }
 
-.form-group {
+/* cột */
+.form-col {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
-.form-group label {
+/* width */
+.col-12 {
+    grid-column: span 12;
+}
+
+.col-6 {
+    grid-column: span 6;
+}
+
+.col-4 {
+    grid-column: span 4;
+}
+
+.col-3 {
+    grid-column: span 3;
+}
+
+/* input */
+.form-col label {
     font-size: 13px;
-    color: #374151;
     font-weight: 500;
+    color: #444;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.form-col input,
+.form-col select {
     height: 36px;
-    padding: 0 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 4px;
+    padding: 6px 10px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
     font-size: 14px;
 }
 
-.form-group textarea {
-    height: auto;
-    padding: 8px 10px;
-}
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 1px rgba(37, 99, 235, .2);
+    .col-6,
+    .col-4,
+    .col-3 {
+        grid-column: span 12;
+    }
 }

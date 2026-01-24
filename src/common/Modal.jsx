@@ -26,7 +26,7 @@ function Modal({open, title, onClose, children, footer}){
                     {children}
                 </div>
 
-                {footer && <div className="app-footer">{footer}</div>}
+                {footer && <div className="app-modal-footer">{footer}</div>}
             </div>
         </div>,
         modalRoot

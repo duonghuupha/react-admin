@@ -23,6 +23,7 @@ function ProductsPage(){
 
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState(null);
+    const [formData, setFormData] = useState(null);
 
     const openCreate = () => {
         setEditing(null);
@@ -187,11 +188,20 @@ function ProductsPage(){
                 open={open}
                 title={editing ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}
                 onClose={() => setOpen(false)}
+                footer={
+                    <>
+                        <button className="btn btn-secondary" onClick={() => setOpen(false)}>
+                            Hủy
+                        </button>
+                        <button className="btn btn-primary" onClick={handleSubmit}>
+                            Lưu
+                        </button>
+                    </>
+                }   
             >
                 <ProductsForm
                     data={editing}
-                    onSubmit={handleSubmit}
-                    onCancel={() => setOpen(false)}
+                    onChange={setFormData}
                 />
             </Modal>
         </div>
