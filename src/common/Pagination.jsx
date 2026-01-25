@@ -31,7 +31,7 @@ export default function Pagination({
                     value={pageSize}
                     onChange={(e) => onPageSizeChange(Number(e.target.value))}
                 >
-                    {[10, 20, 50, 100].map((s) => (
+                    {[10, 20, 30, 40, 50, 100].map((s) => (
                         <option key={s} value={s}>
                             {s}
                         </option>

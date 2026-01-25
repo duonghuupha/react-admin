@@ -1,12 +1,30 @@
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;                 /* khoảng cách icon - text */
     height: 36px;
     padding: 0 14px;
-    border-radius: 4px;
-    font-size: 14px;
+    border-radius: 6px;
+    font-size: 14px !important;
+    line-height: 1;
     border: none;
     cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Roboto', sans-serif !important;
 }
 
+/* ===== ICON TRONG BUTTON ===== */
+.btn i,
+.btn .bi {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;          /* icon nhỉnh hơn text */
+    line-height: 1;
+    margin-right:5px;
+}
+
+/* ===== BUTTON TYPES ===== */
 .btn-primary {
     background: #2563eb;
     color: #fff;
@@ -22,7 +40,25 @@
     color: #fff;
 }
 
+.btn-success {
+    background: #157347;
+    color: #fff;
+}
+
+/* ===== DISABLED ===== */
 .btn:disabled {
-    opacity: .6;
+    opacity: 0.6;
     cursor: not-allowed;
+}
+
+/* ===== SMALL BUTTON (table, mobile) ===== */
+.btn-sm {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.btn-sm i,
+.btn-sm .bi {
+    font-size: 14px;
 }
