@@ -5,16 +5,16 @@ function ProductCard({item, index, page, pageSize, onEdit, onDelete}){
         <div className="product-card">
             <div className="product-card-header">
                 <span className="product-index">#{stt}</span>
-                <span className="product-name">{item.name}</span>
+                <span className="product-name">{item.title_product}</span>
             </div>
             <div className="product-card-body">
                 <div className="row">
                     <span>Giá:</span>
-                    <strong>{item.price}</strong>
+                    <strong>{item.price_product}</strong>
                 </div>
                 <div className="row">
                     <span>Tồn kho:</span>
-                    <strong>{item.stock}</strong>
+                    <strong>{item.stock_product}</strong>
                 </div>
                 <div className="row">
                     <span>Trạng thái:</span>

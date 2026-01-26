@@ -3,10 +3,10 @@ const mockProducts = Array.from({ length: 200 }).map((_, i) => {
 
     return {
         id: i + 1,
-        name: `Sản phẩm ${i + 1}`,
-        price: 10000 + i * 500,
-        stock,
-        status: stock === 0 ? 'Hết hàng' : 'Còn hàng',
+        title_product: `Sản phẩm ${i + 1}`,
+        price_product: 10000 + i * 500,
+        stock_product: stock,
+        status_product: stock === 0 ? 'Hết hàng' : 'Còn hàng',
     };
 });
 
@@ -18,7 +18,7 @@ export function fetchProducts({page, pageSize, keyword}) {
 
             if(keyword){
                 data = data.filter(p => 
-                    p.name.toLowerCase().includes(keyword.toLowerCase())
+                    p.title_product.toLowerCase().includes(keyword.toLowerCase())
                 );
             }
 

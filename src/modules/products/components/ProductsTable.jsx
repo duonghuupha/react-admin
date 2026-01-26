@@ -20,10 +20,10 @@ function ProductsTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                     <td className="text-center">
                         {(page - 1) * pageSize + index + 1}
                     </td>
-                    <td>{item.name}</td>
-                    <td className="text-right">{item.price.toLocaleString()}</td>
-                    <td className="text-center">{item.stock}</td>
-                    <td className="text-center">{item.status}</td>
+                    <td>{item.title_product}</td>
+                    <td className="text-right">{item.price_product.toLocaleString()}</td>
+                    <td className="text-center">{item.stock_product}</td>
+                    <td className="text-center">{item.status_product}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
                             Sửa
