@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 
-function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col}){
+function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
 
     const [displayValue, setDisplayValue] = useState("");
 
     const formatCurrency = (val) => {
-        if (val === "" || val === null || val === undefined) return "";
-        return val
-            .toString()
-            .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        if (val === "" || val == null) return "";
+        const [int, dec] = val.toString().split(".");
+        const intFormatted = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return dec !== undefined ? `${intFormatted},${dec}` : intFormatted;
     };
 
     const unFormatCurrency = (val) => {
-        return val.replace(/\./g, "");
+        return val.replace(/\./g, "").replace(",", ".");
     };
 
     useEffect(() => {
@@ -34,17 +34,19 @@ function FormField({type="text", format, label, name, value, onChange, options =
             onChange?.(name, val);
             return;
         }
-
         if (format === "currency") {
             val = unFormatCurrency(val);
-            if (!/^\d*$/.test(val)) return;
-
+            if (!/^\d*\.?\d*$/.test(val)) return;
             setDisplayValue(formatCurrency(val));
             onChange?.(name, val);
             return;
         }
 
-        onChange?.(name, val);
+        const err = validate(val);
+        setErrorMsg(err);
+        if(!err){
+            onChange?.(name, val);
+        }
     };
 
     const resolveInputType = () => {
@@ -52,6 +54,17 @@ function FormField({type="text", format, label, name, value, onChange, options =
         if (format === "datetime") return "datetime-local";
         return type;
     };
+
+    const [errorMsg, setErrorMsg] = useState("");
+    const validate = (val) => {
+        if(required && !val) return "Không được để trống";
+        if(format === "number" || format === "currency") {
+            const num = Number(val);
+            if(min !== undefined && num < min) return `Giá trị phải lớn hơn hoặc bằng ${min}`;
+            if(max !== undefined && num > max) return `Giá trị phải nhỏ hơn hoặc bằng ${max}`;
+        }
+        return "";
+    }
 
     const renderField = () => {
         if(type === "select"){
@@ -103,9 +116,10 @@ function FormField({type="text", format, label, name, value, onChange, options =
     };
 
     return (
-        <div className={`form-group ${col}`}>
-            {label && <label>{label}</label>}
+        <div className={`form-group ${col} ${errorMsg ? "has-error" : ""}`}>
+            {label && <label>{label} {required && <span className="red">(*) </span>}</label>}
             {renderField()}
+            {errorMsg&& <div className="form-error">{errorMsg}</div>}
         </div>
     );
 }
