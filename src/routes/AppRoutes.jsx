@@ -3,7 +3,7 @@ import PrivateRoutes from "./PrivateRoutes";
 
 import AdminLayout from "../layouts/AdminLayout";
 import AuthLayout from "../layouts/AuthLayout";
-import Login from "../pages/login/Login";
+import Login from "../pages/Login";
 import Forbidden from "../pages/Forbidden";
 
 import {dashboardRoutes} from "../modules/dashboard";

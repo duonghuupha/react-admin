@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useAuth } from "../../auth/AuthContext";
+import { useAuth } from "../auth/AuthContext";
 import { useNavigate } from "react-router-dom";
-import {useToast} from "../../context/ToastContext";
-import "./login.css";
+import {useToast} from "../context/ToastContext";
+import "../styles/login.css";
 
 function Login() {
     const { login } = useAuth();
@@ -65,7 +65,7 @@ function Login() {
                     {error && <div className="login-error">{error}</div>}
 
                     <form onSubmit={handleSubmit}>
-                        <div className="form-group">
+                        <div className="form-group-login">
                             <input
                                 type="text"
                                 name="username"
@@ -74,7 +74,7 @@ function Login() {
                             <span className="form-icon bi bi-person"></span>
                         </div>
 
-                        <div className="form-group">
+                        <div className="form-group-login">
                             <input
                                 type="password"
                                 name="password"
