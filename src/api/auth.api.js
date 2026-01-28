@@ -1,5 +1,5 @@
-import {httpPost} from './http'
+import axios from "./axios";
 
-export function loginApi(payload){
-    return httpPost("auth/login", payload);
+export const loginApi = (payload) => {
+    return axios.post("/login", payload);
 }

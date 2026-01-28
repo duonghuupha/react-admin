@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { loginApi } from "../api/auth.api";
 
 const AuthContext = createContext(null);
 
@@ -9,21 +10,16 @@ export function AuthProvider({ children }) {
     });
 
     async function login(payload) {
-        // mock login tạm
-        if (payload.username === "admin" && payload.password === "123456") {
-            const userData = {
-                id: 1,
-                name: "Administrator",
-                role: "ADMIN"
-            };
-
-            localStorage.setItem("token", "mock-token");
-            localStorage.setItem("user", JSON.stringify(userData));
-            setUser(userData);
-            return userData;
+        const res = await loginApi(payload);
+        if(res.data.status === "error"){
+            throw new Error(res.data.message || "Đăng nhập thất bại");
         }
 
-        throw new Error("Sai tài khoản hoặc mật khẩu");
+        const userData = [res.data.data.fullname, res.data.data.user_id];
+        const token = res.data.data.token;
+        localStorage.setItem("token", token);
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
     }
 
     function logout() {

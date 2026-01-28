@@ -3,37 +3,37 @@ const sidebarMenu = [
 		key: 'dashboard',
 		title: 'Bảng điều khiển',
 		icon: 'bi-speedometer2',
-		roles: ["ADMIN"],
+		roles: ["admin"],
 		path: '/dashboard'
 	},
 	{
 		key: 'category',
 		title: 'Danh mục',
 		icon: 'bi-card-list',	
-		roles: ["ADMIN"],
+		roles: ["admin"],
 		children: [
-			{ key: 'cate-global', title: 'Dùng chung', path: '/cate_global', roles: ["ADMIN"]},
-			{ key: 'cate-product', title: 'Sản phẩm', path: '/cate_product', roles: ["ADMIN"]}
+			{ key: 'cate-global', title: 'Dùng chung', path: '/cate_global', roles: ["admin"]},
+			{ key: 'cate-product', title: 'Sản phẩm', path: '/cate_product', roles: ["admin"]}
 		]
 	},
 	{
 		key: 'users',
 		title: 'User Management',
 		icon: 'bi-people',	
-		roles: ["ADMIN"],
+		roles: ["admin"],
 		children: [
-			{ key: 'user-list', title: 'Users', path: '/users', roles: ["ADMIN", "manager"]},
-			{ key: 'roles', title: 'Roles', path: '/roles', roles: ["ADMIN"]}
+			{ key: 'user-list', title: 'Users', path: '/users', roles: ["admin", "manager"]},
+			{ key: 'roles', title: 'Roles', path: '/roles', roles: ["admin"]}
 		]
 	},
 	{
 		key: 'settings',
 		title: 'Settings',
 		icon: 'bi-gear',
-		roles: ["ADMIN"],
+		roles: ["admin"],
 		children: [
-			{ key: 'general', title: 'General', roles: ["ADMIN"] },
-			{ key: 'security', title: 'Security', roles: ["ADMIN"] }
+			{ key: 'general', title: 'General', roles: ["admin"] },
+			{ key: 'security', title: 'Security', roles: ["admin"] }
 		]
 	}
 ]

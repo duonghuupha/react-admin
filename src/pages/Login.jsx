@@ -1,44 +1,46 @@
 import { useState } from "react";
-import { useAuth } from "../auth/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { replace, useNavigate } from "react-router-dom";
 import {useToast} from "../context/ToastContext";
+import { useAuth } from "../auth/AuthContext";
 import "../styles/login.css";
 
 function Login() {
-    const { login } = useAuth();
     const navigate = useNavigate();
     const {toast} = useToast();
+    const {login} = useAuth();
+
+    const [form, setForm] = useState({
+        username: "",
+        password: ""
+    });
 
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+        setForm((prevForm) => ({
+            ...prevForm,
+            [name]: value,
+        }));
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
-
-        const form = e.target;
-        const username = form.username.value.trim();
-        const password = form.password.value.trim();
-    
-        if(!username){
-            toast.warning("Vui lòng nhập tên đăng nhập");
-            form.username.focus();
+        if(!form.username || !form.password) {
+            toast.error("Vui lòng điền đầy đủ thông tin.");
             return;
         }
-
-        if(!password){
-            toast.warning("Vui lòng nhập mật khẩu đăng nhập");
-            form.password.focus();
-            return;
-        }
-
-        setLoading(true);
 
         try{
-            await login({username, password});
-            toast.success("Đăng nhập thành công");
-            navigate("/");
-        }catch(err){
-            toast.error("Sai tài khoản hoặc mật khẩu");
+            setLoading(true);
+            await login({
+                username: form.username,
+                password: form.password
+            });
+            toast.success("Đăng nhập thành công!");
+            navigate("/", { replace: true });
+        }catch(error){
+            toast.error(error.message || "Đăng nhập thất bại. Vui lòng thử lại.");
         }finally{
             setLoading(false);
         }
@@ -61,15 +63,15 @@ function Login() {
                     <p className="login-title">
                         Đăng nhập để bắt đầu phiên làm việc
                     </p>
-
-                    {error && <div className="login-error">{error}</div>}
-
                     <form onSubmit={handleSubmit}>
                         <div className="form-group-login">
                             <input
                                 type="text"
                                 name="username"
                                 placeholder="Tên đăng nhập"
+                                value={form.username}
+                                onChange={handleChange}
+                                autoComplete="username"
                             />
                             <span className="form-icon bi bi-person"></span>
                         </div>
@@ -79,6 +81,9 @@ function Login() {
                                 type="password"
                                 name="password"
                                 placeholder="Mật khẩu"
+                                value={form.password}
+                                onChange={handleChange}
+                                autoComplete="current-password"
                             />
                             <span className="form-icon bi bi-lock"></span>
                         </div>
