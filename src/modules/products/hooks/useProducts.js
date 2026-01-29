@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { fetchProducts } from "../services/product.service";
+import { getProductsApi, createProductApi, updateProductApi, deleteProductApi } from "../services/product.service";
 
 export default function useProducts(){
     const [products, setProducts] = useState([]);

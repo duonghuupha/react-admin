@@ -1,35 +1,59 @@
-const mockProducts = Array.from({ length: 200 }).map((_, i) => {
-    const stock = Math.floor(Math.random() * 100); // 0 - 99
+import axios from "../../../api/axios";
 
-    return {
-        id: i + 1,
-        title_product: `Sản phẩm ${i + 1}`,
-        price_product: 10000 + i * 500,
-        stock_product: stock,
-        status_product: stock === 0 ? 'Hết hàng' : 'Còn hàng',
-    };
-});
+/**
+ * Lấy danh sách sản phẩm
+ * @param {Object} params - Tham số truy vấn
+ * @returns {Promise<Object>} - Dữ liệu sản phẩm
+ */
+export const getProductsApi = async (params) => {
+    const res = await axios.get("/products", { params });
 
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không lấy được danh sách sản phẩm");
+    }
 
-export function fetchProducts({page, pageSize, keyword}) {
-    return new Promise ((resolve) => {
-        setTimeout(() => {
-            let data = mockProducts;
+    return res.data;
+};
 
-            if(keyword){
-                data = data.filter(p => 
-                    p.title_product.toLowerCase().includes(keyword.toLowerCase())
-                );
-            }
+/**
+ * Thêm sản phẩm mới
+ * @param {*} data 
+ * @returns 
+ */
+export const createProductApi = async (data) => {
+    const res = await axios.post("/products", data);
 
-            const total = data.length;
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không thể tạo sản phẩm");
+    }
+    return res.data;
+};
 
-            resolve({
-                data: data.slice(start, end),
-                total,
-            });
-        }, 300);
-    });
-}
+/**
+ * Cập nhật sản phẩm
+ * @param {*} id 
+ * @param {*} data 
+ * @returns 
+ */
+export const updateProductApi = async (id, data) => {
+    const res = await axios.put(`/products/${id}`, data);
+
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không thể cập nhật sản phẩm");
+    }
+    return res.data;
+};
+
+/**
+ * Xóa sản phẩm
+ * @param {*} id 
+ * @returns 
+ */
+export const deleteProductApi = async (id) => {
+    const res = await axios.delete(`/products/${id}`);
+
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không thể xóa sản phẩm");
+    }      
+    return res.data;
+};

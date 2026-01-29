@@ -4,7 +4,8 @@ import { Navigate, replace, useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 
 function Navbar({onToggleSidebar}){
-    const username = "Nguyen Van Ten Rat La Dai De Test Ellipsis"
+    const user = JSON.parse(localStorage.getItem("user"));  
+    console.log(user.fullname);
     const [notifyOpen, setNotifyOpen] = useState(false);
     const notifyRef = useRef(false);
     const {logout} = useAuth();
@@ -85,8 +86,8 @@ function Navbar({onToggleSidebar}){
                             alt="Logo"
                             className="navbar-avatar"
                         />
-                        <span className="navbar-username" title={username}>
-                            {username}
+                        <span className="navbar-username" title={user.fullname}>
+                            {user.fullname}
                         </span>
                         <i className="bi bi-chevron-down ms-1"></i>
                         <div className="dropdown-menu-custom">
