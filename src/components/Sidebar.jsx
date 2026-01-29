@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import sidebarMenu from "../data/sidebarMenu";
 import { useAuth } from "../auth/AuthContext";
@@ -12,20 +12,40 @@ function Sidebar({ isOpen, onItemClick }) {
     // Chưa login → không render sidebar
     if (!user) return null;
 
-    const userRole = user.role?.toUpperCase();
+    const permissions = user.permissions || [];
+    console.log(permissions);
 
     // Filter menu theo role (HỖ TRỢ CẢ MENU KHÔNG CHILDREN)
-    const filteredMenu = sidebarMenu
-        .filter(menu => !menu.roles || menu.roles.includes(userRole))
-        .map(menu => ({
-            ...menu,
-            children: menu.children
-                ? menu.children.filter(
-                      child =>
-                          !child.roles || child.roles.includes(userRole)
-                  )
-                : null,
-        }));
+    const filteredMenu = useMemo(() => {
+        return sidebarMenu.reduce((acc, menu) => {
+            const hasChildren = Array.isArray(menu.children);
+            if(!hasChildren){
+                if(!menu.permission || permissions.includes(menu.permission)){
+                    acc.push(menu);
+                }
+                return acc;
+            }
+
+            const validChildren = menu.children.filter(
+                child =>
+                    !child.permission ||
+                    permissions.includes(child.permission)
+            );
+
+            if (
+                (!menu.permission ||
+                    permissions.includes(menu.permission)) &&
+                validChildren.length > 0
+            ) {
+                acc.push({
+                    ...menu,
+                    children: validChildren,
+                });
+            }
+
+            return acc;
+        }, []);
+    }, [permissions]);
 
     const toggleMenu = (index) => {
         setOpenIndex(openIndex === index ? null : index);

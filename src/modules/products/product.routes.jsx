@@ -2,7 +2,7 @@ import ProductsPage from './pages/ProductsPage';
 
 const productRoutes = [
     {
-        path: "cate_product",
+        path: "cate-product",
         element: <ProductsPage/>
     },
 ];

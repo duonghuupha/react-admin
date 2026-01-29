@@ -15,7 +15,7 @@ const sidebarMenu = [
             {
                 key: "cate-product",
                 title: "Sản phẩm",
-                path: "/products",
+                path: "/cate-product",
                 permission: "products.view"
             },
             {

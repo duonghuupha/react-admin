@@ -15,11 +15,12 @@ export function AuthProvider({ children }) {
             throw new Error(res.data.message || "Đăng nhập thất bại");
         }
 
-        const {user_id, fullname, token, roles = []} = res.data.data;
+        const {user_id, fullname, token, roles = [], permissions = []} = res.data.data;
         const userData = {
             id: user_id,
             fullname,
-            roles
+            roles,
+            permissions
         };
         
         localStorage.setItem("token", token);
