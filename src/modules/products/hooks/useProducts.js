@@ -5,34 +5,56 @@ export default function useProducts(){
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(false);
 
+    //pagination
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(20);
     const [total, setTotal] = useState(0);
+
+    //search
     const [keyword, setKeyword] = useState('');
 
+    //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
 
-    const loadData = useCallback(async () => {
-        setLoading(true);
-        try {
-            const res = await fetchProducts({ page, pageSize, keyword });
-            setProducts(res.data);
-            setTotal(res.total);
-        } finally {
+    //Fetch products
+    const fetchProducts = async () => {
+        try{
+            setLoading(true);
+            const res = await getProductsApi({
+                page,
+                limit: pageSize,
+                search: {
+                    name: keyword,
+                    code: ""
+                },
+            });
+            setProducts(res.data.rows || []);
+            setTotal(res.data.pagination.total || 0);
+        }catch(err){
+            console.error("fetchProducts error: ", err);
+        }finally{
             setLoading(false);
         }
-    }, [page, pageSize, keyword]);
+    };
+
+    const reload = () => {
+        setReloadKey((k) => k + 1);
+    };
 
     useEffect(() => {
-        loadData();
-
-    },[loadData, reloadKey]);
-
-    const reload = () =>{
-        setReloadKey((k) => k + 1);
-    }
+        fetchProducts();
+    }, [page, pageSize, keyword, reloadKey]);
 
     return {
-        products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload,
+        products,
+        loading,
+        page,
+        pageSize,
+        total,
+        keyword,
+        setPage,
+        setPageSize,
+        setKeyword,
+        reload
     };
 }

@@ -7,7 +7,7 @@ function ProductsHeader({keyword, onSearch, onCreate}){
                     type="text"
                     placeholder="Tìm kiếm sản phẩm..."
                     value={keyword}
-                    onChange={() => onSearch(e.target.value)}
+                    onChange={(e) => onSearch(e.target.value)}
                 />
                 <button className="btn-primary" onClick={onCreate}>
                     Thêm mới

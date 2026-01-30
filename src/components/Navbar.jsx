@@ -5,7 +5,6 @@ import ThemeToggle from './ThemeToggle';
 
 function Navbar({onToggleSidebar}){
     const user = JSON.parse(localStorage.getItem("user"));  
-    console.log(user.fullname);
     const [notifyOpen, setNotifyOpen] = useState(false);
     const notifyRef = useRef(false);
     const {logout} = useAuth();

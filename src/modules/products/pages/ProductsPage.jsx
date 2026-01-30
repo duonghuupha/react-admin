@@ -26,6 +26,7 @@ function ProductsPage(){
     const handleEdit = (item) => {
         setEditing(item);
         setModalOpen(true);
+        console.log(item);
     }
 
     const handleDeleteCLick = (item) => {

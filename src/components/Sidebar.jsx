@@ -13,7 +13,6 @@ function Sidebar({ isOpen, onItemClick }) {
     if (!user) return null;
 
     const permissions = user.permissions || [];
-    console.log(permissions);
 
     // Filter menu theo role (HỖ TRỢ CẢ MENU KHÔNG CHILDREN)
     const filteredMenu = useMemo(() => {
