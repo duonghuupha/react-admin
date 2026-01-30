@@ -57,3 +57,33 @@ export const deleteProductApi = async (id) => {
     }      
     return res.data;
 };
+
+/*************************************************** Cac ham phu lien quan ******************************************* */
+
+/**
+ * Lấy danh sách đơn vị tính (dạng combo)
+ * @returns 
+ */
+export const getListComboUnitsApi = async () => {
+    const res = await axios.get("/units/combo");
+
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không lấy được danh sách đơn vị tính");
+    }
+
+    return res.data;
+};
+
+/**
+ * Lấy danh sách danh mục (dạng combo)
+ * @returns 
+ */
+export const getListComboCateApi = async () => {
+    const res = await axios.get("/categories/combo");
+
+    if(res.data.status !== "success") {
+        throw new Error(res.data.message || "Không lấy được danh sách danh mục");
+    }
+
+    return res.data;
+};

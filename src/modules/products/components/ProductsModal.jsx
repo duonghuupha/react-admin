@@ -1,7 +1,7 @@
 import Modal from "../../../common/Modal";
 import ProductsForm from "./ProductsForm";
 
-function ProductsModal({open, editing, onClose, onSubmit}){
+function ProductsModal({open, editing, comboUnits, comboCategories, onClose, onSubmit}){
     return (
         <Modal
             open={open}
@@ -14,7 +14,7 @@ function ProductsModal({open, editing, onClose, onSubmit}){
                 </>
             }
         >
-            <ProductsForm data={editing}/>
+            <ProductsForm data={editing} comboCategories={comboCategories} comboUnits={comboUnits}/>
         </Modal>
     );
 }

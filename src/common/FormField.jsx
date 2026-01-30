@@ -79,8 +79,8 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     >
                         <option value="">--Chọn--</option>
                         {options.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.value}
+                            <option key={opt.id} value={opt.id}>
+                                {opt.title}
                             </option>
                         ))}
                     </select>
@@ -100,6 +100,26 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     placeholder={placeholder}
                     onChange={handleChange}
                 />
+            );
+        }
+        if(type === "checkbox"){
+            return (
+                <div className="form-check">
+                    <input
+                        type="checkbox"
+                        className="form-check-input"
+                        name={name}
+                        checked={value === 1 || value === true}
+                        onChange={(e) =>
+                        onChange({
+                            target: {
+                            name,
+                            value: e.target.checked ? 1 : 0
+                            }
+                        })
+                        }
+                    />
+                </div>
             );
         }
         return (

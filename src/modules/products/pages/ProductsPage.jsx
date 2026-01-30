@@ -11,12 +11,15 @@ import ProductsModal from "../components/ProductsModal";
 import ProductConfirmDelete from "../components/ProductsConfirmDelete";
 
 function ProductsPage(){
-    const {products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload} = useProducts();
+    const {products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboUnits, comboCategories} = useProducts();
     const [editing, setEditing] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const {toast} = useToast();
+
+    console.log("comboUnits: ", comboUnits);
+    console.log("comboCategories: ", comboCategories);
 
     const handleCreate = () => {
         setEditing(null);
@@ -79,6 +82,8 @@ function ProductsPage(){
             <ProductsModal
                 open={modalOpen}
                 editing={editing}
+                comboUnits={comboUnits}
+                comboCategories={comboCategories}
                 onClose={() => setModalOpen(false)}
                 onSubmit={() => {
                     setModalOpen(false);

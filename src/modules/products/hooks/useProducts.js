@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { getProductsApi, createProductApi, updateProductApi, deleteProductApi } from "../services/product.service";
+import { getProductsApi, createProductApi, updateProductApi, deleteProductApi, getListComboUnitsApi, getListComboCateApi } from "../services/product.service";
 
 export default function useProducts(){
     const [products, setProducts] = useState([]);
@@ -15,6 +15,10 @@ export default function useProducts(){
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
+
+    // Combo Units - Category
+    const [comboUnits, setComboUnits] = useState([]);
+    const [comboCategories, setComboCategories] = useState([]);
 
     //Fetch products
     const fetchProducts = async () => {
@@ -37,12 +41,34 @@ export default function useProducts(){
         }
     };
 
+    // fetch unit
+    const fetchComboUnits = useCallback( async () => {
+        try{
+            const res =  await getListComboUnitsApi();
+            setComboUnits(res.data || []);
+        }catch(err){
+            console.error("fetchComboUnits error: ", err);
+        }
+    }, []);
+
+    // fetch category
+    const fetchComboCategories = useCallback( async () => {
+        try{
+            const res =  await getListComboCateApi();
+            setComboCategories(res.data || []);
+        }catch(err){
+            console.error("fetchComboCategories error: ", err);
+        }
+    }, []);
+
     const reload = () => {
         setReloadKey((k) => k + 1);
     };
 
     useEffect(() => {
         fetchProducts();
+        fetchComboCategories();
+        fetchComboUnits();
     }, [page, pageSize, keyword, reloadKey]);
 
     return {
@@ -55,6 +81,8 @@ export default function useProducts(){
         setPage,
         setPageSize,
         setKeyword,
-        reload
+        reload,
+        comboUnits,
+        comboCategories,
     };
 }
