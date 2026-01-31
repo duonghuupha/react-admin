@@ -11,15 +11,12 @@ import ProductsModal from "../components/ProductsModal";
 import ProductConfirmDelete from "../components/ProductsConfirmDelete";
 
 function ProductsPage(){
-    const {products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboUnits, comboCategories} = useProducts();
+    const {products, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboUnits, comboCategories, createProductApi, updateProductApi, deleteProductApi} = useProducts();
     const [editing, setEditing] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const {toast} = useToast();
-
-    console.log("comboUnits: ", comboUnits);
-    console.log("comboCategories: ", comboCategories);
 
     const handleCreate = () => {
         setEditing(null);
@@ -29,7 +26,6 @@ function ProductsPage(){
     const handleEdit = (item) => {
         setEditing(item);
         setModalOpen(true);
-        console.log(item);
     }
 
     const handleDeleteCLick = (item) => {
@@ -38,14 +34,42 @@ function ProductsPage(){
     }
 
     const handleConfirmDelete = async () => {
-        try{
+        const res = await deleteProductApi(selectItem.id);
+        if(res.status === "success"){
             toast.success("Xoá sản phẩm thành công");
+             setConfirmOpen(false);
+            setSelectItem(null);
             reload();
-        }catch(e){
+        }else{
             toast.error("Xóa sản phẩm không thành công");
-        }finally{
             setConfirmOpen(false);
             setSelectItem(null);
+        }
+    }
+
+    const handleSubmit = async (formData) => {
+        if (editing){
+            const res = await updateProductApi(editing.id, formData);
+            if(res.status === "success"){
+                toast.success("Cập nhật sản phẩm thành công");
+                reload();
+                setModalOpen(false);
+            }else{
+                toast.error("Cập nhật sản phẩm không thành công");
+                reload();
+                setModalOpen(false)
+            }
+        }else{
+            const res = await createProductApi(formData);
+            if(res.status === "success"){
+                toast.success("Thêm mới sản phẩm thành công");
+                reload();
+                setModalOpen(false);
+            }else{
+                toast.error("Thêm mới sản phẩm không thành công");
+                reload();
+                setModalOpen(false)
+            }
         }
     }
 
@@ -85,10 +109,7 @@ function ProductsPage(){
                 comboUnits={comboUnits}
                 comboCategories={comboCategories}
                 onClose={() => setModalOpen(false)}
-                onSubmit={() => {
-                    setModalOpen(false);
-                    reload();
-                }}
+                onSubmit={handleSubmit}
             />
             <ProductConfirmDelete
                 open={confirmOpen}

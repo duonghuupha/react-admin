@@ -84,5 +84,8 @@ export default function useProducts(){
         reload,
         comboUnits,
         comboCategories,
+        createProductApi,
+        updateProductApi,
+        deleteProductApi
     };
 }

@@ -7,7 +7,12 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
     });
 
     useEffect(() => {
-        if(data) setForm(data);
+        if(data){
+            setForm({
+                ...form,
+                ...data
+            });
+        }
     }, [data]);
 
     const handleChange = (name, value) => {
