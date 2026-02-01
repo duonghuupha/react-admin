@@ -21,12 +21,17 @@ export const getProductsApi = async (params) => {
  * @returns 
  */
 export const createProductApi = async (data) => {
-    const res = await axios.post("/products", data);
+    try{
+        const res = await axios.post("/products", data);
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không thể tạo sản phẩm");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể tạo sản phẩm");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể tạo sản phẩm";
+        throw new Error(message);
     }
-    return res.data;
 };
 
 /**

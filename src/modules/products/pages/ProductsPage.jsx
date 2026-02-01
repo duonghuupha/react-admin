@@ -60,15 +60,14 @@ function ProductsPage(){
                 setModalOpen(false)
             }
         }else{
-            const res = await createProductApi(formData);
-            if(res.status === "success"){
-                toast.success("Thêm mới sản phẩm thành công");
-                reload();
+            try{
+                await createProductApi(formData);
+                toast.success("Thêm sản phẩm thành công");
                 setModalOpen(false);
-            }else{
-                toast.error("Thêm mới sản phẩm không thành công");
                 reload();
-                setModalOpen(false)
+            }catch(error){
+                toast.error(error.message);
+                return;
             }
         }
     }

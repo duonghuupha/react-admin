@@ -6,12 +6,19 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
         code: '', title: '', donvitinh_id: 0, loaisanpham_id: 0, imp_price: 0, exp_price: 0, is_vacxin: 0
     });
 
+    const generateCode = () => {
+        const randomNumber = Math.floor(100000 + Math.random() * 900000);
+        return randomNumber.toString();
+    };
+
     useEffect(() => {
-        if(data){
-            setForm({
-                ...form,
-                ...data
-            });
+        if(!data){
+            setForm(prev => ({
+                ...prev,
+                code: generateCode()
+            }));
+        }else{
+            setForm(data);
         }
     }, [data]);
 
