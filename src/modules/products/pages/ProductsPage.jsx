@@ -49,15 +49,14 @@ function ProductsPage(){
 
     const handleSubmit = async (formData) => {
         if (editing){
-            const res = await updateProductApi(editing.id, formData);
-            if(res.status === "success"){
+            try{
+                await updateProductApi(editing.id, formData);
                 toast.success("Cập nhật sản phẩm thành công");
-                reload();
                 setModalOpen(false);
-            }else{
-                toast.error("Cập nhật sản phẩm không thành công");
                 reload();
-                setModalOpen(false)
+            }catch(error){
+                toast.error(error.message);
+                return;
             }
         }else{
             try{
