@@ -28,8 +28,7 @@ export default function useProducts(){
                 page,
                 limit: pageSize,
                 search: {
-                    name: keyword,
-                    code: ""
+                    name: keyword
                 },
             });
             setProducts(res.data.rows || []);
