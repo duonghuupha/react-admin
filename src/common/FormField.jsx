@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Select from "react-select";
 
 function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
 
@@ -65,6 +64,21 @@ function FormField({type="text", format, label, name, value, onChange, options =
             if(max !== undefined && num > max) return `Giá trị phải nhỏ hơn hoặc bằng ${max}`;
         }
         return "";
+    }
+
+    const formatDate = (value) => {
+        const digits = value.replace(/\D/g, "").slice(0, 8);
+        const parts = [];
+        if (digits.length >= 2) {
+            parts.push(digits.slice(0, 2));
+        }
+        if (digits.length >= 4) {
+            parts.push(digits.slice(2, 4));
+        }
+        if (digits.length > 4) {
+            parts.push(digits.slice(4));
+        }
+        return parts.join("/");
     }
 
     const renderField = () => {
