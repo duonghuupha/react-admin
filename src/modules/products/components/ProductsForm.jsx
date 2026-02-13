@@ -32,7 +32,7 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
         <>
             <div className="form-row">
                 <FormFiled col="col-6" label="Mã sản phẩm" name="code" format="text" value={form.code} required placeholder="Mã sản phẩm..." onChange={handleChange}/>
-                <FormFiled col="col-6" label="Tên sản phẩm" name="title" format="date" value={form.title} required placeholder="Tên sản phẩm..." onChange={handleChange}/>
+                <FormFiled col="col-6" label="Tên sản phẩm" name="title" type="date" format="text" value={form.title} required placeholder="Tên sản phẩm..." onChange={handleChange}/>
             </div>
             <div className="form-row">
                 <FormFiled col="col-6" type="select" label="Đơn vị tính" name="donvitinh_id" format="text" 

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.css";
 
 function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
 
@@ -117,24 +119,21 @@ function FormField({type="text", format, label, name, value, onChange, options =
                 />
             );
         }
-        if(type === "checkbox"){
+        if(type === "date"){
             return (
-                <div className="form-check">
-                    <input
-                        type="checkbox"
-                        className="form-check-input"
-                        name={name}
-                        checked={value === 1 || value === true}
-                        onChange={(e) =>
-                        onChange({
-                            target: {
-                            name,
-                            value: e.target.checked ? 1 : 0
-                            }
-                        })
-                        }
-                    />
-                </div>
+                <Flatpickr
+                    className="form-control"
+                    value={value || ""}
+                    options={{
+                        dateFormat: "d/m/Y",
+                        allowInput: true
+                    }}
+                    placeholder="dd/mm/yyyy"
+                    onChange={(dates, dateStr) => {
+                        onChange?.(name, dateStr);
+                    }}
+                    disabled={disabled}
+                />
             );
         }
         return (
