@@ -6,6 +6,7 @@ import {useToast} from "../../../context/ToastContext";
 
 import CustomerHeader from "../components/CustomerHeader";
 import CustomerTable from "../components/CustomerTable";
+import CustomerMobileList from "../components/CustomerMobileList";
 
 function CustomerPage(){
     const {customer, loadding, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, createCustomerApi, updateCustomerApi, deleteCustomerApi} = useCustomer();
@@ -17,7 +18,7 @@ function CustomerPage(){
                 onSearch={setKeyword}
                 onCreate={""}
             />
-            <div className="module-table destop-only">
+            <div className="module-table desktop-only">
                 <CustomerTable
                     data={customer}
                     loading={loadding}
@@ -26,6 +27,14 @@ function CustomerPage(){
                     total={total}
                     onPageChange={setPage}
                     onPageSizeChange={setPageSize}
+                />
+            </div>
+            <div className="mobile-list">
+                <CustomerMobileList
+                    data={customer}
+                    loading={loadding}
+                    page={page}
+                    pageSize={pageSize}
                 />
             </div>
         </div>
