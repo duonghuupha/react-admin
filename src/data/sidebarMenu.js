@@ -17,15 +17,76 @@ const sidebarMenu = [
                 title: "Sản phẩm",
                 path: "/cate-product",
                 permission: "products.view"
-            },
-            {
-                key: "cate-user",
-                title: "Người dùng",
-                path: "/users",
-                permission: "user.view"
             }
         ]
-    }
+    },
+    {
+        key: "customer",
+        title: "Khách hàng",
+        icon: "bi-file-person-fill",
+        permission: "customer",
+        path: "/customer"
+    },
+    {
+        key: "imports",
+        title: "Nhập kho",
+        icon: "bi-arrow-down-circle-fill",
+        permission: "import",
+        path: "/imports"
+    },
+    {
+        key: "sellers",
+        title: "Bán hàng",
+        icon: "bi-shop-window",
+        permission: "seller",
+        path: "/sellers"
+    },
+    {
+        key: "revenue",
+        title: "Thu - Chi",
+        icon: "bi-credit-card-2-back-fill",
+        permission: "revenue",
+        path: "/revenue"
+    },
+    {
+        key: "examination",
+        title: "Khám bệnh",
+        icon: "bi-arrow-through-heart-fill",
+        permission: "examination",
+        path: "/examination"
+    },
+    {
+        key: "report",
+        title: "Báo cáo",
+        icon: "bi-bar-chart-line-fill",
+        children: [
+            {
+                key: "cate-product",
+                title: "Bán hàng",
+                path: "/report-seller",
+                permission: "report.seller"
+            },
+            {
+                key: "cate-product",
+                title: "Thu",
+                path: "/report-revenue",
+                permission: "report.revenue"
+            },
+            {
+                key: "cate-product",
+                title: "Chi",
+                path: "/report-expenditure",
+                permission: "report.expenditure"
+            }
+        ]
+    },
+    {
+        key: "users",
+        title: "Quản lý người dùng",
+        icon: "bi-person-gear",
+        permission: "users",
+        path: "/users"
+    },
 ];
 
 export default sidebarMenu;

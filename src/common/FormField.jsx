@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 
@@ -66,21 +66,6 @@ function FormField({type="text", format, label, name, value, onChange, options =
             if(max !== undefined && num > max) return `Giá trị phải nhỏ hơn hoặc bằng ${max}`;
         }
         return "";
-    }
-
-    const formatDate = (value) => {
-        const digits = value.replace(/\D/g, "").slice(0, 8);
-        const parts = [];
-        if (digits.length >= 2) {
-            parts.push(digits.slice(0, 2));
-        }
-        if (digits.length >= 4) {
-            parts.push(digits.slice(2, 4));
-        }
-        if (digits.length > 4) {
-            parts.push(digits.slice(4));
-        }
-        return parts.join("/");
     }
 
     const renderField = () => {

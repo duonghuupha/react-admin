@@ -36,7 +36,7 @@ function ProductsPage(){
     const handleConfirmDelete = async () => {
         const res = await deleteProductApi(selectItem.id);
         if(res.status === "success"){
-            toast.success("Xoá sản phẩm thành công");
+            toast.success("Xóa sản phẩm thành công");
              setConfirmOpen(false);
             setSelectItem(null);
             reload();
