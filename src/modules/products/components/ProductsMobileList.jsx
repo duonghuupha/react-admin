@@ -1,7 +1,8 @@
 import MobileCardList from "../../../common/MobileCardList";
 import ProductCard from "./ProductCard";
+import Pagination from "../../../common/Pagination";
 
-function ProductsMobileList({data, loading, page, pageSize, onEdit}){
+function ProductsMobileList({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     return (
         <MobileCardList
             data={data}
@@ -15,6 +16,15 @@ function ProductsMobileList({data, loading, page, pageSize, onEdit}){
                     onEdit={onEdit}
                 />
             )}
+            pagination={
+                <Pagination
+                    page={page}
+                    pageSize={pageSize}
+                    total={total}
+                    onPageChange={onPageChange}
+                    onPageSizeChange={onPageSizeChange}
+                />
+            }
         />
     );
 }

@@ -37,7 +37,7 @@ function ProductsPage(){
         const res = await deleteProductApi(selectItem.id);
         if(res.status === "success"){
             toast.success("Xóa sản phẩm thành công");
-             setConfirmOpen(false);
+            setConfirmOpen(false);
             setSelectItem(null);
             reload();
         }else{
@@ -98,7 +98,11 @@ function ProductsPage(){
                     loading={loading}
                     page={page}
                     pageSize={pageSize}
+                    total={total}
+                    onPageChange={setPage}
+                    onPageSizeChange={setPageSize}
                     onEdit={handleEdit}
+                    onDelete={handleDeleteCLick}
                 />
             </div>
             <ProductsModal

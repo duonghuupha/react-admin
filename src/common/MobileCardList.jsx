@@ -1,4 +1,4 @@
-function MobileCardList({data = [], loading, renderItem}){
+function MobileCardList({data = [], loading, renderItem, pagination}){
     return (
         <div className="mobile-card-list">
             {loading && (
@@ -18,6 +18,11 @@ function MobileCardList({data = [], loading, renderItem}){
                     {renderItem(item, index)}
                 </div>
             ))}
+            {pagination && (
+            <div className="data-table-pagination">
+                {pagination}
+            </div>
+        )}
         </div>
     );
 }
