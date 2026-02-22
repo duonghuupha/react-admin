@@ -4,7 +4,7 @@ import Pagination from "../../../common/Pagination";
 function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     const customnerColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã khách hành", width: "10%"},
+        {key: "code", title: "Mã khách hành", width: "15%"},
         {key: "title", title: "Tên khách hàng", width: "30%"},
         {key: "phone", title: "Điện thoại", width: "30%"},
         {key: "address", title: "Địa chỉ", width: "30%"},

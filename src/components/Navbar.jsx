@@ -33,7 +33,7 @@ function Navbar({onToggleSidebar}){
                 
                 <div className="navbar-left">
 
-                    <button className="sidebar-toggle" onClick={onToggleSidebar}>
+                    <button className="sidebar-toggle open" onClick={onToggleSidebar}>
                         <i className="bi bi-border-width"></i>
                     </button>
 

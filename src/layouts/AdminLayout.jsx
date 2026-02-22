@@ -7,7 +7,9 @@ import Breadcrumb from '../components/Breadcrumb';
 
 function AdminLayout(){
 
-    const [sidebarOpen, setSidebarOpen] = useState(false)
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const openSidebar = () => setSidebarOpen(true);
+    const closeSidebar = () => setSidebarOpen(false);
 
     const handleItemClick = () => {
         if(window.innerWidth < 992){
@@ -17,12 +19,9 @@ function AdminLayout(){
 
     return (
         <div className='admin-layout'>
-            <Navbar onToggleSidebar = {() => setSidebarOpen(!sidebarOpen)} />
+            <Navbar onToggleSidebar = {openSidebar} />
             
-            <Sidebar 
-                isOpen={sidebarOpen} 
-                onItemClick={handleItemClick}
-            />
+            <Sidebar isOpen={sidebarOpen} onItemClick={closeSidebar} />
 
             {sidebarOpen && (
                 <div className='sidebar-overlay' onClick={() => setSidebarOpen(false)}/>

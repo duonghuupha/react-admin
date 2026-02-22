@@ -255,18 +255,25 @@ body {
 /* SIDEBAR */
 .sidebar-fixed {
     position: fixed;
-    top: var(--navbar-height);
+    top: 0;
     left: 0;
-    width: var(--sidebar-width);
-    height: calc(100vh - var(--navbar-height) - var(--footer-height));
-    background: #e9ecef;
-    border-right: 1px solid #ddd;
+    width: 260px;
+    height: 100vh;
+    background: #1e293b;
+    color: #fff;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1200;
     overflow-y: auto;
-    /* ✅ SIDEBAR SCROLL RIÊNG */
+    will-change: transform;
+}
+
+.sidebar-fixed.open {
+    transform: translateX(0);
 }
 
 .sidebar-toggle {
-    display: none;
+    display: block;
     background: none;
     border: none;
     font-size: 22px;
@@ -288,6 +295,14 @@ body {
     z-index: 998;
 }
 
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1100;
+    pointer-events: auto;
+}
+
 .menu-item {
     user-select: none;
 }
@@ -300,8 +315,13 @@ body {
     align-items: center;
 }
 
-.menu-title:hover {
+.menu-title:hover{
     background: #dee2e6;
+    color:#1E293B;
+}
+
+.menu-title:hover i{
+    color: #1E293B;
 }
 
 .menu-icon {
@@ -312,7 +332,7 @@ body {
 
 .menu-icon i {
     font-size: 16px;
-    color: #495057;
+    color: #fff;
 }
 
 .menu-left {
@@ -334,6 +354,7 @@ body {
 
 .menu-item.active>.menu-title {
     background: #ced4da;
+    color: #1E293B;
 }
 
 .submenu-item.active {
@@ -357,6 +378,7 @@ body {
 .submenu {
     background: #f1f3f5;
     animation: submenuFadeSlide 0.2s ease;
+    color: #1E293B;
 }
 
 .submenu-item {
@@ -389,7 +411,7 @@ body {
 .content {
     position: fixed;
     top: var(--navbar-height);
-    left: var(--sidebar-width);
+    left: 0;
     right: 0;
     bottom: var(--footer-height);
     background: #fff;
@@ -452,13 +474,6 @@ body {
         max-width: 200px;
     }
 
-    .sidebar-fixed {
-        display: block;
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-        z-index: 1200;
-    }
-
     .sidebar-fixed.open {
         transform: translateX(0);
     }
@@ -479,6 +494,6 @@ body {
     }
 
     .navbar-notify .dropdown-menu-custom{
-    width: 220px;
-}
+        width: 220px;
+    }
 }

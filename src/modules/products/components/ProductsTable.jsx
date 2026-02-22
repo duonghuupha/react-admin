@@ -4,7 +4,7 @@ import Pagination from "../../../common/Pagination";
 function ProductsTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã sản phẩm", width: "10%"},
+        {key: "code", title: "Mã sản phẩm", width: "15%"},
         {key: "title", title: "Tên sản phẩm", width: "20%"},
         {key: "donvitinh", title: "ĐVT", width: "10%"},
         {key: "loaisanpham", title: "Loại sản phẩm", width: "10%"},

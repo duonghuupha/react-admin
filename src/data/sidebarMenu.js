@@ -24,7 +24,7 @@ const sidebarMenu = [
         key: "customer",
         title: "Khách hàng",
         icon: "bi-file-person-fill",
-        permission: "customer",
+        permission: "customer.view",
         path: "/customer"
     },
     {
@@ -59,6 +59,7 @@ const sidebarMenu = [
         key: "report",
         title: "Báo cáo",
         icon: "bi-bar-chart-line-fill",
+        permission: "report",
         children: [
             {
                 key: "cate-product",
