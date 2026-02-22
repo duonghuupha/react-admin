@@ -6,13 +6,18 @@ import axios from "../../../api/axios";
  * @returns {Promise<Object>} - Dữ liệu sản phẩm
  */
 export const getProductsApi = async (params) => {
-    const res = await axios.get("/products", { params });
+    try{
+        const res = await axios.get("/products", { params });
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không lấy được danh sách sản phẩm");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được danh sách sản phẩm");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách sản phẩm";
+        throw new Error(message);
     }
-
-    return res.data;
 };
 
 /**
@@ -41,12 +46,17 @@ export const createProductApi = async (data) => {
  * @returns 
  */
 export const updateProductApi = async (id, data) => {
-    const res = await axios.put(`/products/${id}`, data);
+    try{
+        const res = await axios.put(`/products/${id}`, data);
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không thể cập nhật sản phẩm");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể cập nhật sản phẩm");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể cập nhật sản phẩm";
+        throw new Error(message);
     }
-    return res.data;
 };
 
 /**
@@ -55,12 +65,17 @@ export const updateProductApi = async (id, data) => {
  * @returns 
  */
 export const deleteProductApi = async (id) => {
-    const res = await axios.delete(`/products/${id}`);
+    try{
+        const res = await axios.delete(`/products/${id}`);
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không thể xóa sản phẩm");
-    }      
-    return res.data;
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể xóa sản phẩm");
+        }      
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể xóa sản phẩm";
+        throw new Error(message);
+    }
 };
 
 /*************************************************** Cac ham phu lien quan ******************************************* */
@@ -70,13 +85,18 @@ export const deleteProductApi = async (id) => {
  * @returns 
  */
 export const getListComboUnitsApi = async () => {
-    const res = await axios.get("/units/combo");
+    try{
+        const res = await axios.get("/units/combo");
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không lấy được danh sách đơn vị tính");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được danh sách đơn vị tính");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách đơn vị tính";
+        throw new Error(message);
     }
-
-    return res.data;
 };
 
 /**
@@ -84,11 +104,16 @@ export const getListComboUnitsApi = async () => {
  * @returns 
  */
 export const getListComboCateApi = async () => {
-    const res = await axios.get("/categories/combo");
+    try{
+        const res = await axios.get("/categories/combo");
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không lấy được danh sách danh mục");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được danh sách loại sản phẩm");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách loại sản phẩm";
+        throw new Error(message);
     }
-
-    return res.data;
 };

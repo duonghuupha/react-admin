@@ -9,6 +9,7 @@ import Forbidden from "../pages/Forbidden";
 import {dashboardRoutes} from "../modules/dashboard";
 import productRoutes from "../modules/products/product.routes";
 import customerRoutes from "../modules/customer/customer.routes";
+import importRoutes from "../modules/imports/import.routes";
 
 function AppRoutes() {
     return (
@@ -28,6 +29,10 @@ function AppRoutes() {
                 ))}
 
                 {customerRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
+                ))}
+
+                {importRoutes.map((routes, index) => (
                     <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 

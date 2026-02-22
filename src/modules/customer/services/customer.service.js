@@ -6,13 +6,18 @@ import axios from "../../../api/axios";
  * @returns {Promise<Object>} - Dữ liệu khách hàng
  */
 export const getCustomerApi = async (params) => {
-    const res = await axios.get("/customer", { params });
+    try{
+        const res = await axios.get("/customer", { params });
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không lấy được danh sách khách hàng");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được danh sách khách hàng");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách khách hàng";
+        throw new Error(message);
     }
-
-    return res.data;
 };
 
 /**
@@ -41,12 +46,17 @@ export const createCustomerApi = async (data) => {
  * @returns 
  */
 export const updateCustomerApi = async (id, data) => {
-    const res = await axios.put(`/customer/${id}`, data);
+    try{
+        const res = await axios.put(`/customer/${id}`, data);
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không thể cập nhật thông tin khách hàng");
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể cập nhật thông tin khách hàng");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể cập nhật thông tin khách hàng";
+        throw new Error(message);
     }
-    return res.data;
 };
 
 /**
@@ -55,10 +65,15 @@ export const updateCustomerApi = async (id, data) => {
  * @returns 
  */
 export const deleteCustomerApi = async (id) => {
-    const res = await axios.delete(`/customer/${id}`);
+    try{
+        const res = await axios.delete(`/customer/${id}`);
 
-    if(res.data.status !== "success") {
-        throw new Error(res.data.message || "Không thể xóa khách hàng");
-    }      
-    return res.data;
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể xóa khách hàng");
+        }      
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể xóa thông tin khách hàng";
+        throw new Error(message);
+    }
 };
