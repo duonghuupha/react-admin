@@ -27,10 +27,6 @@ function ImportsPage(){
         console.log("Confirm Delete");
     }
 
-    const handleSubmit = () => {
-        console.log("Submit");
-    }
-
     return (
         <div className="module-page">
             <ImportsHeader
