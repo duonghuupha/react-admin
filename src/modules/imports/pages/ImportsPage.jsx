@@ -1,6 +1,8 @@
 import "../import.css";
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import useImports from "../hooks/useImports";
 import {useToast} from "../../../context/ToastContext";
 
@@ -10,9 +12,10 @@ import ImportsTable from "../components/ImportsTable";
 function ImportsPage(){
     const {imports, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
     const {toast} = useToast();
+    const navigate = useNavigate();
 
     const handleCreate = () =>{
-        console.log('Create');
+        navigate('/imports/create');
     }
 
     const handleEdit = (item) => {
