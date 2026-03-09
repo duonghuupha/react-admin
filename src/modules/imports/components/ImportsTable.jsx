@@ -4,9 +4,9 @@ import Pagination from "../../../common/Pagination";
 function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã sản phẩm", width: "15%"},
-        {key: "title", title: "Tên sản phẩm", width: "20%"},
-        {key: "donvitinh", title: "ĐVT", width: "10%"},
+        {key: "code", title: "Mã phiếu nhập", width: "15%"},
+        {key: "title", title: "Ngày nhập", width: "20%"},
+        {key: "donvitinh", title: "Đơn vị tính", width: "10%"},
         {key: "loaisanpham", title: "Loại sản phẩm", width: "10%"},
         {key: "imp_price", title: "Giá nhập", width: "10%"},
         {key: "exp_price", title: "Giá bán", width: "10%"},
