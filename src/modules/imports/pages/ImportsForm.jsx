@@ -39,16 +39,35 @@ function ImportsForm(){
     ];
 
     const addProduct = (product) => {
-        const newProduct = {
-            code:product.code,
-            name:product.name,
-            unit:product.unit,
-            quantity:1,
-            price:product.price,
-            total:product.price
-        };
-
-        setProducts([...products, newProduct]);
+        setProducts(prevProducts => {
+            const exist = prevProducts.find(p => p.code === product.code);
+            // nếu đã tồn tại
+            if (exist) {
+                return prevProducts.map(p => {
+                    if (p.code === product.code) {
+                        const newQty = p.quantity + 1;
+                        return {
+                            ...p,
+                            quantity: newQty,
+                            total: newQty * p.price
+                        };
+                    }
+                    return p;
+                });
+            }
+            // nếu chưa có
+            return [
+                ...prevProducts,
+                {
+                    code: product.code,
+                    name: product.name,
+                    unit: product.unit,
+                    quantity: 1,
+                    price: product.price,
+                    total: product.price
+                }
+            ];
+        });
     };
 
     const removeProduct = (index) => {

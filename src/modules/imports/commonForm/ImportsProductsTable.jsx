@@ -29,7 +29,14 @@ function ImportsProductsTable({products, onRemove}){
                                     <td>{p.code}</td>
                                     <td>{p.name}</td>
                                     <td className="text-center">{p.unit}</td>
-                                    <td className="text-center">{p.quantity}</td>
+                                    <td style={{width:"90px"}}>
+                                        <input
+                                            type="number"
+                                            className="form-control form-control-sm"
+                                            value={p.quantity}
+                                            min="1"
+                                        />
+                                    </td>
                                     <td className="text-end">{p.price}</td>
                                     <td className="text-end">{p.total}</td>
                                     <td>
