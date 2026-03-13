@@ -26,15 +26,11 @@ function ImportSummary({ products }) {
             {/* Tổng tiền */}
             <div className="d-flex justify-content-between mb-2">
                 <span>Tổng tiền hàng</span>
-                <span className="fw-bold">{total}</span>
-            </div>
-            <div className="d-flex justify-content-between mb-2">
-                <span>Giảm giá</span>
-                <span>0</span>
+                <span className="fw-bold">{total.toLocaleString("vi-VN")}</span>
             </div>
             <div className="d-flex justify-content-between mb-3 fw-bold">
                 <span>Cần trả NCC</span>
-                <span className="text-primary">{total}</span>
+                <span className="text-primary">{total.toLocaleString("vi-VN")}</span>
             </div>
             {/* Ghi chú */}
             <div className="mb-3">

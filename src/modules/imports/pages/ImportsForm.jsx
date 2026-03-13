@@ -12,6 +12,15 @@ function ImportsForm(){
     const {imports, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
     const {toast} = useToast();
     const [products, setProducts] = useState([]);
+    const [form, setForm] = useState({
+        manu_id: "",
+        note: "",
+        import_date: new Date().toISOString().slice(0, 10),
+        code: ""
+    });
+    const getTotalAmount = () => {
+        return products.reduce((sum, p) => sum + p.total, 0);
+    }
 
     // mock Data
     const mockProducts = [
@@ -39,25 +48,25 @@ function ImportsForm(){
     ];
 
     const addProduct = (product) => {
-        setProducts(prevProducts => {
-            const exist = prevProducts.find(p => p.code === product.code);
-            // nếu đã tồn tại
-            if (exist) {
-                return prevProducts.map(p => {
-                    if (p.code === product.code) {
-                        const newQty = p.quantity + 1;
-                        return {
-                            ...p,
-                            quantity: newQty,
-                            total: newQty * p.price
-                        };
-                    }
-                    return p;
-                });
+        setProducts(prev => {
+            const existIndex = prev.findIndex(
+                p => p.code === product.code
+            );
+            // nếu đã có sản phẩm
+            if (existIndex !== -1) {
+                const newList = [...prev];
+                const item = newList[existIndex];
+                const newQty = Number(item.quantity) + 1;
+                newList[existIndex] = {
+                    ...item,
+                    quantity: newQty,
+                    total: newQty * item.price
+                };
+                return newList;
             }
             // nếu chưa có
             return [
-                ...prevProducts,
+                ...prev,
                 {
                     code: product.code,
                     name: product.name,
@@ -77,15 +86,36 @@ function ImportsForm(){
     }
 
     const updateQuantity = (index, value) => {
-        const newList = [...products];
-        newList[index].quantity = Number(value);
-        setProducts(newList);
+        const qty = Number(value);
+        setProducts(prev => {
+            const newList = [...prev];
+            newList[index] = {
+                ...newList[index],
+                quantity: qty,
+                total: qty * newList[index].price
+            };
+            return newList;
+        });
     }
 
     const updatePrice = (index, value) =>{
-        const newList = [...products];
-        newList[index].price = Number(value);
-        setProducts(newList);
+        const price = Number(value);
+        setProducts(prev => {
+            const newList = [...prev];
+            newList[index] = {
+                ...newList[index],
+                price: price,
+                total: price * newList[index].quantity
+            };
+            return newList;
+        });
+    }
+
+    const handleSubmit = async() => {
+        if(products.length === 0){
+            toast.warning("Chưa có sản phẩm");
+            return;
+        }
     }
 
     return (

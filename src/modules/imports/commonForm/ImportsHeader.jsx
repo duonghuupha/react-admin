@@ -1,79 +1,90 @@
 import { useState } from "react";
 
-function ImportsHeader({products, onAddProduct}) {
+function ImportsHeader({ products, onAddProduct }) {
 
-    const [keyword,setKeyword] = useState("");
-    const [suggestions,setSuggestions] = useState([]);
+    const [keyword, setKeyword] = useState("");
+    const [results, setResults] = useState([]);
 
-    const handleSearch = (value)=>{
-
+    const handleSearch = (value) => {
         setKeyword(value);
-
-        if(!value){
-            setSuggestions([]);
+        if (!value) {
+            setResults([]);
             return;
         }
-
-        const result = products.filter(p=>
+        const filtered = products.filter(p =>
             p.name.toLowerCase().includes(value.toLowerCase()) ||
             p.code.toLowerCase().includes(value.toLowerCase())
         );
-
-        setSuggestions(result);
-
+        setResults(filtered);
     };
 
-    const selectProduct = (product)=>{
-
+    const selectProduct = (product) => {
         onAddProduct(product);
-
         setKeyword("");
-        setSuggestions([]);
-
+        setResults([]);
     };
 
     return (
-        <div className="d-flex align-items-center mb-3">
-            <input 
-                className="form-control me-2" 
+        <div className="imports-search mb-2">
+            <input
+                type="text"
+                className="form-control"
                 placeholder="Tìm hàng hóa theo mã hoặc tên"
                 value={keyword}
-                onChange={(e) => handleSearch(e.target.value)}
+                onChange={(e)=>handleSearch(e.target.value)}
             />
-            {suggestions.length>0 && (
+            {results.length > 0 && (
 
-                <div className="list-group position-absolute w-100 shadow">
+                <div className="imports-dropdown">
 
-                    {suggestions.map(p=>(
+                    {results.map(p => (
 
-                        <button
-                            key={p.id}
-                            className="list-group-item list-group-item-action"
+                        <div
+                            key={p.code}
+                            className="imports-item"
                             onClick={()=>selectProduct(p)}
                         >
 
-                            <div className="d-flex justify-content-between">
+                            <div className="item-info">
 
-                                <span>{p.name}</span>
+                                <div className="item-name">
+                                    {p.name}
+                                </div>
 
-                                <small className="text-muted">
-                                    {p.code}
-                                </small>
+                                <div className="item-sub">
+
+                                    <span className="item-code">
+                                        {p.code}
+                                    </span>
+
+                                    <span className="item-stock">
+                                        Tồn: {p.stock ?? 0}
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                        </button>
+                            <div className="item-price">
+                                {Number(p.price).toLocaleString()}
+                            </div>
+
+                        </div>
 
                     ))}
+
+                    <div className="imports-add-new">
+                        + Thêm mới hàng hóa
+                    </div>
 
                 </div>
 
             )}
-            <button className="btn btn-light">
-                <i className="bi bi-plus"></i>
-            </button>
+
         </div>
+
     );
+
 }
 
 export default ImportsHeader;
