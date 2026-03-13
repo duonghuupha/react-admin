@@ -5,13 +5,11 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã phiếu nhập", width: "15%"},
-        {key: "title", title: "Ngày nhập", width: "20%"},
-        {key: "donvitinh", title: "Đơn vị tính", width: "10%"},
-        {key: "loaisanpham", title: "Loại sản phẩm", width: "10%"},
-        {key: "imp_price", title: "Giá nhập", width: "10%"},
-        {key: "exp_price", title: "Giá bán", width: "10%"},
-        {key: "stock", title: "Tồn kho", width: "5%"},
-        {key: "is_vacxin", title: "Vắc xin", width: "10%"},
+        {key: "nhacungcap_id", title: "Nhà cung cấp", width: "20%"},
+        {key: "date_import", title: "Ngày nhập", width: "10%"},
+        {key: "total_qty", title: "Tổng hàng", width: "10%"},
+        {key: "total_price", title: "Tổng tiền", width: "10%"},
+        {key: "ghi_chu", title: "Ghi chú", width: "10%"},
         {key: "action", title: "Thao tác", width: "10%"}
     ]
     return (
@@ -25,13 +23,11 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
                         {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="text-center">{item.code}</td>
-                    <td>{item.title}</td>
-                    <td className="text-center">{item.donvitinh}</td>
-                    <td className="text-center">{item.loaisanpham}</td>
-                    <td className="text-right">{item.imp_price.toLocaleString('vi-VN')}</td>
-                    <td className="text-right">{item.exp_price.toLocaleString('vi-VN')}</td>
-                    <td className="text-center">{item.stock >= 0 ? item.stock : ''}</td>
-                    <td className="text-center">{item.is_vacxin ? "Có" : "Không"}</td>
+                    <td>{item.nhacungcap_id}</td>
+                    <td className="text-center">{item.date_import}</td>
+                    <td className="text-right">{item.total_qty.toLocaleString('vi-VN')}</td>
+                    <td className="text-right">{item.total_price.toLocaleString('vi-VN')}</td>
+                    <td className="text-left">{item.ghi_chu}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
                             Sửa

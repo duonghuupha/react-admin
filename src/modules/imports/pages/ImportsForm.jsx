@@ -9,7 +9,7 @@ import ImportsProduct from "../commonForm/ImportsProduct";
 import ImportSummary from "../commonForm/ImportsSummary";
 
 function ImportsForm(){
-    const {imports, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
+    const {imports, loading, page, pageSize, total, keyword, productKeyword, setPage, setPageSize, setKeyword, setProductKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
     const {toast} = useToast();
     const [products, setProducts] = useState([]);
     const [form, setForm] = useState({
@@ -50,7 +50,7 @@ function ImportsForm(){
     const addProduct = (product) => {
         setProducts(prev => {
             const existIndex = prev.findIndex(
-                p => p.code === product.code
+                p => p.id === product.id
             );
             // nếu đã có sản phẩm
             if (existIndex !== -1) {
@@ -68,12 +68,13 @@ function ImportsForm(){
             return [
                 ...prev,
                 {
+                    id: product.id,
                     code: product.code,
-                    name: product.name,
+                    name: product.title,
                     unit: product.unit,
                     quantity: 1,
-                    price: product.price,
-                    total: product.price
+                    price: product.exp_price,
+                    total: product.exp_price
                 }
             ];
         });
@@ -116,6 +117,30 @@ function ImportsForm(){
             toast.warning("Chưa có sản phẩm");
             return;
         }
+        const payload = {
+            header: {
+                manu_id: form.manu_id,
+                note: form.note,
+                import_date: form.import_date,
+                total_amount: getTotalAmount()
+            },
+            details: products.map(p => ({
+                product_id: p.id,
+                product_code: p.code,
+                quantity: p.quantity,
+                price: p.price,
+                total: p.total
+            }))
+        };
+
+        try{
+            await createImportApi(payload);
+            toast.success("Lưu phiếu nhập thành công");
+            setProducts([]);
+        }catch(error){
+            toast.error("Lỗi lưu phiếu nhập");
+            console.log(error);
+        }
     }
 
     return (
@@ -123,7 +148,7 @@ function ImportsForm(){
             <div className="row">
                 {/*Left column*/}
                 <div className="col-md-9 border-end">
-                    <ImportsHeader products={mockProducts} onAddProduct={addProduct}/>
+                    <ImportsHeader products={comboProduct} onAddProduct={addProduct} onSearch={setProductKeyword}/>
                     {/*Table*/}
                     <ImportsProduct 
                         products={products} 
@@ -134,7 +159,7 @@ function ImportsForm(){
                 </div>
                 {/*Right column*/}
                 <div className="col-md-3">
-                    <ImportSummary products={products}/>
+                    <ImportSummary products={products} onSubmit={handleSubmit}/>
                 </div>
             </div>
         </div>

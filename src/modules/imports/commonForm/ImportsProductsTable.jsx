@@ -17,13 +17,13 @@ function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
             <table className="table table-bordered align-middle">
                 <thead className="table-light">
                     <tr>
-                        <th style={{width:"60px"}}>STT</th>
-                        <th style={{width:"120px"}}>Mã</th>
+                        <th className="text-center" style={{width:"60px"}}>STT</th>
+                        <th className="text-center" style={{width:"120px"}}>Mã</th>
                         <th>Tên sản phẩm</th>
-                        <th style={{width:"100px"}}>ĐVT</th>
+                        <th className="text-center" style={{width:"100px"}}>ĐVT</th>
                         <th style={{width:"120px"}}>SL</th>
                         <th style={{width:"150px"}}>Giá</th>
-                        <th style={{width:"150px"}}>Thành tiền</th>
+                        <th className="text-end" style={{width:"150px"}}>Thành tiền</th>
                         <th style={{width:"60px"}}></th>
                     </tr>
                 </thead>
@@ -39,7 +39,7 @@ function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                         return(
                             <tr key={p.code}>
                                 <td className="text-center">{index+1}</td>
-                                <td>{p.code}</td>
+                                <td className="text-center">{p.code}</td>
                                 <td>{p.name}</td>
                                 <td className="text-center">{p.unit}</td>
                                 <td style={{width:"90px"}}>

@@ -10,7 +10,7 @@ import ImportsHeader from "../components/ImportsHeader";
 import ImportsTable from "../components/ImportsTable";
 
 function ImportsPage(){
-    const {imports, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
+    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
 

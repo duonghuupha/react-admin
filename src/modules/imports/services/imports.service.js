@@ -99,9 +99,9 @@ export const getListComboManuApi = async () => {
     }
 };
 
-export const getListComboProductApi = async () => {
+export const getListComboProductApi = async (params) => {
     try{
-        const res = await axios.get("/products/combo");
+        const res = await axios.get("/products/combo", {params});
 
         if(res.data.status !== "success"){
             throw new Error(res.data.message || "Không lấy được danh sách sản phẩm")

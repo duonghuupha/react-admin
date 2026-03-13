@@ -1,4 +1,4 @@
-function ImportSummary({ products }) {
+function ImportSummary({ products, onSubmit}) {
     const total = products.reduce((sum, p) => {
         return sum + (p.total || 0)
     }, 0)
@@ -35,13 +35,10 @@ function ImportSummary({ products }) {
             {/* Ghi chú */}
             <div className="mb-3">
                 <label className="form-label">Ghi chú</label>
-                <textarea className="form-control" rows="3"/>
+                <textarea className="form-control" rows="3" style={{resize: "none"}}/>
             </div>
             {/* Button */}
-            <div className="d-grid gap-2">
-                <button className="btn btn-primary">
-                    Lưu tạm
-                </button>
+            <div className="d-grid gap-2" onClick={onSubmit}>
                 <button className="btn btn-success">
                     Hoàn tất
                 </button>

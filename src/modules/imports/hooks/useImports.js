@@ -12,6 +12,7 @@ export default function useImports(){
 
     //search
     const [keyword, setKeyword] = useState('');
+    const [productKeyword, setProductKeyword] = useState("");
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
@@ -51,14 +52,18 @@ export default function useImports(){
     }, []);
 
     // fetch product
-    const fetchComboProduct = useCallback( async () => {
+    const fetchComboProduct = async () => {
         try{
-            const res =  await getListComboProductApi();
+            const res =  await getListComboProductApi({
+                search: {
+                    name: productKeyword
+                },
+            });
             setComboProduct(res.data || []);
         }catch(err){
             console.error("fetchComboProduct error: ", err);
         }
-    }, []);
+    };
 
     const reload = () => {
         setReloadKey((k) => k + 1);
@@ -68,7 +73,7 @@ export default function useImports(){
         fetchImports();
         fetchComboManu();
         fetchComboProduct();
-    }, [page, pageSize, keyword, reloadKey]);
+    }, [page, pageSize, keyword, productKeyword, reloadKey]);
 
     return {
         imports,
@@ -77,9 +82,11 @@ export default function useImports(){
         pageSize,
         total,
         keyword,
+        productKeyword,
         setPage,
         setPageSize,
         setKeyword,
+        setProductKeyword,
         reload,
         comboManu,
         comboProduct,
