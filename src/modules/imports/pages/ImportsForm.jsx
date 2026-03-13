@@ -76,6 +76,18 @@ function ImportsForm(){
         setProducts(newList);
     }
 
+    const updateQuantity = (index, value) => {
+        const newList = [...products];
+        newList[index].quantity = Number(value);
+        setProducts(newList);
+    }
+
+    const updatePrice = (index, value) =>{
+        const newList = [...products];
+        newList[index].price = Number(value);
+        setProducts(newList);
+    }
+
     return (
         <div className="">
             <div className="row">
@@ -83,7 +95,12 @@ function ImportsForm(){
                 <div className="col-md-9 border-end">
                     <ImportsHeader products={mockProducts} onAddProduct={addProduct}/>
                     {/*Table*/}
-                    <ImportsProduct products={products} onRemove={removeProduct}/>
+                    <ImportsProduct 
+                        products={products} 
+                        onRemove={removeProduct}
+                        onUpdateQty={updateQuantity}
+                        onUpdatePrice ={updatePrice}
+                    />
                 </div>
                 {/*Right column*/}
                 <div className="col-md-3">

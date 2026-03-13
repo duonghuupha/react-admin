@@ -1,4 +1,4 @@
-function ImportsProductsTable({products, onRemove}){
+function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
         return (
             <div className="table-responsive">
                 <table className="table table-bordered align-middle">
@@ -35,9 +35,19 @@ function ImportsProductsTable({products, onRemove}){
                                             className="form-control form-control-sm"
                                             value={p.quantity}
                                             min="1"
+                                            onChange={(e) => onUpdateQty(index, e.target.value)}
                                         />
                                     </td>
-                                    <td className="text-end">{p.price}</td>
+                                    <td className="text-end">
+                                        <input
+                                            type="number"
+                                            className="form-control form-control-sm"
+                                            value={p.price}
+                                            onChange={(e)=>
+                                                onUpdatePrice(index,e.target.value)
+                                            }
+                                        />
+                                    </td>
                                     <td className="text-end">{p.total}</td>
                                     <td>
                                         <button  className="btn btn-sm btn-danger" onClick={()=>onRemove(index)}>
