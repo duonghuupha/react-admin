@@ -8,34 +8,53 @@ function ImportsProductsMobile({products,onRemove, onUpdateQty, onUpdatePrice}){
     }
     return(
         <div>
-            {products.map((p,index)=>{
+            {products.map((item,index)=>{
                 return(
-                    <div key={index} className="card mb-2 shadow-sm">
-                        <div className="card-body p-2">
-                            <div className="d-flex justify-content-between">
-                                <div>
-                                    <div className="fw-bold">{p.name}</div>
-                                    <small className="text-muted">{p.code}</small>
+                    <div key={index} className="import-mobile-card">
+                        <div className="mobile-card-header">
+                            <div>
+                                <div className="mobile-product-title">
+                                    {item.name}
                                 </div>
-                                <button className="btn btn-sm btn-danger" onClick={()=>onRemove(index)}>
-                                    <i className="bi bi-trash"></i>
-                                </button>
+                                <div className="mobile-product-code">
+                                    {item.code}
+                                </div>
                             </div>
-                            <hr className="my-2"/>
-                            <div className="row small">
-                                <div className="col-4">
-                                    SL
-                                    <div className="fw-bold">{p.quantity}</div>
+                            <button
+                                className="btn btn-danger btn-sm"
+                                onClick={() => onRemove(index)}
+                            >
+                                <i className="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <div className="mobile-card-body">
+                            <div className="mobile-row">
+                                <div className="mobile-input-group">
+                                    <label>SL</label>
+                                    <input
+                                        type="number"
+                                        value={item.quantity}
+                                        onChange={(e) =>
+                                            onUpdateQty(index, e.target.value)
+                                        }
+                                    />
                                 </div>
-
-                                <div className="col-4">
-                                    Giá
-                                    <div className="fw-bold">{p.price}</div>
+                                <div className="mobile-input-group">
+                                    <label>Giá</label>
+                                    <input
+                                        type="number"
+                                        value={item.price}
+                                        onChange={(e) =>
+                                            onUpdatePrice(index, e.target.value)
+                                        }
+                                    />
                                 </div>
-                                <div className="col-4 text-end">
-                                    Tổng
-                                    <div className="fw-bold text-primary">{p.total}</div>
-                                </div>
+                            </div>
+                            <div className="mobile-total">
+                                Tổng:
+                                <span>
+                                    {Number(item.total).toLocaleString("vi-VN")}
+                                </span>
                             </div>
                         </div>
                     </div>
