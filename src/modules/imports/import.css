@@ -291,6 +291,10 @@ td {
     text-align: right;
 }
 
+.import_form {
+    font-size: 14px;
+}
+
 /* search wrapper */
 
 .imports-search {
@@ -344,6 +348,10 @@ td {
     gap: 10px;
 }
 
+.import_form .form-control {
+    font-size: 14px !important;
+}
+
 /* price */
 
 .item-price {
@@ -361,6 +369,102 @@ td {
 
 .imports-add-new:hover {
     background: #f2f6fb;
+}
+
+.dropdown-search {
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    max-height: 320px;
+}
+
+.dropdown-item-search {
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+.dropdown-item-search:hover {
+    background: #f5f5f5;
+}
+
+.dropdown-item-search.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.dropdown-add-new {
+    padding: 10px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    cursor: pointer;
+    color: #0d6efd;
+}
+
+.dropdown-item-search {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.dropdown-item-search:hover {
+    background: #f7f7f7;
+}
+
+.dropdown-item-search.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.dropdown-item-search.active .text-primary {
+    color: #fff !important;
+}
+
+/* danh sách sản phẩm scroll */
+.dropdown-product-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* footer cố định */
+.dropdown-footer {
+    padding: 8px 12px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    text-align: center;
+}
+
+.dropdown-footer:hover {
+    background: #f8f9fa;
+}
+
+.imports-table-wrapper{
+    height: calc(100vh - 210px);
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+}
+
+.imports-table-wrapper table{
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.imports-table-wrapper thead{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f8f9fa;
+}
+.imports-table-wrapper thead th{
+    border-bottom: 2px solid #dee2e6;
+    background: #f8f9fa;
 }
 
 @media (max-width: 768px) {

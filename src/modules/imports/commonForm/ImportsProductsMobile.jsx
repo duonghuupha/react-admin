@@ -1,4 +1,4 @@
-function ImportsProductsMobile({products,onRemove}){
+function ImportsProductsMobile({products,onRemove, onUpdateQty, onUpdatePrice}){
     if(products.length === 0){
         return(
             <div className="text-center py-5 text-muted">

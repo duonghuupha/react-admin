@@ -53,6 +53,9 @@ export default function useImports(){
 
     // fetch product
     const fetchComboProduct = async () => {
+        if(!productKeyword || productKeyword.trim() === ""){
+            return;
+        }
         try{
             const res =  await getListComboProductApi({
                 search: {

@@ -1,7 +1,8 @@
 import "../import.css";
 
 import { useState } from "react";
-import useImports from "../hooks/useImports";
+import { replace, useNavigate } from "react-router-dom";
+import useImports from "../hooks/useImportForm";
 import {useToast} from "../../../context/ToastContext";
 
 import ImportsHeader from "../commonForm/ImportsHeader";
@@ -9,43 +10,38 @@ import ImportsProduct from "../commonForm/ImportsProduct";
 import ImportSummary from "../commonForm/ImportsSummary";
 
 function ImportsForm(){
-    const {imports, loading, page, pageSize, total, keyword, productKeyword, setPage, setPageSize, setKeyword, setProductKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
+    const {productKeyword, setProductKeyword, comboManu, comboProduct, createImportApi} = useImports();
     const {toast} = useToast();
+    const navigate = useNavigate();
+    const [manufacturer, setManufacturer] = useState(null);
+    const [status, setStatus] = useState(null);
     const [products, setProducts] = useState([]);
+    const generateImportCode = () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        const random = Math.random()
+            .toString(36)
+            .substring(2, 6)
+            .toUpperCase();
+        return `PN-${year}${month}${day}-${random}`;
+    };
     const [form, setForm] = useState({
-        manu_id: "",
-        note: "",
-        import_date: new Date().toISOString().slice(0, 10),
-        code: ""
+        code: generateImportCode(),
+        nhacungcap_id: "",
+        date_import: new Date().toISOString().slice(0, 10),
+        ghi_chu: "",
+        status: "2"
     });
+
     const getTotalAmount = () => {
         return products.reduce((sum, p) => sum + p.total, 0);
     }
 
-    // mock Data
-    const mockProducts = [
-        {
-            id:1,
-            code:"SP001",
-            name:"Thuốc kháng sinh A",
-            unit:"Lọ",
-            price:20000
-        },
-        {
-            id:2,
-            code:"SP002",
-            name:"Vitamin tổng hợp",
-            unit:"Hộp",
-            price:15000
-        },
-        {
-            id:3,
-            code:"SP003",
-            name:"Thuốc giảm đau",
-            unit:"Vỉ",
-            price:10000
-        }
-    ];
+    const getTotalQty = () =>{
+        return products.reduce((sum, p) => sum + p.quantity, 0);
+    }
 
     const addProduct = (product) => {
         setProducts(prev => {
@@ -73,8 +69,9 @@ function ImportsForm(){
                     name: product.title,
                     unit: product.unit,
                     quantity: 1,
-                    price: product.exp_price,
-                    total: product.exp_price
+                    price: product.imp_price,
+                    total: product.imp_price,
+                    exp_price: product.exp_price
                 }
             ];
         });
@@ -112,43 +109,54 @@ function ImportsForm(){
         });
     }
 
+    const updateFormData = (field, value) => {
+        setForm(prev => ({
+            ...prev,
+            [field] : value
+        }));
+    };
+
+    const handleCancel = () => {
+        navigate("/imports", { replace: true })
+    }
+
     const handleSubmit = async() => {
         if(products.length === 0){
             toast.warning("Chưa có sản phẩm");
             return;
         }
+        
+        if(!form.nhacungcap_id){
+            toast.warning("Vui lòng chọn nhà cung cấp");
+            return;
+        }
+
         const payload = {
-            header: {
-                manu_id: form.manu_id,
-                note: form.note,
-                import_date: form.import_date,
-                total_amount: getTotalAmount()
-            },
-            details: products.map(p => ({
-                product_id: p.id,
-                product_code: p.code,
-                quantity: p.quantity,
-                price: p.price,
-                total: p.total
-            }))
+            ...form,
+            total_qty: getTotalQty(),
+            total_price: getTotalAmount(),
+            products
         };
 
         try{
             await createImportApi(payload);
-            toast.success("Lưu phiếu nhập thành công");
-            setProducts([]);
-        }catch(error){
-            toast.error("Lỗi lưu phiếu nhập");
-            console.log(error);
+            toast.success("Thêm mới phiếu nhập thành công");
+            navigate("/imports", { replace: true });
+        }catch(err){
+            toast.error(err.message);
         }
     }
 
     return (
-        <div className="">
+        <div className="import_form">
             <div className="row">
                 {/*Left column*/}
                 <div className="col-md-9 border-end">
-                    <ImportsHeader products={comboProduct} onAddProduct={addProduct} onSearch={setProductKeyword}/>
+                    <ImportsHeader 
+                        products={comboProduct} 
+                        onAddProduct={addProduct} 
+                        onSearch={setProductKeyword}
+                    />
                     {/*Table*/}
                     <ImportsProduct 
                         products={products} 
@@ -159,7 +167,14 @@ function ImportsForm(){
                 </div>
                 {/*Right column*/}
                 <div className="col-md-3">
-                    <ImportSummary products={products} onSubmit={handleSubmit}/>
+                    <ImportSummary 
+                        products={products} 
+                        comboManu={comboManu}
+                        formData={form}
+                        onChange={updateFormData}
+                        onSubmit={handleSubmit}
+                        onCancel={handleCancel}
+                    />
                 </div>
             </div>
         </div>

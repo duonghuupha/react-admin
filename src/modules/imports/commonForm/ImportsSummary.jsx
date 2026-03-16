@@ -1,26 +1,55 @@
-function ImportSummary({ products, onSubmit}) {
+import Select from "react-select";
+
+function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCancel}) {
+
+    const manuOptions = comboManu.map(item => ({
+        value: item.id,
+        label: item.title
+    }));
+
+    const statusOptions = [
+        {value:"1", label:"Phiếu tạm"},
+        {value:"2", label:"Hoàn tất"}
+    ];
+    
+    const selectedStatus = statusOptions.find(
+        item => item.value === formData.status
+    )
+
+    const selectedManufacturer = manuOptions.find(
+        opt => opt.value === formData.nhacungcap_id
+    );
+
     const total = products.reduce((sum, p) => {
         return sum + (p.total || 0)
-    }, 0)
+    }, 0);
+    
     return (
         <div className="">
             {/* Nhà cung cấp */}
             <div className="mb-3">
                 <label className="form-label">Nhà cung cấp</label>
-                <input className="form-control" placeholder="Tìm nhà cung cấp"/>
+                <Select
+                    options={manuOptions}
+                    placeholder={"Chọn nhà cung cấp"}
+                    value={selectedManufacturer}
+                    onChange={(selected) => onChange("nhacungcap_id", selected?.value || "")}
+                />
             </div>
             {/* Mã phiếu */}
             <div className="mb-3">
                 <label className="form-label">Mã phiếu nhập</label>
-                <input className="form-control" />
+                <input className="form-control" value={formData.code} readOnly/>
             </div>
             {/* Trạng thái */}
             <div className="mb-3">
                 <label className="form-label">Trạng thái</label>
-                <select className="form-select">
-                    <option value="draft">Phiếu tạm</option>
-                    <option value="done">Hoàn tất</option>
-                </select>
+                <Select
+                    options={statusOptions}
+                    placeholder="Trạng thái"
+                    value={selectedStatus}
+                    onChange={(selected) => onChange("status", selected?.value || "")}
+                />
             </div>
             <hr />
             {/* Tổng tiền */}
@@ -35,12 +64,17 @@ function ImportSummary({ products, onSubmit}) {
             {/* Ghi chú */}
             <div className="mb-3">
                 <label className="form-label">Ghi chú</label>
-                <textarea className="form-control" rows="3" style={{resize: "none"}}/>
+                <textarea className="form-control" rows="3" style={{resize: "none"}} onChange={(e) => onChange("note", e.target.value)}/>
             </div>
             {/* Button */}
-            <div className="d-grid gap-2" onClick={onSubmit}>
+            <div className="d-grid gap-2 mb-2" onClick={onSubmit}>
                 <button className="btn btn-success">
                     Hoàn tất
+                </button>
+            </div>
+            <div className="d-grid gap-2" onClick={onCancel}>
+                <button className="btn btn-danger">
+                    Hủy bỏ
                 </button>
             </div>
         </div>

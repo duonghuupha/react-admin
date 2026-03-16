@@ -24,6 +24,23 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
         }, 300);
     }, [productKeyword]);
 
+    useEffect(() => {
+        const handleGlobalKey = (e) => {
+            if(e.key === "Escape"){
+                setShowDropDown(false);
+                setActiveIndex(-1);
+            }
+        };
+        document.addEventListener("keydown", handleGlobalKey);
+        return () => {
+            document.removeEventListener("keydown", handleGlobalKey);
+        }
+    }, []);
+
+    useEffect(() => {
+        setActiveIndex(-1);
+    }, [products]);
+
     const handleKeyDown = (e) => {
         if(!showDropDown) return;
 
@@ -49,7 +66,9 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
         }
 
         if(e.key === "Escape"){
+            e.preventDefault();
             setShowDropDown(false);
+            setActiveIndex(-1);
         }
     };
 
@@ -61,29 +80,6 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
         setShowDropDown(false);
         inputRef.current.focus();
     }
-
-    /*const [results, setResults] = useState([]);
-    const handleSearch = (value) => {
-        setProductKeyword(value);
-        if(onSearch){
-            onSearch(value);
-        }
-    };
-
-    const selectProduct = (product) => {
-        onAddProduct(product);
-        setProductKeyword("");
-        setResults([]);
-    };
-
-    useEffect(() => {
-        if(!productKeyword){
-            setResults([]);
-            return;
-        }
-
-        setResults(products || []);
-    }, [products]);*/
 
     return (
         <div className="imports-search mb-2">
@@ -102,32 +98,38 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
                 }}
             />
             {showDropDown && products.length > 0 && (
-                <div className="imports-dropdown">
-                    {products.map(p => (
-                        <div
-                            key={p.id}
-                            className="imports-item"
-                            onClick={()=>selectProduct(p)}
-                        >
-                            <div className="item-info">
-                                <div className="item-name">
-                                    {p.title}
-                                </div>
-                                <div className="item-sub">
-                                    <span className="item-code">
-                                        {p.code}
-                                    </span>
-                                    <span className="item-stock">
-                                        Tồn: {p.stock ?? 0}
-                                    </span>
+                <div className="dropdown-search">
+                    {/* danh sách sản phẩm */}
+                    <div className="dropdown-product-list">
+                        {products.map((item, index) => (
+                            <div 
+                                key={item.id}
+                                className={`dropdown-item-search ${index === activeIndex ? "active" : ""}`}
+                                onClick={() => handleSelect(item)}
+                            >
+                                <div className="d-flex justify-content-between">
+                                    <div>
+                                        <div className="fw-semibold">
+                                            {item.title}
+                                        </div>
+                                        <div className="text-muted small">
+                                            {item.code} | {item.unit}
+                                        </div>
+                                    </div>
+                                    <div className="text-end small">
+                                        <div>
+                                            Tồn kho: <b>{item.stock || 0}</b>
+                                        </div>
+                                        <div className="text-primary">
+                                            {Number(item.imp_price || 0).toLocaleString("vi-VN")}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="item-price">
-                                {Number(p.exp_price).toLocaleString()}
-                            </div>
-                        </div>
-                    ))}
-                    <div className="imports-add-new">
+                        ))}
+                    </div>
+                    {/* footer thêm mới */}
+                    <div className="dropdown-footer">
                         + Thêm mới hàng hóa
                     </div>
                 </div>

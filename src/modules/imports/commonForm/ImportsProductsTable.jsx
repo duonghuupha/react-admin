@@ -13,18 +13,26 @@ function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
     };
 
     return (
-        <div className="table-responsive">
+        <div className="imports-table-wrapper">
             <table className="table table-bordered align-middle">
+                <colgroup style={{width: "5%"}}></colgroup>
+                <colgroup style={{width: "10%"}}></colgroup>
+                <colgroup style={{width: "35%"}}></colgroup>
+                <colgroup style={{width: "10%"}}></colgroup>
+                <colgroup style={{width: "10%"}}></colgroup>
+                <colgroup style={{width: "15%"}}></colgroup>
+                <colgroup style={{width: "15%"}}></colgroup>
+                <colgroup style={{width: "5%"}}></colgroup>
                 <thead className="table-light">
                     <tr>
-                        <th className="text-center" style={{width:"60px"}}>STT</th>
-                        <th className="text-center" style={{width:"120px"}}>Mã</th>
+                        <th className="text-center">STT</th>
+                        <th className="text-center">Mã</th>
                         <th>Tên sản phẩm</th>
-                        <th className="text-center" style={{width:"100px"}}>ĐVT</th>
-                        <th style={{width:"120px"}}>SL</th>
-                        <th style={{width:"150px"}}>Giá</th>
-                        <th className="text-end" style={{width:"150px"}}>Thành tiền</th>
-                        <th style={{width:"60px"}}></th>
+                        <th className="text-center">ĐVT</th>
+                        <th>SL</th>
+                        <th>Giá</th>
+                        <th className="text-end">Thành tiền</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
