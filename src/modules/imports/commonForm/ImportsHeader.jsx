@@ -8,6 +8,7 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
 
     const inputRef = useRef(null);
     const debounceRef = useRef(null);
+    const wrapperRef = useRef(null);
 
     useEffect(() => {
         if(debounceRef.current){
@@ -40,6 +41,20 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
     useEffect(() => {
         setActiveIndex(-1);
     }, [products]);
+
+    useEffect(() => {
+        const handleClickOutSide = (e) =>{
+            if(wrapperRef.current && !wrapperRef.current.contains(e.target)){
+                setShowDropDown(false);
+                setActiveIndex(-1);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutSide);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutSide);
+        }
+    }, []);
 
     const handleKeyDown = (e) => {
         if(!showDropDown) return;
@@ -82,7 +97,7 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
     }
 
     return (
-        <div className="imports-search mb-2">
+        <div className="imports-search mb-2" ref={wrapperRef}>
             <input
                 ref={inputRef}
                 type="text"
@@ -105,7 +120,7 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
                             <div 
                                 key={item.id}
                                 className={`dropdown-item-search ${index === activeIndex ? "active" : ""}`}
-                                onClick={() => handleSelect(item)}
+                                onMouseDown={() => handleSelect(item)}
                             >
                                 <div className="d-flex justify-content-between">
                                     <div>

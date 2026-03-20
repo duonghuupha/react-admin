@@ -7,29 +7,6 @@ function ProductCard({item, index, page, pageSize, onEdit, onDelete}){
                 <span className="product-index">#{stt}</span>
                 <span className="product-name">{item.title}</span>
             </div>
-            {/*}
-            <div className="product-card-body">
-                <div className="row">
-                    <span>Đơn vị tính:</span>
-                    <strong>{item.donvitinh}</strong>
-                </div>
-                <div className="row">
-                    <span>Loại sản phẩm:</span>
-                    <strong>{item.loaisanpham}</strong>
-                </div>
-                <div className="row">
-                    <span>Giá nhập:</span>
-                    <strong>{item.imp_price.toLocaleString('vi-VN')}</strong>
-                </div>
-                <div className="row">
-                    <span>Giá bán:</span>
-                    <strong>{item.exp_price.toLocaleString('vi-VN')}</strong>
-                </div>
-                <div className="row">
-                    <span>Tồn kho:</span>
-                    <strong>{item.stock >= 0 ? item.stock : ''}</strong>
-                </div>
-            </div>*/}
             <div className="card-grid">
                 <div className="card-item">
                     <span>Đơn vị tính:</span>

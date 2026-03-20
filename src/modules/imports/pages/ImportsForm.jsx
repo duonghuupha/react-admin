@@ -4,6 +4,7 @@ import { useState } from "react";
 import { replace, useNavigate } from "react-router-dom";
 import useImports from "../hooks/useImportForm";
 import {useToast} from "../../../context/ToastContext";
+import DesktopOnly from "../../../components/DesktopOnly";
 
 import ImportsHeader from "../commonForm/ImportsHeader";
 import ImportsProduct from "../commonForm/ImportsProduct";
@@ -13,9 +14,8 @@ function ImportsForm(){
     const {productKeyword, setProductKeyword, comboManu, comboProduct, createImportApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
-    const [manufacturer, setManufacturer] = useState(null);
-    const [status, setStatus] = useState(null);
     const [products, setProducts] = useState([]);
+
     const generateImportCode = () => {
         const now = new Date();
         const year = now.getFullYear();
@@ -148,36 +148,38 @@ function ImportsForm(){
     }
 
     return (
-        <div className="import_form">
-            <div className="row">
-                {/*Left column*/}
-                <div className="col-md-9 border-end">
-                    <ImportsHeader 
-                        products={comboProduct} 
-                        onAddProduct={addProduct} 
-                        onSearch={setProductKeyword}
-                    />
-                    {/*Table*/}
-                    <ImportsProduct 
-                        products={products} 
-                        onRemove={removeProduct}
-                        onUpdateQty={updateQuantity}
-                        onUpdatePrice ={updatePrice}
-                    />
-                </div>
-                {/*Right column*/}
-                <div className="col-md-3">
-                    <ImportSummary 
-                        products={products} 
-                        comboManu={comboManu}
-                        formData={form}
-                        onChange={updateFormData}
-                        onSubmit={handleSubmit}
-                        onCancel={handleCancel}
-                    />
+        <DesktopOnly>
+            <div className="import_form">
+                <div className="row">
+                    {/*Left column*/}
+                    <div className="col-md-9 border-end">
+                        <ImportsHeader 
+                            products={comboProduct} 
+                            onAddProduct={addProduct} 
+                            onSearch={setProductKeyword}
+                        />
+                        {/*Table*/}
+                        <ImportsProduct 
+                            products={products} 
+                            onRemove={removeProduct}
+                            onUpdateQty={updateQuantity}
+                            onUpdatePrice ={updatePrice}
+                        />
+                    </div>
+                    {/*Right column*/}
+                    <div className="col-md-3">
+                        <ImportSummary 
+                            products={products} 
+                            comboManu={comboManu}
+                            formData={form}
+                            onChange={updateFormData}
+                            onSubmit={handleSubmit}
+                            onCancel={handleCancel}
+                        />
+                    </div>
                 </div>
             </div>
-        </div>
+        </DesktopOnly>
     );
 }
 

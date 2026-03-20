@@ -8,6 +8,7 @@ import {useToast} from "../../../context/ToastContext";
 
 import ImportsHeader from "../components/ImportsHeader";
 import ImportsTable from "../components/ImportsTable";
+import ImportsMobileList from "../components/ImportsMobileList";
 
 function ImportsPage(){
     const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
@@ -51,7 +52,16 @@ function ImportsPage(){
                 />  
             </div>
             <div className="mobile-list">
-
+                <ImportsMobileList
+                    data={imports}
+                    loading={loading}
+                    page={page}
+                    pageSize={pageSize}
+                    total={total}
+                    onPageChange={setPage}
+                    onPageSizeChange={setPageSize}
+                    onEdit={handleEdit}
+                />
             </div>
         </div>
     );
