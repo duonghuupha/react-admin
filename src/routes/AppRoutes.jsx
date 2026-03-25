@@ -10,6 +10,7 @@ import {dashboardRoutes} from "../modules/dashboard";
 import productRoutes from "../modules/products/product.routes";
 import customerRoutes from "../modules/customer/customer.routes";
 import importRoutes from "../modules/imports/import.routes";
+import sellersRoutes from "../modules/sellers/sellers.routes";
 
 function AppRoutes() {
     return (
@@ -33,6 +34,10 @@ function AppRoutes() {
                 ))}
 
                 {importRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
+                ))}
+
+                {sellersRoutes.map((routes, index) => (
                     <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 
