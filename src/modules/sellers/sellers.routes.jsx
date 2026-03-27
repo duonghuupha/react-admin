@@ -1,10 +1,14 @@
 import SellersPage from './pages/SellersPage';
-//import ImportsForm from './pages/ImportsForm';
+import SellersForm from './pages/SellersForm';
 
 const sellersRoutes = [
     {
         path: "sellers",
         element: <SellersPage/>
+    },
+    {
+        path: "sellers/create",
+        element: <SellersForm/>
     }
 ];
 

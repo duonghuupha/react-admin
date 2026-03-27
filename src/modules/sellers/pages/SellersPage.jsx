@@ -6,6 +6,7 @@ import { useToast } from "../../../context/ToastContext";
 
 import SellersHeader from "../components/SellersHeader";
 import SellersTable from  "../components/SellersTable";
+import SellersMobileList from "../components/SellersMobileList";
 
 function SellersPage(){
     const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, createSellersApi, updateSellersApi, deleteSellersApi} = useSellers();
@@ -16,16 +17,8 @@ function SellersPage(){
         navigate('selles/create');
     }
 
-    const handleEdit = (item) => {
+    const handleDetail = (item) => {
         console.log('Update');
-    }
-
-    const handleDeleteClick = (item) => {
-        console.log("Delete");
-    }
-
-    const handleConfirmDelete = () => {
-        console.log("'Confirm Delete");
     }
     
     return (
@@ -42,11 +35,22 @@ function SellersPage(){
                     page={page}
                     pageSize={pageSize}
                     total={total}
-                    onEdit={handleEdit}
-                    onDelete={handleDeleteClick}
+                    onDetail={handleDetail}
                     onPageChange={setPage}
                     onPageSizeChange={setPageSize}
                 />  
+            </div>
+            <div className="mobile-list">
+                <SellersMobileList
+                    data={sellers}
+                    loading={loading}
+                    page={page}
+                    pageSize={pageSize}
+                    total={total}
+                    onPageChange={setPage}
+                    onPageSizeChange={setPageSize}
+                    onDetail={handleDetail}
+                />
             </div>
         </div>
     );

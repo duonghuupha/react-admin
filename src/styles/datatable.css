@@ -15,7 +15,7 @@
 
 /* HEADER */
 .header-table th {
-    background: #f1f5f9;
+    background: #ccc;
     font-weight: 600;
     font-size: 13px;
     padding: 10px;
@@ -32,14 +32,14 @@
 .body-table td {
     padding: 10px;
     font-size: 14px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #ccc;
     word-break: break-word;
 }
 
 /* BORDER CELL (PC) */
 .body-table td,
 .header-table th {
-    border-right: 1px solid #e5e7eb;
+    border-right: 1px solid #ccc;
 }
 
 .body-table td:last-child,
