@@ -14,7 +14,7 @@ function SellersPage(){
     const navigate = useNavigate();
 
     const handleCreate = () => {
-        navigate('selles/create');
+        navigate('/sellers/create');
     }
 
     const handleDetail = (item) => {

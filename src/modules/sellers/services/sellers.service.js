@@ -84,9 +84,9 @@ export const deleteSellersApi = async (id) => {
  * Lấy danh sách khách hàng (dạng combo)
  * @returns 
  */
-export const getListComboCustomerApi = async () => {
+export const getListComboCustomerApi = async (params) => {
     try{
-        const res = await axios.get("/customer/combo");
+        const res = await axios.get("/customer/combo", {params});
 
         if(res.data.status !== "success") {
             throw new Error(res.data.message || "Không lấy được danh sách khách hàng");
