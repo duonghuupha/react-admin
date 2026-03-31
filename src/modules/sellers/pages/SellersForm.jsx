@@ -19,7 +19,7 @@ function SellersForm(){
         console.log("hi");
     } 
     <DesktopOnly>
-        <div className="import_row">
+        <div className="import_form">
             <div className="row">
                 <div className="col-md-9 border-end">
                     <SellersHeader
@@ -30,7 +30,7 @@ function SellersForm(){
                     {/*Table*/}
                 </div>
                 <div className="col-md-3">
-
+                    
                 </div>
             </div>
         </div>

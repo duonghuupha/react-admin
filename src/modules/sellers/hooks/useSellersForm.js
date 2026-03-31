@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { createSellersApi, getListComboCustomerApi, getListComboProductApi } from "../services/sellers.service";
 
-export default function useSellers(){
+export default function useSellersForm(){
     //search
     const [productKeyword, setProductKeyword] = useState("");
     const [customerKeyword, setCustomerKeyword] = useState("");
