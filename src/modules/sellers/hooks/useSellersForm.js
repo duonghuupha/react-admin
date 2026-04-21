@@ -11,10 +11,7 @@ export default function useSellersForm(){
     const [comboProduct, setComboProduct] = useState([]);
 
     // fetch customer
-    const fetchComboCustomer = useCallback( async () => {
-        if(!customerKeyword || customerKeyword.trim() === ""){
-            return;
-        }
+    const fetchComboCustomer = async () => {
         try{
             const res =  await getListComboCustomerApi({
                 search: {
@@ -25,7 +22,7 @@ export default function useSellersForm(){
         }catch(err){
             console.error("fetchComboCustomer error: ", err);
         }
-    }, []);
+    };
 
     // fetch product
     const fetchComboProduct = async () => {
@@ -46,6 +43,9 @@ export default function useSellersForm(){
 
     useEffect(() => {
         fetchComboCustomer();
+    }, [customerKeyword])
+
+    useEffect(() => {
         fetchComboProduct();
     }, [productKeyword]);
 
