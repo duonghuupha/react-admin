@@ -169,6 +169,7 @@ function SellersForm(){
                             onRemove={()=>{}} 
                             onUpdateQty={()=>{}} 
                             onUpdatePrice={()=>{}}
+                            onUpdateDiscount={()=>{}}
                         />
                     </div>
                     <div className="col-md-3">

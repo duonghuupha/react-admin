@@ -1,5 +1,5 @@
 import { useState } from "react";
-function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
+function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice, onUpdateDiscount}){
     const [priceInputs, setPriceInputs] = useState({});
 
     const formatMoney = (value) => {
@@ -17,9 +17,10 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
             <table className="table table-bordered align-middle">
                 <colgroup style={{width: "5%"}}></colgroup>
                 <colgroup style={{width: "10%"}}></colgroup>
-                <colgroup style={{width: "35%"}}></colgroup>
+                <colgroup style={{width: "25%"}}></colgroup>
                 <colgroup style={{width: "10%"}}></colgroup>
                 <colgroup style={{width: "10%"}}></colgroup>
+                <colgroup style={{width: "15%"}}></colgroup>
                 <colgroup style={{width: "15%"}}></colgroup>
                 <colgroup style={{width: "15%"}}></colgroup>
                 <colgroup style={{width: "5%"}}></colgroup>
@@ -31,6 +32,7 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                         <th className="text-center">ĐVT</th>
                         <th>SL</th>
                         <th>Giá</th>
+                        <th>Giảm giá</th>
                         <th className="text-end">Thành tiền</th>
                         <th></th>
                     </tr>
@@ -50,6 +52,7 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                                 <td className="text-center">{p.code}</td>
                                 <td>{p.name}</td>
                                 <td className="text-center">{p.unit}</td>
+                                {/* 🔥 SỐ LƯỢNG */}
                                 <td style={{width:"90px"}}>
                                     <input
                                         type="number"
@@ -59,6 +62,7 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                                         onChange={(e) => onUpdateQty(index, e.target.value)}
                                     />
                                 </td>
+                                {/* 🔥GIÁ */}
                                 <td className="text-end">
                                     <input
                                         type="number"
@@ -86,6 +90,22 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                                             });
                                         }}
                                     />
+                                </td>
+                                {/* 🔥 GIẢM GIÁ */}
+                                <td>
+                                    <input
+                                        type="number"
+                                        className="form-control text-end"
+                                        value={p.discount || ""}
+                                        onChange={(e) =>
+                                            onUpdateDiscount(index, e.target.value)
+                                        }
+                                    />
+                                    <div className="small text-muted text-end">
+                                        {p.discount <= 100
+                                            ? "% giảm"
+                                            : "VNĐ"}
+                                    </div>
                                 </td>
                                 <td className="text-end">{(p.total).toLocaleString("vi-VN")}</td>
                                 <td>

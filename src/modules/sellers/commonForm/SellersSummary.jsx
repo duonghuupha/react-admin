@@ -1,13 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Select from "react-select";
 
 function SellersSummary({ products, comboCustomer, formData, onSearch, onChange, onSubmit, onCancel}) {
 
     const [inputValue, setInputValue] = useState("");
 
+    const debounceRef = useRef(null);
+
     const customerOptions = (comboCustomer || []).map(item => ({
         value: item.id,
-        label: item.title || item.name
+        label: item.title || item.name,
+        phone: item.phone,
+        address: item.address
     }));
 
     const selectedCustomer = customerOptions.find(
@@ -36,18 +40,32 @@ function SellersSummary({ products, comboCustomer, formData, onSearch, onChange,
                     options={customerOptions}
                     placeholder={"Chọn khách hàng"}
                     value={selectedCustomer}
-                    inputValue={inputValue}
                     onChange={(selected) => {
                         handleSelect(selected);
-                        setInputValue(selected?.label || ""); // reset sau khi chọn
+                        //setInputValue(selected?.label || ""); // reset sau khi chọn
                     }}
                     onInputChange={(value, meta) => {
                         if(meta.action === "input-change"){
-                            setInputValue(value); // hiện thị text
-                            onSearch(value); // gọi APi
+                            clearTimeout(debounceRef.current);
+                            debounceRef.current = setTimeout(() => {
+                                onSearch(value); // Gọi API
+                            }, 300);
                         }
                     }}
                     isClearable
+                    openMenuOnFocus
+                    isSearchable
+                    noOptionsMessage={() => "Không có dữ liệu"}
+                    formatOptionLabel={(item) => (
+                        <div>
+                            <div style={{fontWeight: 600}}>
+                                {item.label}
+                            </div>
+                            <div style={{fontSize: "13px", color: "#6c757d"}}>
+                                {item.phone || ""} {item.address ? `- ${item.address}` : ""}
+                            </div>
+                        </div>
+                    )}
                 />
             </div>
             <hr />
