@@ -62,6 +62,7 @@ function SellersForm(){
                 newList[existIndex] = {
                     ...item,
                     quantity: newQty,
+                    discount: 0,
                     total: newQty * item.price
                 };
                 return newList;
@@ -75,6 +76,7 @@ function SellersForm(){
                     name: product.title,
                     unit: product.unit,
                     quantity: 1,
+                    discount: 0,
                     price: product.imp_price,
                     total: product.imp_price,
                     exp_price: product.exp_price
@@ -82,6 +84,15 @@ function SellersForm(){
             ];
         });
     };
+
+    const calculateTotal = (qty, price, discount) => {
+        const sub = qty * price;
+        if(!discount) return sub;
+        if(discount <= 100){
+            return sub - (sub * discount/100);
+        }
+        return sub - discount;
+    }
 
     const removeProduct = (index) => {
         const newList = [...products];
@@ -96,7 +107,8 @@ function SellersForm(){
             newList[index] = {
                 ...newList[index],
                 quantity: qty,
-                total: qty * newList[index].price
+                //total: qty * newList[index].price
+                total: calculateTotal(qty, newList[index].price, newList[index].discount)
             };
             return newList;
         });
@@ -113,6 +125,10 @@ function SellersForm(){
             };
             return newList;
         });
+    }
+
+    const updateDiscount = (index, value) => {
+
     }
 
     const updateFormData = (field, value) => {
@@ -166,9 +182,9 @@ function SellersForm(){
                         {/*Table*/}
                         <SellersProduct 
                             products={products} 
-                            onRemove={()=>{}} 
-                            onUpdateQty={()=>{}} 
-                            onUpdatePrice={()=>{}}
+                            onRemove={removeProduct} 
+                            onUpdateQty={updateQuantity} 
+                            onUpdatePrice={updatePrice}
                             onUpdateDiscount={()=>{}}
                         />
                     </div>
