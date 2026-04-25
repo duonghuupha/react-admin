@@ -1,15 +1,16 @@
 import { useState } from "react";
 function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice, onUpdateDiscount}){
     const [priceInputs, setPriceInputs] = useState({});
+    const [discountInputs, setDiscountInputs] = useState({});
 
     const formatMoney = (value) => {
-        if (!value && value !== 0) return "";
-        return new Intl.NumberFormat("vi-VN").format(value);
+        if (value === "" || value === null || value === undefined) return "";
+        return Number(value).toLocaleString("vi-VN");
     };
 
     const parseMoney = (value) => {
-        if (!value) return 0;
-        return Number(value.replace(/,/g, ""));
+        if (!value) return "";
+        return value.replace(/\D/g, "");
     };
 
     return (
@@ -55,32 +56,37 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice, o
                                 {/* 🔥 SỐ LƯỢNG */}
                                 <td style={{width:"90px"}}>
                                     <input
-                                        type="number"
-                                        className="form-control form-control-sm"
-                                        value={p.quantity || ""}
+                                        type="text"
+                                        inputMode="nummeric"
+                                        className="form-control form-control-sm text-end"
+                                        value={p.quantity ?? ""}
                                         min="1"
-                                        onChange={(e) => onUpdateQty(index, e.target.value)}
+                                        onChange={(e) => {
+                                            const raw = parseMoney(e.target.value);
+                                            onUpdateQty(index, raw);
+                                        }}  
                                     />
                                 </td>
                                 {/* 🔥GIÁ */}
                                 <td className="text-end">
                                     <input
-                                        type="number"
-                                        className="form-control form-control-sm"
+                                        type="text"
+                                        inputMode="numeric"
+                                        className="form-control form-control-sm text-end"
                                         value={
                                             priceInputs[index] !== undefined
-                                                ? priceInputs[index]
+                                                ? formatMoney(priceInputs[index])
                                                 : formatMoney(p.price)
                                         }
                                         onChange={(e) => {
-                                            const raw = e.target.value.replace(/,/g, "");
-                                            if (!/^\d*$/.test(raw)) return;
+                                            const raw = parseMoney(e.target.value);
+
                                             setPriceInputs(prev => ({
                                                 ...prev,
                                                 [index]: raw
                                             }));
-                                            onUpdatePrice(index, Number(raw));
 
+                                            onUpdatePrice(index, raw);
                                         }}
                                         onBlur={() => {
                                             setPriceInputs(prev => {
@@ -92,20 +98,34 @@ function SellersProductsTable({products, onRemove, onUpdateQty, onUpdatePrice, o
                                     />
                                 </td>
                                 {/* 🔥 GIẢM GIÁ */}
-                                <td>
+                                <td className="text-end">
                                     <input
-                                        type="number"
-                                        className="form-control text-end"
-                                        value={p.discount || ""}
-                                        onChange={(e) =>
-                                            onUpdateDiscount(index, e.target.value)
+                                        type="text"
+                                        inputMode="numeric"
+                                        className="form-control form-control-sm text-end"
+                                        value={
+                                            discountInputs[index] !== undefined
+                                                ? formatMoney(discountInputs[index])
+                                                : formatMoney(p.discount)
                                         }
+                                        onChange={(e) => {
+                                            const raw = parseMoney(e.target.value);
+
+                                            setDiscountInputs(prev => ({
+                                                ...prev,
+                                                [index]: raw
+                                            }));
+
+                                            onUpdateDiscount(index, raw);
+                                        }}
+                                        onBlur={() => {
+                                            setDiscountInputs(prev => {
+                                                const newState = { ...prev };
+                                                delete newState[index];
+                                                return newState;
+                                            });
+                                        }}
                                     />
-                                    <div className="small text-muted text-end">
-                                        {p.discount <= 100
-                                            ? "% giảm"
-                                            : "VNĐ"}
-                                    </div>
                                 </td>
                                 <td className="text-end">{(p.total).toLocaleString("vi-VN")}</td>
                                 <td>

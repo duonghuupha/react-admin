@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import Select from "react-select";
 
-function SellersSummary({ products, comboCustomer, formData, onSearch, onChange, onSubmit, onCancel}) {
+function SellersSummary({ products, comboCustomer, customerDebt, formData, onSearch, onChange, onSubmit, onCancel}) {
 
-    const [inputValue, setInputValue] = useState("");
+    const [discountInput, setDiscountInput] = useState("");
+    const [paidInput, setPaidInput] = useState("");
 
     const debounceRef = useRef(null);
 
@@ -22,9 +23,48 @@ function SellersSummary({ products, comboCustomer, formData, onSearch, onChange,
         return sum + (p.total || 0)
     }, 0);
 
+    const total_qty = products.reduce((sum, p) => {
+        return sum + (p.quantity || 0)
+    }, 0);
+
     const handleSelect = (selected) => {
         onChange("customer_id", selected?.value || "");
     };
+
+    const formatMoney = (value) => {
+        if (value === "" || value === null || value === undefined) return "";
+        return Number(value).toLocaleString("vi-VN");
+    };
+
+    const parseMoney = (value) => {
+        if (!value) return "";
+        return value.replace(/\D/g, "");
+    };
+
+    // tổng tiền hàng
+    const subTotal = products.reduce((sum, p) => sum + (p.total || 0), 0);
+
+    // giảm giá
+    const discount = Number(formData.discount_total) || 0;
+
+    // sau giảm
+    let finalTotal = subTotal;
+
+    if (discount > 0) {
+        if (discount <= 100) {
+            finalTotal = subTotal - (subTotal * discount / 100);
+        } else {
+            finalTotal = subTotal - discount;
+        }
+    }
+
+    if (finalTotal < 0) finalTotal = 0;
+
+    // tiền khách đưa
+    const paid = Number(formData.paid_amount) || 0;
+
+    // tiền thừa / nợ
+    const balance = paid - finalTotal;
     
     return (
         <div className="" style={{"fontSize": "16px"}}>
@@ -42,7 +82,6 @@ function SellersSummary({ products, comboCustomer, formData, onSearch, onChange,
                     value={selectedCustomer}
                     onChange={(selected) => {
                         handleSelect(selected);
-                        //setInputValue(selected?.label || ""); // reset sau khi chọn
                     }}
                     onInputChange={(value, meta) => {
                         if(meta.action === "input-change"){
@@ -68,27 +107,78 @@ function SellersSummary({ products, comboCustomer, formData, onSearch, onChange,
                     )}
                 />
             </div>
+            <div className="mb-2">
+                <span>Công nợ hiện tại</span>
+                <span className={`float-end fw-bold ${customerDebt > 0 ? "text-danger" : "text-success"}`}>
+                    {Number(customerDebt).toLocaleString("vi-VN")}
+                </span>
+            </div>
             <hr />
             {/* Tổng tiền */}
             <div className="d-flex justify-content-between mb-2">
-                <span>Tổng tiền hàng</span>
+                <span>Tổng số lượng sản phẩm</span>
+                <span className="fw-bold">{total_qty.toLocaleString("vi-VN")}</span>
+            </div>
+            {/* Tổng tiền */}
+            <div className="d-flex justify-content-between mb-2">
+                <span>Tổng tiền sản phẩm</span>
                 <span className="fw-bold">{total.toLocaleString("vi-VN")}</span>
             </div>
             <div className="mb-3">
                 <label className="form-label">Giảm giá</label>
-                <input className="form-control"/>
+                <input
+                    type="text"
+                    inputMode="numeric"
+                    className="form-control text-end"
+                    value={
+                        discountInput !== ""
+                            ? formatMoney(discountInput)
+                            : formatMoney(formData.discount_total)
+                    }
+                    onChange={(e) => {
+                        const raw = parseMoney(e.target.value);
+                        setDiscountInput(raw);
+                        onChange("discount_total", raw); // 🔥 update formData
+                    }}
+                    onBlur={() => setDiscountInput("")}
+                />
+
+                <div className="small text-muted text-end">
+                    {formData.discount_total <= 100 ? "% giảm" : "VNĐ"}
+                </div>
             </div>
             <div className="d-flex justify-content-between mb-3 fw-bold">
                 <span>Khách cần trả</span>
-                <span className="text-primary">{total.toLocaleString("vi-VN")}</span>
+                <span className="text-primary">{formatMoney(finalTotal)}</span>
             </div>
             <div className="mb-3 fw-bold">
                 <label className="form-label">Khách thanh toán</label>
-                <input className="form-control"/>
+                <input
+                    type="text"
+                    inputMode="numeric"
+                    className="form-control text-end"
+                    value={
+                        paidInput !== ""
+                            ? formatMoney(paidInput)
+                            : formatMoney(formData.paid_amount)
+                    }
+                    onChange={(e) => {
+                        const raw = parseMoney(e.target.value);
+
+                        setPaidInput(raw);
+
+                        onChange("paid_amount", raw); // 🔥 update formData
+                    }}
+                    onBlur={() => setPaidInput("")}
+                />
             </div>
             <div className="d-flex justify-content-between mb-3">
-                <span>Tiền thừa trả khách</span>
-                <span className="text-primary">{total.toLocaleString("vi-VN")}</span>
+                <span>
+                    {balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
+                </span>
+                <span className={balance >= 0 ? "text-success" : "text-danger"}>
+                    {formatMoney(Math.abs(balance))}
+                </span>
             </div>
             {/* Ghi chú */}
             <div className="mb-3">

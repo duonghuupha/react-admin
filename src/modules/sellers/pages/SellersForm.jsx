@@ -12,7 +12,7 @@ import SellersSummary from "../commonForm/SellersSummary";
 
 function SellersForm(){
 
-    const {productKeyword, setProductKeyword, customerKeyword, setCustomerKeyword, comboCustomer, comboProduct, createSellersApi} = useSellersForm();
+    const {productKeyword, setProductKeyword, customerKeyword, setCustomerKeyword, comboCustomer, comboProduct, customerDebt, fetchCustomerDebt, createSellersApi} = useSellersForm();
     const {toast} = useToast();
     const navigate = useNavigate();
     const [products, setProducts] = useState([]);
@@ -86,13 +86,23 @@ function SellersForm(){
     };
 
     const calculateTotal = (qty, price, discount) => {
-        const sub = qty * price;
-        if(!discount) return sub;
-        if(discount <= 100){
-            return sub - (sub * discount/100);
+        const p = Number(price) || 0;
+        const q = Number(qty) || 0;
+        const d = Number(discount) || 0;
+        let finalPrice = p;
+        if (d > 0) {
+            if (d <= 100) {
+                // % giảm trên 1 sản phẩm
+                finalPrice = p - (p * d / 100);
+            } else {
+                // giảm tiền trên 1 sản phẩm
+                finalPrice = p - d;
+            }
         }
-        return sub - discount;
-    }
+        // không cho âm
+        if (finalPrice < 0) finalPrice = 0;
+        return finalPrice * q;
+    };
 
     const removeProduct = (index) => {
         const newList = [...products];
@@ -121,14 +131,27 @@ function SellersForm(){
             newList[index] = {
                 ...newList[index],
                 price: price,
-                total: price * newList[index].quantity
+                total: calculateTotal(newList[index].quantity, price, newList[index].discount)
             };
             return newList;
         });
     }
 
     const updateDiscount = (index, value) => {
-
+        setProducts(prev => {
+            const newList = [...prev];
+            const discountNumber = Number(value) || 0;
+            newList[index] = {
+                ...newList[index],
+                discount: value, // 🔥 GIỮ STRING
+                total: calculateTotal(
+                    Number(newList[index].quantity) || 0,
+                    Number(newList[index].price) || 0,
+                    discountNumber // chỉ parse ở đây
+                )
+            }
+            return newList;
+        });
     }
 
     const updateFormData = (field, value) => {
@@ -169,6 +192,24 @@ function SellersForm(){
         }
     }
 
+    useEffect(() => {
+        if(!form.customer_id && comboCustomer.length > 0){
+            const defaultCustomer = comboCustomer.find(c => c.is_default === 1);
+            if(defaultCustomer){
+                setForm(prev => ({
+                    ...prev,
+                    customer_id: defaultCustomer.id
+                }))
+            }
+        }
+    }, [comboCustomer]);
+
+    useEffect(() => {
+        if(form.customer_id){
+            fetchCustomerDebt(form.customer_id);
+        }
+    }, [form.customer_id]);
+
     return (
         <DesktopOnly>
             <div className="import_form">
@@ -185,7 +226,7 @@ function SellersForm(){
                             onRemove={removeProduct} 
                             onUpdateQty={updateQuantity} 
                             onUpdatePrice={updatePrice}
-                            onUpdateDiscount={()=>{}}
+                            onUpdateDiscount={updateDiscount}
                         />
                     </div>
                     <div className="col-md-3">
@@ -193,6 +234,7 @@ function SellersForm(){
                             products={products}
                             comboCustomer={comboCustomer}
                             customerKeyword={customerKeyword}
+                            customerDebt={customerDebt}
                             setCustomerKeyword={setCustomerKeyword}
                             formData={form}
                             onChange={updateFormData}

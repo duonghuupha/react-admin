@@ -99,6 +99,11 @@ export const getListComboCustomerApi = async (params) => {
     }
 };
 
+/**
+ * 
+ * @param {*} params 
+ * @returns 
+ */
 export const getListComboProductApi = async (params) => {
     try{
         const res = await axios.get("/products/combo", {params});
@@ -110,6 +115,19 @@ export const getListComboProductApi = async (params) => {
         return res.data;
     }catch(error){
         const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách sản phẩm";
+        throw new Error(message);
+    }
+}
+
+export const getDebtCustomerApi = async (customerId) => {
+    try{
+        const res = await await axios.get(`/customer/${customerId}/debt`);
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được công nợ khách hàng");
+        }      
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không lấy được công nợ khách hàng";
         throw new Error(message);
     }
 }
