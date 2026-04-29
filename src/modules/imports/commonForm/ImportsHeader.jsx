@@ -125,7 +125,7 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
                                 <div className="d-flex justify-content-between">
                                     <div>
                                         <div className="fw-semibold">
-                                            {item.title}
+                                            {item.name}
                                         </div>
                                         <div className="text-muted small">
                                             {item.code} | {item.unit}
@@ -136,7 +136,7 @@ function ImportsHeader({ products, onAddProduct, onSearch }) {
                                             Tồn kho: <b>{item.stock || 0}</b>
                                         </div>
                                         <div className="text-primary">
-                                            {Number(item.imp_price || 0).toLocaleString("vi-VN")}
+                                            {Number(item.import_price || 0).toLocaleString("vi-VN")}
                                         </div>
                                     </div>
                                 </div>

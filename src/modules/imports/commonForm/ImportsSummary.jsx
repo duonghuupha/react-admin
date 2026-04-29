@@ -4,7 +4,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
 
     const manuOptions = comboManu.map(item => ({
         value: item.id,
-        label: item.title
+        label: item.name
     }));
 
     const statusOptions = [
@@ -17,7 +17,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
     )
 
     const selectedManufacturer = manuOptions.find(
-        opt => opt.value === formData.nhacungcap_id
+        opt => opt.value === formData.supplier_id
     );
 
     const total = products.reduce((sum, p) => {
@@ -28,12 +28,12 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
         <div className="">
             {/* Nhà cung cấp */}
             <div className="mb-3">
-                <label className="form-label">Nhà cung cấp</label>
+                <label className="form-label">Nhà cung cấp <span style={{color: "red"}}>*</span></label>
                 <Select
                     options={manuOptions}
                     placeholder={"Chọn nhà cung cấp"}
                     value={selectedManufacturer}
-                    onChange={(selected) => onChange("nhacungcap_id", selected?.value || "")}
+                    onChange={(selected) => onChange("supplier_id", selected?.value || "")}
                 />
             </div>
             {/* Mã phiếu */}
@@ -64,7 +64,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             {/* Ghi chú */}
             <div className="mb-3">
                 <label className="form-label">Ghi chú</label>
-                <textarea className="form-control" rows="3" style={{resize: "none"}} onChange={(e) => onChange("note", e.target.value)}/>
+                <textarea className="form-control" rows="3" style={{resize: "none"}} onChange={(e) => onChange("ghi_chu", e.target.value)}/>
             </div>
             {/* Button */}
             <div className="d-grid gap-2 mb-2" onClick={onSubmit}>

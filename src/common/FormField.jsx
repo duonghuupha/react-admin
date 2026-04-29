@@ -82,7 +82,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                         <option value="">--Chọn--</option>
                         {options.map((opt) => (
                             <option key={opt.id} value={opt.id}>
-                                {opt.title}
+                                {opt.name}
                             </option>
                         ))}
                     </select>

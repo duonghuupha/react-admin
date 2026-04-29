@@ -5,26 +5,26 @@ function ProductCard({item, index, page, pageSize, onEdit, onDelete}){
         <div className="product-card">
             <div className="product-card-header">
                 <span className="product-index">#{stt}</span>
-                <span className="product-name">{item.title}</span>
+                <span className="product-name">{item.name}</span>
             </div>
             <div className="card-grid">
                 <div className="card-item">
                     <span>Đơn vị tính:</span>
-                    <strong>{item.donvitinh}</strong>
+                    <strong>{item.unit_name}</strong>
                 </div>
                 <div className="card-item">
                     <span>Loại sản phẩm:</span>
-                    <strong>{item.loaisanpham}</strong>
+                    <strong>{item.category_name}</strong>
                 </div>
             </div>
             <div className="card-grid">
                 <div className="card-item">
                     <span>Giá nhập:</span>
-                    <strong>{item.imp_price.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.import_price.toLocaleString('vi-VN')}</strong>
                 </div>
                 <div className="card-item">
                     <span>Giá bán:</span>
-                    <strong>{item.exp_price.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.sell_price.toLocaleString('vi-VN')}</strong>
                 </div>
             </div>
             <div className="product-card-actions">

@@ -4,10 +4,12 @@ import Pagination from "../../../common/Pagination";
 function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     const customnerColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã khách hành", width: "15%"},
-        {key: "title", title: "Tên khách hàng", width: "30%"},
-        {key: "phone", title: "Điện thoại", width: "30%"},
-        {key: "address", title: "Địa chỉ", width: "30%"},
+        {key: "code", title: "Mã khách hành", width: "10%"},
+        {key: "name", title: "Tên khách hàng", width: "30%"},
+        {key: "phone", title: "Điện thoại", width: "15%"},
+        {key: "address", title: "Địa chỉ", width: "15%"},
+        {key: "debt_total", title: "Tổng nợ", width: "10%"},
+        {key: "points", title: "Điểm", width: "5%"},
         {key: "action", title: "Thao tác", width: "10%"}
     ]
 
@@ -22,9 +24,11 @@ function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                         {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="text-center">{item.code}</td>
-                    <td>{item.title}</td>
+                    <td>{item.name}</td>
                     <td className="text-center">{item.phone}</td>
                     <td>{item.address}</td>
+                    <td className="text-right">{item.debt_total.toLocaleString('vi-VN')}</td>
+                    <td className="text-center">{item.points}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
                             Sửa

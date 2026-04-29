@@ -29,8 +29,8 @@ function ImportsForm(){
     };
     const [form, setForm] = useState({
         code: generateImportCode(),
-        nhacungcap_id: "",
-        date_import: new Date().toISOString().slice(0, 10),
+        supplier_id: "",
+        created_at: new Date().toISOString().slice(0, 10),
         ghi_chu: "",
         status: "2"
     });
@@ -66,12 +66,12 @@ function ImportsForm(){
                 {
                     id: product.id,
                     code: product.code,
-                    name: product.title,
+                    name: product.name,
                     unit: product.unit,
                     quantity: 1,
-                    price: product.imp_price,
-                    total: product.imp_price,
-                    exp_price: product.exp_price
+                    price: product.import_price,
+                    total: product.import_price,
+                    exp_price: product.sell_price
                 }
             ];
         });
@@ -126,7 +126,7 @@ function ImportsForm(){
             return;
         }
         
-        if(!form.nhacungcap_id){
+        if(!form.supplier_id){
             toast.warning("Vui lòng chọn nhà cung cấp");
             return;
         }

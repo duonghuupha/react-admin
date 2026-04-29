@@ -62,7 +62,7 @@ function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                                 <td className="text-end">
                                     <input
                                         type="number"
-                                        className="form-control form-control-sm"
+                                        className="form-control form-control-sm text-end"
                                         value={
                                             priceInputs[index] !== undefined
                                                 ? priceInputs[index]

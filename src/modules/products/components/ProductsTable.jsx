@@ -25,11 +25,11 @@ function ProductsTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                         {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="text-center">{item.code}</td>
-                    <td>{item.title}</td>
-                    <td className="text-center">{item.donvitinh}</td>
-                    <td className="text-center">{item.loaisanpham}</td>
-                    <td className="text-right">{item.imp_price.toLocaleString('vi-VN')}</td>
-                    <td className="text-right">{item.exp_price.toLocaleString('vi-VN')}</td>
+                    <td>{item.name}</td>
+                    <td className="text-center">{item.unit_name}</td>
+                    <td className="text-center">{item.category_name}</td>
+                    <td className="text-right">{item.import_price.toLocaleString('vi-VN')}</td>
+                    <td className="text-right">{item.sell_price.toLocaleString('vi-VN')}</td>
                     <td className="text-center">{item.stock >= 0 ? item.stock : ''}</td>
                     <td className="text-center">{item.is_vacxin ? "Có" : "Không"}</td>
                     <td className="text-center">

@@ -1,12 +1,13 @@
 import "../import.css";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import useImports from "../hooks/useImports";
 import {useToast} from "../../../context/ToastContext";
 
-import ImportsHeader from "../components/ImportsHeader";
+//import ImportsHeader from "../components/ImportsHeader";
+import ImportsFilter from "../components/ImportsFilter";
 import ImportsTable from "../components/ImportsTable";
 import ImportsMobileList from "../components/ImportsMobileList";
 
@@ -14,6 +15,19 @@ function ImportsPage(){
     const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
+     // 🔥 detect mobile (fix cứng)
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    // 🔥 toggle filter mobile
+    const [showFilter, setShowFilter] = useState(false);
 
     const handleCreate = () =>{
         navigate('/imports/create');
@@ -32,13 +46,12 @@ function ImportsPage(){
     }
 
     return (
-        <div className="module-page">
-            <ImportsHeader
-                keyword={keyword}
-                onSearch={setKeyword}
-                onCreate={handleCreate}
-            />
-            <div className="module-table desktop-only">
+        <div className="module-page row">
+            <div className="col-md-3">
+
+            </div>
+            <div className="col-md-9">
+                <div className="module-table desktop-only">
                 <ImportsTable
                     data={imports}
                     loading={loading}
@@ -63,6 +76,8 @@ function ImportsPage(){
                     onEdit={handleEdit}
                 />
             </div>
+            </div>
+            
         </div>
     );
 }

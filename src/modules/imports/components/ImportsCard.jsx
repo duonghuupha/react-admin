@@ -10,7 +10,7 @@ function ImportsCard({item, index, page, pageSize, onEdit, onDelete}){
             <div className="card-grid">
                 <div className="card-item">
                     <span>Nhà cung cấp:</span>
-                    <strong>{item.nhacungcap_id}</strong>
+                    <strong>{item.supplier_name}</strong>
                 </div>
                 <div className="card-item">
                     <span>Ngày nhập:</span>
@@ -24,7 +24,7 @@ function ImportsCard({item, index, page, pageSize, onEdit, onDelete}){
                 </div>
                 <div className="card-item">
                     <span>Tổng tiền:</span>
-                    <strong>{item.total_price.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.total_amount.toLocaleString('vi-VN')}</strong>
                 </div>
             </div>
             <div className="card-grid">

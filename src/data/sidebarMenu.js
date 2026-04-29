@@ -46,7 +46,20 @@ const sidebarMenu = [
         title: "Thu - Chi",
         icon: "bi-credit-card-2-back-fill",
         permission: "revenue",
-        path: "/revenue"
+        children: [
+            {
+                key: "receipts",
+                title: "Thu",
+                path: "/receipts",
+                permission: "revenue"
+            },
+            {
+                key: "expenses",
+                title: "Chi",
+                path: "/receipts",
+                permission: "revenue"
+            }
+        ]
     },
     {
         key: "examination",
