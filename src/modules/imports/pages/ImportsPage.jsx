@@ -46,38 +46,43 @@ function ImportsPage(){
     }
 
     return (
-        <div className="module-page row">
-            <div className="col-md-3">
-
+        <div className="module-page">
+            <div className="row">
+                <div className="col-12 col-md-3">
+                    <ImportsFilter
+                        onSearch={setKeyword}
+                        onCreate={handleCreate}
+                        isMobile={isMobile}
+                    />
+                </div>
+                <div className="col-12 col-md-9">
+                    <div className="module-table desktop-only">
+                        <ImportsTable
+                            data={imports}
+                            loading={loading}
+                            page={page}
+                            pageSize={pageSize}
+                            total={total}
+                            onEdit={handleEdit}
+                            onDelete={handleDeleteClick}
+                            onPageChange={setPage}
+                            onPageSizeChange={setPageSize}
+                        />  
+                    </div>
+                    <div className="mobile-list">
+                        <ImportsMobileList
+                            data={imports}
+                            loading={loading}
+                            page={page}
+                            pageSize={pageSize}
+                            total={total}
+                            onPageChange={setPage}
+                            onPageSizeChange={setPageSize}
+                            onEdit={handleEdit}
+                        />
+                    </div>
+                </div>
             </div>
-            <div className="col-md-9">
-                <div className="module-table desktop-only">
-                <ImportsTable
-                    data={imports}
-                    loading={loading}
-                    page={page}
-                    pageSize={pageSize}
-                    total={total}
-                    onEdit={handleEdit}
-                    onDelete={handleDeleteClick}
-                    onPageChange={setPage}
-                    onPageSizeChange={setPageSize}
-                />  
-            </div>
-            <div className="mobile-list">
-                <ImportsMobileList
-                    data={imports}
-                    loading={loading}
-                    page={page}
-                    pageSize={pageSize}
-                    total={total}
-                    onPageChange={setPage}
-                    onPageSizeChange={setPageSize}
-                    onEdit={handleEdit}
-                />
-            </div>
-            </div>
-            
         </div>
     );
 }

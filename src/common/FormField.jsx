@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import Flatpickr from "react-flatpickr";
+import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
 function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
@@ -68,28 +69,83 @@ function FormField({type="text", format, label, name, value, onChange, options =
         return "";
     }
 
+    const customSelectStyles = {
+        control: (base, state) => ({
+            ...base,
+            minHeight: "38px",
+            height: "38px",
+            fontSize: "14px",              // 👈 thêm
+            fontFamily: "inherit",         // 👈 thêm
+            lineHeight: "1.5",             // 👈 thêm
+            borderColor: state.isFocused ? "#86b7fe" : "#ced4da",
+            boxShadow: state.isFocused ? "0 0 0 0.2rem rgba(13,110,253,.25)" : "none",
+        }),
+
+        valueContainer: (base) => ({
+            ...base,
+            height: "38px",
+            padding: "0 12px",
+            fontSize: "14px",
+        }),
+
+        singleValue: (base) => ({
+            ...base,
+            fontSize: "14px",
+            color: "#212529", // giống bootstrap
+        }),
+
+        input: (base) => ({
+            ...base,
+            fontSize: "14px",
+            margin: 0,
+            padding: 0
+        }),
+
+        placeholder: (base) => ({
+            ...base,
+            fontSize: "14px",
+            color: "#6c757d" // màu placeholder bootstrap
+        }),
+
+        menu: (base) => ({
+            ...base,
+            fontSize: "14px",
+            fontFamily: "inherit"
+        }),
+
+        option: (base, state) => ({
+            ...base,
+            fontSize: "14px",
+            fontFamily: "inherit",
+            padding: "8px 12px",
+            backgroundColor: state.isFocused ? "#f8f9fa" : "#fff",
+            color: "#212529"
+        }),
+
+        menuPortal: base => ({
+            ...base,
+            zIndex: 9999
+        })
+    };
+
     const renderField = () => {
         if(type === "select"){
+            const selectOptions = options.map(opt => ({value: opt.id, label: opt.name}));
+            const selectValue = selectOptions.find(opt => opt.value === value) || null;
             return (
-                <div className="select-box">
-                    <select
-                        className="form-control"
-                        name={name}
-                        value={value ?? ""}
-                        disabled={disabled}
-                        onChange={handleChange}
-                    >
-                        <option value="">--Chọn--</option>
-                        {options.map((opt) => (
-                            <option key={opt.id} value={opt.id}>
-                                {opt.name}
-                            </option>
-                        ))}
-                    </select>
-                    <span className="select-arrow">
-                        <i className="bi bi-arrow-down-circle-fill"></i>
-                    </span>
-                </div>
+                <Select
+                    options={selectOptions}
+                    value={selectValue}
+                    onChange={(selected) => {
+                        onChange?.(name, selected ? selected.value : "");
+                    }}
+                    isClearable
+                    isSearchable
+                    placeholder={placeholder || "--Chọn--"}
+                    isDisabled={disabled}
+                    styles={customSelectStyles}
+                    menuPortalTarget={document.body}
+                />  
             );
         }
         if(type === "textarea"){
@@ -101,6 +157,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     value={value ?? ""}
                     placeholder={placeholder}
                     onChange={handleChange}
+                    style={{"resize": 'none'}}
                 />
             );
         }

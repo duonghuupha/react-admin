@@ -1,12 +1,14 @@
 /* ===============================
    MODULE LAYOUT
    =============================== */
-
+.row{
+    flex-wrap: wrap !important;
+}
 .module-page {
-    height: 100%;
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow: visible;
+    overflow: visible !important;
 }
 
 /* ===== HEADER ===== */
@@ -106,6 +108,7 @@
     border: 1px solid #dcdfe3;
     border-radius: 6px;
     overflow: visible;
+    height: calc(100vh - 150px);
 }
 
 /* HEADER & FOOTER FIX */

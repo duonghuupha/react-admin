@@ -1,4 +1,4 @@
-import Select from "react-select";
+import FormField from "../../../common/FormField";
 
 function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCancel}) {
 
@@ -8,8 +8,8 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
     }));
 
     const statusOptions = [
-        {value:"1", label:"Phiếu tạm"},
-        {value:"2", label:"Hoàn tất"}
+        {value:"1", name:"Phiếu tạm"},
+        {value:"2", name:"Hoàn tất"}
     ];
     
     const selectedStatus = statusOptions.find(
@@ -28,27 +28,37 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
         <div className="">
             {/* Nhà cung cấp */}
             <div className="mb-3">
-                <label className="form-label">Nhà cung cấp <span style={{color: "red"}}>*</span></label>
-                <Select
-                    options={manuOptions}
-                    placeholder={"Chọn nhà cung cấp"}
-                    value={selectedManufacturer}
-                    onChange={(selected) => onChange("supplier_id", selected?.value || "")}
+                <FormField 
+                    col="col-12" 
+                    label="Nhà cung cấp" 
+                    type="select" 
+                    name="supplier_id" 
+                    value={formData.supplier_id}
+                    onChange={onChange} 
+                    options={comboManu}
                 />
             </div>
             {/* Mã phiếu */}
             <div className="mb-3">
-                <label className="form-label">Mã phiếu nhập</label>
-                <input className="form-control" value={formData.code} readOnly/>
+                <FormField 
+                    col="col-12" 
+                    label="Mã phiếu nhập" 
+                    name="code" 
+                    value={formData.code} 
+                    onChange={onChange} 
+                    disabled
+                />
             </div>
             {/* Trạng thái */}
             <div className="mb-3">
-                <label className="form-label">Trạng thái</label>
-                <Select
+                <FormField 
+                    col="col-12" 
+                    label="Trạng thái" 
+                    type="select" 
+                    name="status" 
+                    value={formData.status}
+                    onChange={onChange} 
                     options={statusOptions}
-                    placeholder="Trạng thái"
-                    value={selectedStatus}
-                    onChange={(selected) => onChange("status", selected?.value || "")}
                 />
             </div>
             <hr />
@@ -63,8 +73,14 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             </div>
             {/* Ghi chú */}
             <div className="mb-3">
-                <label className="form-label">Ghi chú</label>
-                <textarea className="form-control" rows="3" style={{resize: "none"}} onChange={(e) => onChange("ghi_chu", e.target.value)}/>
+                <FormField 
+                    col="col-12" 
+                    label="Ghi chú" 
+                    type="textarea" 
+                    name="ghi_chu" 
+                    value={formData.ghi_chu}
+                    onChange={onChange} 
+                />
             </div>
             {/* Button */}
             <div className="d-grid gap-2 mb-2" onClick={onSubmit}>
