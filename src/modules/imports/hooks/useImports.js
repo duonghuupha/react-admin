@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { getImportApi, createImportApi, updateImportApi, deleteImportApi } from "../services/imports.service";
+import { getImportApi, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi } from "../services/imports.service";
 
 export default function useImports(){
     const [imports, setImports] = useState([]);
@@ -14,8 +14,21 @@ export default function useImports(){
     const [keyword, setKeyword] = useState('');
     const [productKeyword, setProductKeyword] = useState("");
 
+    // Combo Manufacturer - Combo Product
+    const [comboManu, setComboManu] = useState([]);
+
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
+
+    // fetch manufacturer
+    const fetchComboManu = useCallback( async () => {
+        try{
+            const res =  await getListComboManuApi();
+            setComboManu(res.data || []);
+        }catch(err){
+            console.error("fetchComboManu error: ", err);
+        }
+    }, []);
 
     //Fetch imports
     const fetchImports = async () => {
@@ -43,6 +56,7 @@ export default function useImports(){
 
     useEffect(() => {
         fetchImports();
+        fetchComboManu();
     }, [page, pageSize, keyword, reloadKey]);
 
     return {
@@ -56,8 +70,10 @@ export default function useImports(){
         setPageSize,
         setKeyword,
         reload,
+        comboManu,
         createImportApi,
         updateImportApi,
-        deleteImportApi
+        deleteImportApi,
+        getListComboManuApi
     };
 }

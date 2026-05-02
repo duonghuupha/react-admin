@@ -12,7 +12,7 @@ import ImportsTable from "../components/ImportsTable";
 import ImportsMobileList from "../components/ImportsMobileList";
 
 function ImportsPage(){
-    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, comboProduct, createImportApi, updateImportApi, deleteImportApi} = useImports();
+    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
      // 🔥 detect mobile (fix cứng)

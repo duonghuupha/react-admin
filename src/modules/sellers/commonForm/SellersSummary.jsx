@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Select from "react-select";
+import FormField from "../../../common/FormField";
 
 function SellersSummary({ products, comboCustomer, customerDebt, formData, onSearch, onChange, onSubmit, onCancel}) {
 
@@ -70,8 +71,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
         <div className="" style={{"fontSize": "16px"}}>
             {/* Mã phiếu */}
             <div className="mb-3">
-                <label className="form-label">Số hóa đơn</label>
-                <input className="form-control" value={formData.code} readOnly/>
+                <FormField col="col-12" label="Số hóa đơn" name="code" value={formData.code} disabled/>
             </div>
             {/* Khách hàng */}
             <div className="mb-3">

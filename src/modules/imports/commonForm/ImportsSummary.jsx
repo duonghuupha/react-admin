@@ -97,4 +97,4 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
     )
 }
 
-export default ImportSummary
+export default ImportSummary;
