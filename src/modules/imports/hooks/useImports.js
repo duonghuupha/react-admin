@@ -11,7 +11,11 @@ export default function useImports(){
     const [total, setTotal] = useState(0);
 
     //search
-    const [keyword, setKeyword] = useState('');
+    const [keyword, setKeyword] = useState({
+        supplier_id: '',
+        date: '',
+        product: '',
+    });
     const [productKeyword, setProductKeyword] = useState("");
 
     // Combo Manufacturer - Combo Product
@@ -38,7 +42,9 @@ export default function useImports(){
                 page,
                 limit: pageSize,
                 search: {
-                    name: keyword
+                    supplier_id: keyword.supplier_id,
+                    date: keyword.date,
+                    product: keyword.product,
                 },
             });
             setImports(res.data.rows || []);

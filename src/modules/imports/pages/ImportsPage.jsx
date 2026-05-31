@@ -50,6 +50,7 @@ function ImportsPage(){
             <div className="row">
                 <div className="col-12 col-md-3">
                     <ImportsFilter
+                        comboManu={comboManu}
                         onSearch={setKeyword}
                         onCreate={handleCreate}
                         isMobile={isMobile}

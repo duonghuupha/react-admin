@@ -1,7 +1,7 @@
 import { useState } from "react";
 import FormField from "../../../common/FormField";
 
-function ImportsFilter({comboManu,onSearch, onCreate, isMobile = false}){
+function ImportsFilter({comboManu, onSearch, onCreate, isMobile = false}){
     const [form, setForm] = useState({
         supplier_id: '',
         date: '',
@@ -22,6 +22,11 @@ function ImportsFilter({comboManu,onSearch, onCreate, isMobile = false}){
         if(isMobile) setShow(false); // 👈 auto close
     }
 
+    const manuOptions = comboManu.map(item => ({
+        value: item.id,
+        label: item.name
+    }));
+
     // 🔥 MOBILE UI
     if(isMobile){
         return (
@@ -40,17 +45,18 @@ function ImportsFilter({comboManu,onSearch, onCreate, isMobile = false}){
                                 label="Nhà cung cấp" 
                                 type="select" 
                                 name="supplier_id" 
-                                onChange={(e) => handleChange("supplier_id", e.target.value)}
+                                value={form.supplier_id}
+                                onChange={handleChange}
                                 options={comboManu}
                             />
                         </div>
 
                         <div className="form-row">
-                            <FormField col="col-12" label="Ngày nhập" type="date" name="date" onChange={(e) => handleChange("date", e.target.value)}/>
+                            <FormField col="col-12" label="Ngày nhập" type="date" name="date" onChange={handleChange} value={form.date}/>
                         </div>
 
                         <div className="mb-2">
-                            <FormField col="col-12" label="Sản phẩm" type="text" name="product" onChange={(e) => handleChange("product", e.target.value)}/>
+                            <FormField col="col-12" label="Sản phẩm" type="text" name="product" onChange={handleChange} value={form.product}/>
                         </div>
 
                         <button className="btn btn-success w-100" onClick={handleSearch}>
@@ -75,17 +81,18 @@ function ImportsFilter({comboManu,onSearch, onCreate, isMobile = false}){
                     label="Nhà cung cấp" 
                     type="select" 
                     name="supplier_id" 
-                    onChange={(e) => handleChange("supplier_id", e.target.value)}
+                    value={form.supplier_id}
+                    onChange={handleChange}
                     options={comboManu}
                 />
             </div>
 
             <div className="form-row">
-                <FormField col="col-12" label="Ngày nhập" type="date" name="date" onChange={(e) => handleChange("date", e.target.value)}/>
+                <FormField col="col-12" label="Ngày nhập" type="date" name="date" onChange={handleChange} value={form.date}/>
             </div>
 
-            <div className="form-row">
-                <FormField col="col-12" label="Sản phẩm" type="text" name="product" onChange={(e) => handleChange("product", e.target.value)}/>
+            <div className="mb-2">
+                <FormField col="col-12" label="Sản phẩm" type="text" name="product" onChange={handleChange} value={form.product}/>
             </div>
 
             <button className="btn btn-success w-100" onClick={handleSearch}>
