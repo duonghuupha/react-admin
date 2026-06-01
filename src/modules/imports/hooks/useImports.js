@@ -43,7 +43,7 @@ export default function useImports(){
                 limit: pageSize,
                 search: {
                     supplier_id: keyword.supplier_id,
-                    date: keyword.date,
+                    created_at: keyword.date,
                     product: keyword.product,
                 },
             });
