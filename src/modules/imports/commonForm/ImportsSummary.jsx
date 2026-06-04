@@ -85,11 +85,13 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             {/* Button */}
             <div className="d-grid gap-2 mb-2" onClick={onSubmit}>
                 <button className="btn btn-success">
+                    <i class="bi bi-floppy-fill"></i>
                     Hoàn tất
                 </button>
             </div>
             <div className="d-grid gap-2" onClick={onCancel}>
                 <button className="btn btn-danger">
+                    <i class="bi bi-x-circle-fill"></i>
                     Hủy bỏ
                 </button>
             </div>

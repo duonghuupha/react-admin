@@ -174,6 +174,18 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     onChange={(dates, dateStr) => {
                         onChange?.(name, dateStr);
                     }}
+                    onReady={(selectedDates, dateStr, instance) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.innerHTML = '<i class="bi bi-x-circle"></i> Xóa';
+                        btn.className = "btn btn-sm btn-outline-danger fp-clear-btn";
+                        btn.onclick = () => {
+                            instance.clear();
+                            onChange?.(name, '');
+                        };
+
+                        instance.calendarContainer.appendChild(btn);
+                    }}
                     disabled={disabled}
                 />
             );

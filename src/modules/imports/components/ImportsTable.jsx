@@ -27,12 +27,9 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
                     <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-left">{item.ghi_chu}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
-                            Sửa
-                        </button>
-                        &nbsp;
-                        <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)}>
-                            Xóa
+                        <button className="btn btn-sm btn-primary" onClick={() => onEdit(item)}>
+                            <i class="bi bi-search"></i>
+                            Xem chi tiết
                         </button>
                     </td>
                 </>

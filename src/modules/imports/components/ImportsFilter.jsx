@@ -72,7 +72,7 @@ function ImportsFilter({comboManu, onSearch, onCreate, isMobile = false}){
     return (
         <div>
             <button className="btn btn-primary w-100 mb-3" onClick={onCreate}>
-                THÊM NHẬP HÀNG
+                <i class="bi bi-plus-circle"></i> THÊM NHẬP HÀNG
             </button>
 
             <div className="form-row">
@@ -96,6 +96,7 @@ function ImportsFilter({comboManu, onSearch, onCreate, isMobile = false}){
             </div>
 
             <button className="btn btn-success w-100" onClick={handleSearch}>
+                <i class="bi bi-search"></i>
                 Tìm kiếm
             </button>
         </div>
