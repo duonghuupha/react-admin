@@ -19,6 +19,7 @@ function ProductsModal({open, editing, comboUnits, comboCategories, onClose, onS
                     <button className="btn btn-primary" onClick={handleSubmit}>Lưu</button>
                 </>
             }
+            width="600px"
         >
             <ProductsForm data={editing} comboCategories={comboCategories} comboUnits={comboUnits} onChange={setFormData}/>
         </Modal>

@@ -10,6 +10,7 @@ import {useToast} from "../../../context/ToastContext";
 import ImportsFilter from "../components/ImportsFilter";
 import ImportsTable from "../components/ImportsTable";
 import ImportsMobileList from "../components/ImportsMobileList";
+import ImportDetailDialog from "../components/ImportsDetailDialog";
 
 function ImportsPage(){
     const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
@@ -17,12 +18,15 @@ function ImportsPage(){
     const navigate = useNavigate();
      // 🔥 detect mobile (fix cứng)
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [selectedImportId, setSelectedImportId] = useState(null);
+    const [detailData, setDetailData] = useState({header: {}, items: []});
 
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth <= 768);
         };
-        window.addEventListener("resize", handleResize);
+        window.addEventListener("resize", handleResize); 
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
@@ -43,6 +47,15 @@ function ImportsPage(){
 
     const handleConfirmDelete = () => {
         console.log("Confirm Delete");
+    }
+
+    const handleViewDetail = (item) => {
+        setSelectedImportId(item.id);
+        setDetailData({
+            header: {code: item.code, created_at: item.created_at, supplier_name: item.supplier_name, ghi_chu: item.ghi_chu, status: item.status},
+            items: item.items || []
+        });
+        setModalOpen(true);
     }
 
     return (
@@ -68,6 +81,7 @@ function ImportsPage(){
                             onDelete={handleDeleteClick}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
+                            onViewDetail={handleViewDetail}
                         />  
                     </div>
                     <div className="mobile-list">
@@ -84,6 +98,11 @@ function ImportsPage(){
                     </div>
                 </div>
             </div>
+            <ImportDetailDialog
+                open={modalOpen}
+                onClose={() => setModalOpen(false)}
+                data={detailData}
+            />
         </div>
     );
 }

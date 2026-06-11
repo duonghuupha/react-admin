@@ -33,6 +33,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
                     label="Nhà cung cấp" 
                     type="select" 
                     name="supplier_id" 
+                    required
                     value={formData.supplier_id}
                     onChange={onChange} 
                     options={comboManu}
@@ -44,6 +45,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
                     col="col-12" 
                     label="Mã phiếu nhập" 
                     name="code" 
+                    required
                     value={formData.code} 
                     onChange={onChange} 
                     disabled
@@ -56,6 +58,7 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
                     label="Trạng thái" 
                     type="select" 
                     name="status" 
+                    required
                     value={formData.status}
                     onChange={onChange} 
                     options={statusOptions}

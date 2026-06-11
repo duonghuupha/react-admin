@@ -1,9 +1,10 @@
 /* ===============================
    MODULE LAYOUT
    =============================== */
-.row{
+.row {
     flex-wrap: wrap !important;
 }
+
 .module-page {
     height: 100vh;
     display: flex;
@@ -534,4 +535,16 @@ td {
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
     }
+}
+
+.import-detail-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 9999;
+}
+
+.import-detail-modal .modal-dialog {
+    max-width: 1100px;
+    margin: 70px auto;
 }

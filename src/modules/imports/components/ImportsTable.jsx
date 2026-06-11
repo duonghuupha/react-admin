@@ -1,7 +1,7 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
-function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
+function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange, onViewDetail}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã phiếu nhập", width: "15%"},
@@ -27,7 +27,7 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
                     <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-left">{item.ghi_chu}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-primary" onClick={() => onEdit(item)}>
+                        <button className="btn btn-sm btn-primary" onClick={() => onViewDetail(item)}>
                             <i class="bi bi-search"></i>
                             Xem chi tiết
                         </button>

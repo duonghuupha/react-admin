@@ -19,6 +19,7 @@ function CustomerModal({open, editing, onClose, onSubmit}){
                     <button className="btn btn-primary" onClick={handleSubmit}>Lưu</button>
                 </>
             }
+            width="600px"
         >
             <CustomerForm data={editing} onChange={setFormData}/>
         </Modal>
