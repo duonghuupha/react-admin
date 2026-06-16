@@ -99,7 +99,7 @@ function ImportDetailDialog({open, onClose, data}) {
                     <span className="fw-bold">
                         Tổng tiền :
                         <span className="text-danger ms-2">
-                            0đ
+                            {header.total_amount?.toLocaleString('vi-VN')} đ
                         </span>
                     </span>
                 </div>

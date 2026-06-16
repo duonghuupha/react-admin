@@ -28,7 +28,7 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
                     <td className="text-left">{item.ghi_chu}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-primary" onClick={() => onViewDetail(item)}>
-                            <i class="bi bi-search"></i>
+                            <i className="bi bi-search"></i>
                             Xem chi tiết
                         </button>
                     </td>

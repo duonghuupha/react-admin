@@ -78,6 +78,26 @@ export const deleteImportApi = async (id) => {
     }
 };
 
+/**
+ * Lấy danh sách phiếu nhập kho
+ * @param {Object} params - Tham số truy vấn
+ * @returns {Promise<Object>} - Dữ liệu nhập kho
+ */
+export const getImportItemsApi = async (id) => {
+    try{
+        const res = await axios.get(`/imports/details/${id}`);
+
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được danh sách san phẩm trong phiếu nhập kho");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách san phẩm trong phiếu nhập kho";
+        throw new Error(message);
+    }
+};
+
 /*************************************************** Cac ham phu lien quan ******************************************* */
 
 /**

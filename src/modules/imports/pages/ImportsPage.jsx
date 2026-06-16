@@ -13,7 +13,7 @@ import ImportsMobileList from "../components/ImportsMobileList";
 import ImportDetailDialog from "../components/ImportsDetailDialog";
 
 function ImportsPage(){
-    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
+    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, importItems, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
      // 🔥 detect mobile (fix cứng)
@@ -52,7 +52,7 @@ function ImportsPage(){
     const handleViewDetail = (item) => {
         setSelectedImportId(item.id);
         setDetailData({
-            header: {code: item.code, created_at: item.created_at, supplier_name: item.supplier_name, ghi_chu: item.ghi_chu, status: item.status},
+            header: {code: item.code, created_at: item.created_at, supplier_name: item.supplier_name, ghi_chu: item.ghi_chu, status: item.status, total_amount: item.total_amount},
             items: item.items || []
         });
         setModalOpen(true);
