@@ -13,14 +13,13 @@ import ImportsMobileList from "../components/ImportsMobileList";
 import ImportDetailDialog from "../components/ImportsDetailDialog";
 
 function ImportsPage(){
-    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, importItems, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
+    const {imports, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, comboManu, importItems, fetchImportItems, createImportApi, updateImportApi, deleteImportApi, getListComboManuApi} = useImports();
     const {toast} = useToast();
     const navigate = useNavigate();
      // 🔥 detect mobile (fix cứng)
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     const [modalOpen, setModalOpen] = useState(false);
-    const [selectedImportId, setSelectedImportId] = useState(null);
-    const [detailData, setDetailData] = useState({header: {}, items: []});
+    const [selectedImport, setSelectedImport] = useState({});
 
     useEffect(() => {
         const handleResize = () => {
@@ -50,12 +49,9 @@ function ImportsPage(){
     }
 
     const handleViewDetail = (item) => {
-        setSelectedImportId(item.id);
-        setDetailData({
-            header: {code: item.code, created_at: item.created_at, supplier_name: item.supplier_name, ghi_chu: item.ghi_chu, status: item.status, total_amount: item.total_amount},
-            items: item.items || []
-        });
+        setSelectedImport(item);
         setModalOpen(true);
+        fetchImportItems(item.id);
     }
 
     return (
@@ -101,7 +97,8 @@ function ImportsPage(){
             <ImportDetailDialog
                 open={modalOpen}
                 onClose={() => setModalOpen(false)}
-                data={detailData}
+                header={selectedImport}
+                items={importItems}
             />
         </div>
     );

@@ -1,9 +1,6 @@
 import Modal from "../../../common/Modal";
 
-function ImportDetailDialog({open, onClose, data}) {
-    const header = data?.header || {};
-    const items = data?.items || [];
-
+function ImportDetailDialog({open, onClose, header = {}, items = []}) {
     return (
         <Modal
             open={open}
@@ -15,55 +12,53 @@ function ImportDetailDialog({open, onClose, data}) {
                 </button>
             }
             width="1000px"
+            bodyClassName="no-scroll"
         >
-            <>
-                <div className="row mb-3">
-                    <div className="col-md-4">
-                        <strong>Mã phiếu:</strong><br />
-                        {header.code}
-                    </div>
-                    <div className="col-md-4">
-                        <strong>Ngày nhập:</strong><br />
-                        {header.created_at}
-                    </div>
-                    <div className="col-md-4">
-                        <strong>Trạng thái:</strong><br />
-                        {header.status == 2 ? "Hoàn tất" : "Phiếu tạm"}
-                    </div>
-                </div>
-                <div className="row mb-3">
-                    <div className="col-md-6">
-                        <strong>Nhà cung cấp</strong>
-                        <div>
-                            {header.supplier_name}
+            <div className="import-detail-dialog">
+                <div className="import-dialog-header">
+                    <div className="row mb-3">
+                        <div className="col-md-4">
+                            <strong>Mã phiếu:</strong><br />
+                            {header.code}
+                        </div>
+                        <div className="col-md-4">
+                            <strong>Ngày nhập:</strong><br />
+                            {header.created_at}
+                        </div>
+                        <div className="col-md-4">
+                            <strong>Nhà cung cấp</strong>
+                            <div>
+                                {header.supplier_name}
+                            </div>
                         </div>
                     </div>
-                    <div className="col-md-6">
-                        <strong>Ghi chú</strong>
-                        <div>
-                            {header.ghi_chu || "-"}
+                    <div className="row mb-3">
+                        <div className="col-md-12">
+                            <strong>Ghi chú</strong>
+                            <div>
+                                {header.ghi_chu || "Không có"}
+                            </div>
                         </div>
-                    </div>
+                    </div>  
                 </div>
                 <hr />
-                <div className="table-responsive">
+                <div className="import-detail-table">
                     <table className="table table-bordered table-hover align-middle">
                         <thead className="table-light">
                             <tr>
-                                <th width="60">STT</th>
-                                <th>Mã SP</th>
+                                <th width="60" className="text-center">STT</th>
+                                <th className="text-center">Mã SP</th>
                                 <th>Tên sản phẩm</th>
-                                <th width="80">ĐVT</th>
-                                <th width="80">SL</th>
-                                <th width="140">Giá nhập</th>
-                                <th width="140">Giá bán</th>
-                                <th width="160">Thành tiền</th>
+                                <th width="80" className="text-center">ĐVT</th>
+                                <th width="80" className="text-center">SL</th>
+                                <th width="140"className="text-right">Giá nhập</th>
+                                <th width="160" className="text-right">Thành tiền</th>
                             </tr>
                         </thead>
                         <tbody>
                             {items.length === 0 &&
                                 <tr>
-                                    <td colSpan="8" className="text-center">
+                                    <td colSpan="7" className="text-center">
                                         Không có dữ liệu
                                     </td>
                                 </tr>
@@ -74,19 +69,16 @@ function ImportDetailDialog({open, onClose, data}) {
                                         Number(item.imp_price || 0);
                                     return (
                                         <tr key={index}>
-                                            <td>{index + 1}</td>
+                                            <td className="text-center">{index + 1}</td>
                                             <td>{item.product_code}</td>
                                             <td>{item.product_name}</td>
-                                            <td>{item.unit_name}</td>
-                                            <td className="text-end">{item.qty}</td>
+                                            <td className="text-center">{item.unit_name}</td>
+                                            <td className="text-center">{item.qty}</td>
                                             <td className="text-end">
-                                                {Number(item.imp_price || 0).toLocaleString("vi-VN")}
-                                            </td>
-                                            <td className="text-end">
-                                                {Number(item.exp_price || 0).toLocaleString("vi-VN")}
+                                                {Number(item.price || 0).toLocaleString("vi-VN")}
                                             </td>
                                             <td className="text-end fw-bold">
-                                                {total.toLocaleString("vi-VN")}
+                                                {item.total.toLocaleString("vi-VN")}
                                             </td>
                                         </tr>
                                     );
@@ -95,15 +87,15 @@ function ImportDetailDialog({open, onClose, data}) {
                         </tbody>
                     </table>
                 </div>
-                <div className="text-end mt-3">
+                <div className="text-end import-summary">
                     <span className="fw-bold">
                         Tổng tiền :
                         <span className="text-danger ms-2">
-                            {header.total_amount?.toLocaleString('vi-VN')} đ
+                            {header.total_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
                 </div>
-            </>
+            </div>
         </Modal>
     );
 }

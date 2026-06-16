@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
-function Modal({open, title, onClose, children, footer, width = "900px"}){
+function Modal({open, title, onClose, children, footer, width = "900px", bodyClassName = ""}){
     useEffect(() => {
         if(!open) return;
         const onEsc = (e) => e.key === 'Escape' && onClose();
@@ -22,7 +22,7 @@ function Modal({open, title, onClose, children, footer, width = "900px"}){
                         <i className="bi bi-x-lg"></i>
                     </button>
                 </div>
-                <div className="app-modal-body">
+                <div className={`app-modal-body ${bodyClassName}`}>
                     {children}
                 </div>
 

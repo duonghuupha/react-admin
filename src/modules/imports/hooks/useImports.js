@@ -91,6 +91,7 @@ export default function useImports(){
         reload,
         comboManu,
         importItems,
+        fetchImportItems,
         createImportApi,
         updateImportApi,
         deleteImportApi,
