@@ -3,7 +3,7 @@ import Flatpickr from "react-flatpickr";
 import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
-function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
+function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error}){
 
     const [displayValue, setDisplayValue] = useState("");
 
@@ -29,28 +29,20 @@ function FormField({type="text", format, label, name, value, onChange, options =
     const handleChange = (e) => {
         let val = e.target.value;
         if (format === "number") {
-            if (val === "") {
-                onChange?.(name, "");
-                return;
-            }
             if (!/^\d*$/.test(val)) return;
-            onChange?.(name, val);
-            return;
         }
         if (format === "currency") {
             val = unFormatCurrency(val);
             if (!/^\d*\.?\d*$/.test(val)) return;
             setDisplayValue(formatCurrency(val));
-            onChange?.(name, val);
-            return;
         }
-
         const err = validate(val);
         setErrorMsg(err);
-        if(!err){
-            onChange?.(name, val);
-        }
+        // Luôn cập nhật parent
+        onChange?.(name, val);
     };
+
+    
 
     const resolveInputType = () => {
         if (format === "date") return "date";
@@ -59,6 +51,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
     };
 
     const [errorMsg, setErrorMsg] = useState("");
+
     const validate = (val) => {
         if(required && !val) return "Không được để trống";
         if(format === "number" || format === "currency") {
@@ -68,6 +61,13 @@ function FormField({type="text", format, label, name, value, onChange, options =
         }
         return "";
     }
+
+    useEffect(() => {
+        if(validateTrigger > 0) {
+            const err = validate(value);
+            setErrorMsg(err);
+        }
+    }, [validateTrigger]);
 
     const customSelectStyles = {
         control: (base, state) => ({
@@ -207,7 +207,11 @@ function FormField({type="text", format, label, name, value, onChange, options =
         <div className={`form-group ${col} ${errorMsg ? "has-error" : ""}`}>
             {label && <label>{label} {required && <span className="red">(*) </span>}</label>}
             {renderField()}
-            {errorMsg&& <div className="form-error">{errorMsg}</div>}
+            {(error || errorMsg) &&
+                <div className="form-error">
+                    {error || errorMsg}
+                </div>
+            }
         </div>
     );
 }
