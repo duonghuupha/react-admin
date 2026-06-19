@@ -5,12 +5,11 @@ function SellersTable({data, loading, page, pageSize, total, onDetail, onPageCha
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã hóa đơn", width: "15%"},
-        {key: "date_seller", title: "Thời gian", width: "10%"},
-        {key: "customer_id", title: "Khách hàng", width: "20%"},
-        {key: "total_qty", title: "Tổng tiền hàng", width: "10%"},
-        {key: "discount", title: "Giảm giá", width: "10%"},
-        {key: "total_price", title: "Tổng tiền sau giảm", width: "10%"},
-        {key: "method", title: "Phương thức TT", width: "10%"},
+        {key: "created_at", title: "Thời gian", width: "10%"},
+        {key: "customer_name", title: "Khách hàng", width: "20%"},
+        {key: "total_amount", title: "Tổng tiền hàng", width: "10%"},
+        {key: "discount_amount", title: "Giảm giá", width: "10%"},
+        {key: "final_amount", title: "Tổng tiền sau giảm", width: "10%"},
         {key: "action", title: "Thao tác", width: "10%"}
     ]
     return (
@@ -24,12 +23,11 @@ function SellersTable({data, loading, page, pageSize, total, onDetail, onPageCha
                         {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="text-center">{item.code}</td>
-                    <td className="text-center">{item.date_seller}</td>
-                    <td>{item.customer_id}</td>
-                    <td className="text-right">{item.total_qty.toLocaleString('vi-VN')}</td>
-                    <td className="text-right">{item.discount.toLocaleString('vi-VN')}</td>
-                    <td className="text-right">{item.total_price.toLocaleString('vi-VN')}</td>
-                    <td className="text-left">{item.method}</td>
+                    <td className="text-center">{item.created_at}</td>
+                    <td>{item.customer_name}</td>
+                    <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
+                    <td className="text-right">{item.discount_amount.toLocaleString('vi-VN')}</td>
+                    <td className="text-right">{item.final_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onDetail(item)}>
                             <i className="bi bi-search"></i>
