@@ -42,7 +42,10 @@ function FormField({type="text", format, label, name, value, onChange, options =
         onChange?.(name, val);
     };
 
-    
+    const handleBlur = () => {
+        const err = validate(value);
+        setErrorMsg(err);
+    };
 
     const resolveInputType = () => {
         if (format === "date") return "date";
@@ -138,7 +141,10 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     value={selectValue}
                     onChange={(selected) => {
                         onChange?.(name, selected ? selected.value : "");
+                        const err = validate(selected ? selected.value : "");
+                        setErrorMsg(err);
                     }}
+                    onBlur={handleBlur}
                     isClearable
                     isSearchable
                     placeholder={placeholder || "--Chọn--"}
@@ -158,6 +164,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     placeholder={placeholder}
                     onChange={handleChange}
                     style={{"resize": 'none'}}
+                    onBlur={handleBlur}
                 />
             );
         }
@@ -173,6 +180,12 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     placeholder="dd/mm/yyyy"
                     onChange={(dates, dateStr) => {
                         onChange?.(name, dateStr);
+                        const err = validate(dateStr);
+                        setErrorMsg(err);
+                    }}
+                    onClose={(dates, dateStr) => {
+                        const err = validate(dateStr);
+                        setErrorMsg(err);
                     }}
                     onReady={(selectedDates, dateStr, instance) => {
                         const btn = document.createElement("button");
@@ -199,6 +212,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                 placeholder={placeholder}
                 disabled={disabled}
                 onChange={handleChange}
+                onBlur={handleBlur}
             />
         );
     };
@@ -207,9 +221,9 @@ function FormField({type="text", format, label, name, value, onChange, options =
         <div className={`form-group ${col} ${errorMsg ? "has-error" : ""}`}>
             {label && <label>{label} {required && <span className="red">(*) </span>}</label>}
             {renderField()}
-            {(error || errorMsg) &&
+            {errorMsg &&
                 <div className="form-error">
-                    {error || errorMsg}
+                    {errorMsg}
                 </div>
             }
         </div>
