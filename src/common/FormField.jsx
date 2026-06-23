@@ -64,14 +64,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
         }
         return "";
     }
-
-    useEffect(() => {
-        if(validateTrigger > 0) {
-            const err = validate(value);
-            setErrorMsg(err);
-        }
-    }, [validateTrigger]);
-
+    
     const customSelectStyles = {
         control: (base, state) => ({
             ...base,
