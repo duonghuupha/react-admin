@@ -3,7 +3,7 @@ import Flatpickr from "react-flatpickr";
 import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
-function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error}){
+function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
 
     const [displayValue, setDisplayValue] = useState("");
 
@@ -28,23 +28,20 @@ function FormField({type="text", format, label, name, value, onChange, options =
 
     const handleChange = (e) => {
         let val = e.target.value;
-        if (format === "number") {
-            if (!/^\d*$/.test(val)) return;
-        }
         if (format === "currency") {
             val = unFormatCurrency(val);
             if (!/^\d*\.?\d*$/.test(val)) return;
             setDisplayValue(formatCurrency(val));
         }
+
+        if (format === "number") {
+            if (!/^\d*$/.test(val)) return;
+        }
         const err = validate(val);
         setErrorMsg(err);
-        // Luôn cập nhật parent
-        onChange?.(name, val);
-    };
 
-    const handleBlur = () => {
-        const err = validate(value);
-        setErrorMsg(err);
+        // LUÔN cập nhật parent
+        onChange?.(name, val);
     };
 
     const resolveInputType = () => {
@@ -54,7 +51,6 @@ function FormField({type="text", format, label, name, value, onChange, options =
     };
 
     const [errorMsg, setErrorMsg] = useState("");
-
     const validate = (val) => {
         if(required && !val) return "Không được để trống";
         if(format === "number" || format === "currency") {
@@ -64,7 +60,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
         }
         return "";
     }
-    
+
     const customSelectStyles = {
         control: (base, state) => ({
             ...base,
@@ -134,10 +130,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     value={selectValue}
                     onChange={(selected) => {
                         onChange?.(name, selected ? selected.value : "");
-                        const err = validate(selected ? selected.value : "");
-                        setErrorMsg(err);
                     }}
-                    onBlur={handleBlur}
                     isClearable
                     isSearchable
                     placeholder={placeholder || "--Chọn--"}
@@ -157,7 +150,6 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     placeholder={placeholder}
                     onChange={handleChange}
                     style={{"resize": 'none'}}
-                    onBlur={handleBlur}
                 />
             );
         }
@@ -173,12 +165,6 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     placeholder="dd/mm/yyyy"
                     onChange={(dates, dateStr) => {
                         onChange?.(name, dateStr);
-                        const err = validate(dateStr);
-                        setErrorMsg(err);
-                    }}
-                    onClose={(dates, dateStr) => {
-                        const err = validate(dateStr);
-                        setErrorMsg(err);
                     }}
                     onReady={(selectedDates, dateStr, instance) => {
                         const btn = document.createElement("button");
@@ -205,7 +191,6 @@ function FormField({type="text", format, label, name, value, onChange, options =
                 placeholder={placeholder}
                 disabled={disabled}
                 onChange={handleChange}
-                onBlur={handleBlur}
             />
         );
     };
@@ -214,11 +199,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
         <div className={`form-group ${col} ${errorMsg ? "has-error" : ""}`}>
             {label && <label>{label} {required && <span className="red">(*) </span>}</label>}
             {renderField()}
-            {errorMsg &&
-                <div className="form-error">
-                    {errorMsg}
-                </div>
-            }
+            {errorMsg&& <div className="form-error">{errorMsg}</div>}
         </div>
     );
 }

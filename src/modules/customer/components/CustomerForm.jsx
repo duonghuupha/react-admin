@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import FormFiled from "../../../common/FormField";
 
 function CustomerForm({data, onChange}){
-    const [form, setForm] = useState({
+    const defaultForm = {
         code: '', name: '', phone: '', address: ''
-    });
+    };
+    const [form, setForm] = useState(defaultForm);
 
     const generateCode = () => {
         const randomNumber = Math.floor(100000 + Math.random() * 900000);
@@ -12,14 +13,11 @@ function CustomerForm({data, onChange}){
     };
 
     useEffect(() => {
-        if(!data){
-            setForm(prev => ({
-                ...prev,
-                code: generateCode()
-            }));
-        }else{
-            setForm(data);
-        }
+        const initForm = data
+            ? data
+            : {...defaultForm, code: generateCode()};
+        setForm(initForm);
+        onChange?.(initForm);
     }, [data]);
 
     const handleChange = (name, value) => {

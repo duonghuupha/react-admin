@@ -1,14 +1,11 @@
 import { useState } from "react";
 import Modal from "../../../common/Modal";
 import ProductsForm from "./ProductsForm";
-import {validateForm} from "../../../common/FormUtils";
 
 function ProductsModal({open, editing, comboUnits, comboCategories, onClose, onSubmit}){
     const [formData, setFormData] = useState(null);
     const handleSubmit = () => {
         if(!formData) return;
-        const ok = validateForm("products-form");
-        if(!ok) return;
         onSubmit(formData);
     };
     return (

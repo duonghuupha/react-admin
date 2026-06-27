@@ -18,6 +18,14 @@ function ProductsPage(){
     const [confirmOpen, setConfirmOpen] = useState(false);
     const {toast} = useToast();
 
+    const requiredFields = ["code", "name", "unit_id", "category_id", "import_price", "sell_price", "is_vacxin"];
+    const validateReuired = (data, requiredFields) => {
+        return requiredFields.every(key => {
+            const value = data[key];
+            return value !== "" && value !== null && value !== undefined;
+        });
+    };
+
     const handleCreate = () => {
         setEditing(null);
         setModalOpen(true);
@@ -49,6 +57,10 @@ function ProductsPage(){
 
     const handleSubmit = async (formData) => {
         if (editing){
+            if(!validateReuired(formData, requiredFields)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
             try{
                 await updateProductApi(editing.id, formData);
                 toast.success("Cập nhật sản phẩm thành công");
@@ -59,6 +71,10 @@ function ProductsPage(){
                 return;
             }
         }else{
+            if(!validateReuired(formData, requiredFields)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
             try{
                 await createProductApi(formData);
                 toast.success("Thêm sản phẩm thành công");

@@ -27,13 +27,23 @@ function ImportsForm(){
             .toUpperCase();
         return `PN-${year}${month}${day}-${random}`;
     };
-    const [form, setForm] = useState({
+
+    const defaultForm = {
         code: generateImportCode(),
         supplier_id: "",
         created_at: new Date().toISOString().slice(0, 10),
         ghi_chu: "",
-        status: "2"
-    });
+        status: 2
+    };
+    const [form, setForm] = useState(defaultForm);
+    const requiredFields = ["code", "supplier_id", "status"];
+    const validateReuired = (data, requiredFields) => {
+        return requiredFields.every(key => {
+            const value = data[key];
+            return value !== "" && value !== null && value !== undefined;
+        });
+    };
+
 
     const getTotalAmount = () => {
         return products.reduce((sum, p) => sum + p.total, 0);
@@ -121,13 +131,12 @@ function ImportsForm(){
     }
 
     const handleSubmit = async() => {
-        if(products.length === 0){
-            toast.warning("Chưa có sản phẩm");
+        if(!validateReuired(form, requiredFields)){
+            toast.warning("Vui lòng điền đầy đủ thông tin");
             return;
         }
-        
-        if(!form.supplier_id){
-            toast.warning("Vui lòng chọn nhà cung cấp");
+        if(products.length === 0){
+            toast.warning("Chưa có sản phẩm");
             return;
         }
 

@@ -7,15 +7,6 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
         label: item.name
     }));
 
-    const statusOptions = [
-        {value:"1", name:"Phiếu tạm"},
-        {value:"2", name:"Hoàn tất"}
-    ];
-    
-    const selectedStatus = statusOptions.find(
-        item => item.value === formData.status
-    )
-
     const selectedManufacturer = manuOptions.find(
         opt => opt.value === formData.supplier_id
     );
@@ -53,16 +44,11 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             </div>
             {/* Trạng thái */}
             <div className="mb-3">
-                <FormField 
-                    col="col-12" 
-                    label="Trạng thái" 
-                    type="select" 
-                    name="status" 
-                    required
-                    value={formData.status}
-                    onChange={onChange} 
-                    options={statusOptions}
-                />
+                <FormField col="col-12" type="select" label="Trạng thái" name="status"
+                value={formData.status} required onChange={onChange} options={[
+                    {id: 1, name: 'Phiếu tạm'},
+                    {id: 2, name: 'Hoàn tất'}
+                ]}/>
             </div>
             <hr />
             {/* Tổng tiền */}

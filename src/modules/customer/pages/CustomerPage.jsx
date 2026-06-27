@@ -18,6 +18,14 @@ function CustomerPage(){
     const [confirmOpen, setConfirmOpen] = useState(false);
     const {toast} = useToast();
 
+    const requiredFields = ["code", "name", "phone"];
+    const validateReuired = (data, requiredFields) => {
+        return requiredFields.every(key => {
+            const value = data[key];
+            return value !== "" && value !== null && value !== undefined;
+        });
+    };
+
     const handleCreate = () => {
         setEditing(null);
         setModalOpen(true);
@@ -49,6 +57,10 @@ function CustomerPage(){
 
     const handleSubmit = async(formData) => {
         if(editing){
+            if(!validateReuired(formData, requiredFields)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
             try{
                 await updateCustomerApi(editing.id, formData);
                 toast.success("Cập nhật thông tin khách hàng thành công");
@@ -59,6 +71,10 @@ function CustomerPage(){
                 return;
             }
         }else{
+            if(!validateReuired(formData, requiredFields)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
             try{
                 await createCustomerApi(formData);
                 toast.success("Thêm mới thông tin khách hàng thành công");

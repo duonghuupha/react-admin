@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import FormFiled from "../../../common/FormField";
 
 function ProductsForm({data, comboUnits, comboCategories, onChange}){
-    const [form, setForm] = useState({
-        code: '', name: '', unit_id: 0, category_id: 0, import_price: 0, sell_price: 0
-    });
+    const defaultForm = {
+        code: '', name: '', unit_id: 0, category_id: 0, import_price: 0, sell_price: 0, is_vacxin: 0
+    };
+    const [form, setForm] = useState(defaultForm);
 
     const generateCode = () => {
         const randomNumber = Math.floor(100000 + Math.random() * 900000);
@@ -12,14 +13,11 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
     };
 
     useEffect(() => {
-        if(!data){
-            setForm(prev => ({
-                ...prev,
-                code: generateCode()
-            }));
-        }else{
-            setForm(data);
-        }
+        const initForm = data
+            ? data
+            : {...defaultForm, code: generateCode()};
+        setForm(initForm);
+        onChange?.(initForm);
     }, [data]);
 
     const handleChange = (name, value) => {
@@ -29,7 +27,7 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
     };
 
     return (
-        <form id="products-form">
+        <>
             <div className="form-row">
                 <FormFiled col="col-6" label="Mã sản phẩm" name="code" format="text" value={form.code} required placeholder="Mã sản phẩm..." onChange={handleChange}/>
                 <FormFiled col="col-6" label="Tên sản phẩm" name="name" format="text" value={form.name} required placeholder="Tên sản phẩm..." onChange={handleChange}/>
@@ -49,7 +47,7 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
                     {id: 0, name: 'Không'}
                 ]}/>
             </div>
-        </form>
+        </>
     );
 }
 
