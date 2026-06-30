@@ -73,12 +73,12 @@ function SellersForm(){
                 {
                     id: product.id,
                     code: product.code,
-                    name: product.title,
+                    name: product.name,
                     unit: product.unit,
                     quantity: 1,
                     discount: 0,
-                    price: product.imp_price,
-                    total: product.imp_price,
+                    price: product.sell_price,
+                    total: product.sell_price,
                     exp_price: product.exp_price
                 }
             ];
