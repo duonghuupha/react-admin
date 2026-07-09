@@ -15,7 +15,7 @@ export function AuthProvider({ children }) {
             throw new Error(res.data.message || "Đăng nhập thất bại");
         }
 
-        const {user_id, fullname, token, roles = [], permissions = []} = res.data.data;
+        const {user_id, fullname, token, roles = [], permissions = [], settings = []} = res.data.data;
         const userData = {
             id: user_id,
             fullname,
@@ -24,6 +24,7 @@ export function AuthProvider({ children }) {
         };
         
         localStorage.setItem("token", token);
+        localStorage.setItem("settings", JSON.stringify(settings));
         localStorage.setItem("user", JSON.stringify(userData));
         setUser(userData);
     }

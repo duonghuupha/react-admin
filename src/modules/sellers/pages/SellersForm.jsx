@@ -3,6 +3,8 @@ import "../sellers.css";
 import { useEffect, useState } from "react";
 import { replace, useNavigate } from "react-router-dom";
 import useSellersForm from "../hooks/useSellersForm";
+import {getSettings} from "../../../utils/settings";
+import {upsertProduct} from "../../../utils/sellers/upsertProduct";
 import { useToast } from "../../../context/ToastContext";
 import DesktopOnly from "../../../components/DesktopOnly";
 
@@ -16,6 +18,7 @@ function SellersForm(){
     const {toast} = useToast();
     const navigate = useNavigate();
     const [products, setProducts] = useState([]);
+    const setting = getSettings();
 
     const generateImportCode = () => {
         const now = new Date();
@@ -50,39 +53,12 @@ function SellersForm(){
     }
 
     const addProduct = (product) => {
-        setProducts(prev => {
-            const existIndex = prev.findIndex(
-                p => p.id === product.id
-            );
-            // nếu đã có sản phẩm
-            if (existIndex !== -1) {
-                const newList = [...prev];
-                const item = newList[existIndex];
-                const newQty = Number(item.quantity) + 1;
-                newList[existIndex] = {
-                    ...item,
-                    quantity: newQty,
-                    discount: 0,
-                    total: newQty * item.price
-                };
-                return newList;
-            }
-            // nếu chưa có
-            return [
-                ...prev,
-                {
-                    id: product.id,
-                    code: product.code,
-                    name: product.name,
-                    unit: product.unit,
-                    quantity: 1,
-                    discount: 0,
-                    price: product.sell_price,
-                    total: product.sell_price,
-                    exp_price: product.exp_price
-                }
-            ];
-        });
+        if(product.stock <= 0 && !setting.stock.allow_negative){
+            toast.warning("Sản phẩm đã hết hàng");
+            return;
+        }
+
+        setProducts(prev => upsertProduct(prev, product));
     };
 
     const calculateTotal = (qty, price, discount) => {
