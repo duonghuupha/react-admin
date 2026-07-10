@@ -5,6 +5,9 @@ import { replace, useNavigate } from "react-router-dom";
 import useSellersForm from "../hooks/useSellersForm";
 import {getSettings} from "../../../utils/settings";
 import {upsertProduct} from "../../../utils/sellers/upsertProduct";
+import {updateProductPrice} from "../../../utils/sellers/updateProductPrice";
+import {updateProductQuantity} from "../../../utils/sellers/updateProductQuantity";
+import {updateProductDiscount} from "../../../utils/sellers/updateProductDiscount";
 import { useToast } from "../../../context/ToastContext";
 import DesktopOnly from "../../../components/DesktopOnly";
 
@@ -61,25 +64,6 @@ function SellersForm(){
         setProducts(prev => upsertProduct(prev, product));
     };
 
-    const calculateTotal = (qty, price, discount) => {
-        const p = Number(price) || 0;
-        const q = Number(qty) || 0;
-        const d = Number(discount) || 0;
-        let finalPrice = p;
-        if (d > 0) {
-            if (d <= 100) {
-                // % giảm trên 1 sản phẩm
-                finalPrice = p - (p * d / 100);
-            } else {
-                // giảm tiền trên 1 sản phẩm
-                finalPrice = p - d;
-            }
-        }
-        // không cho âm
-        if (finalPrice < 0) finalPrice = 0;
-        return finalPrice * q;
-    };
-
     const removeProduct = (index) => {
         const newList = [...products];
         newList.splice(index, 1);
@@ -87,47 +71,15 @@ function SellersForm(){
     }
 
     const updateQuantity = (index, value) => {
-        const qty = Number(value);
-        setProducts(prev => {
-            const newList = [...prev];
-            newList[index] = {
-                ...newList[index],
-                quantity: qty,
-                //total: qty * newList[index].price
-                total: calculateTotal(qty, newList[index].price, newList[index].discount)
-            };
-            return newList;
-        });
+        setProducts(prev => updateProductQuantity(prev, index, value));
     }
 
     const updatePrice = (index, value) =>{
-        const price = Number(value);
-        setProducts(prev => {
-            const newList = [...prev];
-            newList[index] = {
-                ...newList[index],
-                price: price,
-                total: calculateTotal(newList[index].quantity, price, newList[index].discount)
-            };
-            return newList;
-        });
+        setProducts(prev => updateProductPrice(prev, index, value));
     }
 
     const updateDiscount = (index, value) => {
-        setProducts(prev => {
-            const newList = [...prev];
-            const discountNumber = Number(value) || 0;
-            newList[index] = {
-                ...newList[index],
-                discount: value, // 🔥 GIỮ STRING
-                total: calculateTotal(
-                    Number(newList[index].quantity) || 0,
-                    Number(newList[index].price) || 0,
-                    discountNumber // chỉ parse ở đây
-                )
-            }
-            return newList;
-        });
+        setProducts(prev => updateProductDiscount(prev, index, value));
     }
 
     const updateFormData = (field, value) => {
