@@ -46,7 +46,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     const subTotal = products.reduce((sum, p) => sum + (p.total || 0), 0);
 
     // giảm giá
-    const discount = Number(formData.discount_total) || 0;
+    const discount = Number(formData.discount) || 0;
 
     // sau giảm
     let finalTotal = subTotal;
@@ -75,57 +75,79 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             </div>
             {/* Khách hàng */}
             <div className="mb-3">
-                <label className="form-label">Khách hàng</label>
-                <Select
-                    options={customerOptions}
-                    placeholder={"Chọn khách hàng"}
-                    value={selectedCustomer}
-                    onChange={(selected) => {
-                        handleSelect(selected);
-                    }}
-                    onInputChange={(value, meta) => {
-                        if(meta.action === "input-change"){
-                            clearTimeout(debounceRef.current);
-                            debounceRef.current = setTimeout(() => {
-                                onSearch(value); // Gọi API
-                            }, 300);
-                        }
-                    }}
-                    isClearable
-                    openMenuOnFocus
-                    isSearchable
-                    noOptionsMessage={() => "Không có dữ liệu"}
-                    formatOptionLabel={(item) => (
-                        <div>
-                            <div style={{fontWeight: 600}}>
-                                {item.label}
+                <div className="form-group col-12">
+                    <label>Khách hàng</label>
+                    <Select
+                        options={customerOptions}
+                        placeholder={"Chọn khách hàng"}
+                        value={selectedCustomer}
+                        onChange={(selected) => {
+                            handleSelect(selected);
+                        }}
+                        onInputChange={(value, meta) => {
+                            if(meta.action === "input-change"){
+                                clearTimeout(debounceRef.current);
+                                debounceRef.current = setTimeout(() => {
+                                    onSearch(value); // Gọi API
+                                }, 300);
+                            }
+                        }}
+                        isClearable
+                        openMenuOnFocus
+                        isSearchable
+                        noOptionsMessage={() => "Không có dữ liệu"}
+                        formatOptionLabel={(item) => (
+                            <div>
+                                <div style={{fontWeight: 600}}>
+                                    {item.label}
+                                </div>
+                                <div style={{fontSize: "13px", color: "#6c757d"}}>
+                                    {item.phone || ""} {item.address ? `- ${item.address}` : ""}
+                                </div>
                             </div>
-                            <div style={{fontSize: "13px", color: "#6c757d"}}>
-                                {item.phone || ""} {item.address ? `- ${item.address}` : ""}
-                            </div>
-                        </div>
-                    )}
-                />
-            </div>
-            <div className="mb-2">
-                <span>Công nợ hiện tại</span>
-                <span className={`float-end fw-bold ${customerDebt > 0 ? "text-danger" : "text-success"}`}>
-                    {Number(customerDebt).toLocaleString("vi-VN")}
-                </span>
-            </div>
-            <hr />
-            {/* Tổng tiền */}
-            <div className="d-flex justify-content-between mb-2">
-                <span>Tổng số lượng sản phẩm</span>
-                <span className="fw-bold">{total_qty.toLocaleString("vi-VN")}</span>
-            </div>
-            {/* Tổng tiền */}
-            <div className="d-flex justify-content-between mb-2">
-                <span>Tổng tiền sản phẩm</span>
-                <span className="fw-bold">{total.toLocaleString("vi-VN")}</span>
+                        )}
+                    />
+                </div>
             </div>
             <div className="mb-3">
-                <label className="form-label">Giảm giá</label>
+                <div className="form-group col-12">
+                    <label>
+                        Công nợ hiện tại: 
+                        <span className={`float-end fw-bold ${customerDebt > 0 ? "text-danger" : "text-success"}`}>
+                            {Number(customerDebt).toLocaleString("vi-VN")}
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <hr />
+            {/* Tổng sản phẩm */}
+            <div className="mb-3">
+                <div className="form-group col-12">
+                    <label>
+                        Tổng số lượng sản phẩm
+                        <span className="fw-bold float-end">{total_qty.toLocaleString("vi-VN")}</span>    
+                    </label>
+                </div>
+            </div>
+            {/* Tổng tiền */}
+            <div className="mb-3">
+                <div className="form-group col-12">
+                    <label>
+                        Tổng tiền sản phẩm
+                        <span className="fw-bold float-end">{total.toLocaleString("vi-VN")}</span>
+                    </label>
+                </div>
+            </div>
+            <div className="mb-3">
+                <FormField 
+                    col="col-12" 
+                    label="Giảm giá" 
+                    name="discount" 
+                    format="currency"
+                    value={formData.discount}
+                    onChange={onChange}
+                />
+                {/*<label className="form-label">Giảm giá</label>
                 <input
                     type="text"
                     inputMode="numeric"
@@ -145,45 +167,51 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
 
                 <div className="small text-muted text-end">
                     {formData.discount_total <= 100 ? "% giảm" : "VNĐ"}
-                </div>
-            </div>
-            <div className="d-flex justify-content-between mb-3 fw-bold">
-                <span>Khách cần trả</span>
-                <span className="text-primary">{formatMoney(finalTotal)}</span>
+                </div>*/}
             </div>
             <div className="mb-3 fw-bold">
-                <label className="form-label">Khách thanh toán</label>
-                <input
-                    type="text"
-                    inputMode="numeric"
-                    className="form-control text-end"
-                    value={
-                        paidInput !== ""
-                            ? formatMoney(paidInput)
-                            : formatMoney(formData.paid_amount)
-                    }
-                    onChange={(e) => {
-                        const raw = parseMoney(e.target.value);
-
-                        setPaidInput(raw);
-
-                        onChange("paid_amount", raw); // 🔥 update formData
-                    }}
-                    onBlur={() => setPaidInput("")}
+                <div className="form-group col-12">
+                    <label>
+                        Khách cần trả
+                        <span className="text-primary float-end">{formatMoney(finalTotal)}</span>
+                    </label>
+                </div>
+            </div>
+            <div className="mb-3">
+                <FormField 
+                    col="col-12" 
+                    label="Hình thức thanh toán" 
+                    name="method" type="select" 
+                    value={formData.method} 
+                    onChange={onChange} 
+                    options={[
+                        { id: 1, name: "Tiền mặt" },
+                        { id: 2, name: "Chuyển khoản" },
+                        { id: 3, name: "Tiền mặt + Chuyển khoản" }
+                    ]} 
                 />
             </div>
-            <div className="d-flex justify-content-between mb-3">
-                <span>
-                    {balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
-                </span>
-                <span className={balance >= 0 ? "text-success" : "text-danger"}>
-                    {formatMoney(Math.abs(balance))}
-                </span>
+            <div className="mb-3">
+                <div className="form-group col-12">
+                    <label>
+                        {balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
+                        <span className={balance >= 0 ? "text-success float-end" : "text-danger float-end fw-bold"}>
+                            {formatMoney(Math.abs(balance))}
+                        </span>
+                    </label>
+                </div>
             </div>
             {/* Ghi chú */}
             <div className="mb-3">
-                <label className="form-label">Ghi chú</label>
-                <textarea className="form-control" rows="3" style={{resize: "none"}} onChange={(e) => onChange("note", e.target.value)}/>
+                <FormField
+                    col="col-12"
+                    label="Ghi chú"
+                    name="ghi_chu"
+                    value={formData.ghi_chu}
+                    onChange={onChange}
+                    type="textarea"
+                    rows={3}
+                />
             </div>
             {/* Button */}
             <div className="d-grid gap-2 mb-2" onClick={onSubmit}>

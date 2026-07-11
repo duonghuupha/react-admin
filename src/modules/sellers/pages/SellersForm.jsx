@@ -8,6 +8,7 @@ import {upsertProduct} from "../../../utils/sellers/upsertProduct";
 import {updateProductPrice} from "../../../utils/sellers/updateProductPrice";
 import {updateProductQuantity} from "../../../utils/sellers/updateProductQuantity";
 import {updateProductDiscount} from "../../../utils/sellers/updateProductDiscount";
+import {canAddProduct, getStockWarning} from "../../../utils/sellers/productRules";
 import { useToast } from "../../../context/ToastContext";
 import DesktopOnly from "../../../components/DesktopOnly";
 
@@ -40,10 +41,12 @@ function SellersForm(){
         date_seller: new Date().toISOString().slice(0, 10),
         ghi_chu: "",
         discount: 0,
-        customer_return: 0, // tiền khách phải thanh toán
-        customer_pay: 0, // tiền khách thanh toán
+        customer_return: 0, //  khách cần thanh toán
+        customer_pay: 0, // tổng tiền khách đã thanh toán
         source: 1,
-        method: 1 // 1: tiền mặt, 2: chuyển khoản, 3: tiền mặt + chuyển khoản
+        method: 1, // 1: tiền mặt, 2: chuyển khoản, 3: tiền mặt + chuyển khoản
+        cash_amount: 0, // tiền mặt
+        bank_amount: 0 // chuyển khoản
     });
 
     const getTotalAmount = () => {
@@ -56,9 +59,14 @@ function SellersForm(){
     }
 
     const addProduct = (product) => {
-        if(product.stock <= 0 && !setting.stock.allow_negative){
-            toast.warning("Sản phẩm đã hết hàng");
+       if(!canAddProduct(product, setting)){
+            toast.warning("Sản phẩm đã hết hàng.");
             return;
+        }
+
+        const warning = getStockWarning(product, setting);
+        if(warning){
+            toast.warning(warning);
         }
 
         setProducts(prev => upsertProduct(prev, product));
@@ -137,6 +145,7 @@ function SellersForm(){
             fetchCustomerDebt(form.customer_id);
         }
     }, [form.customer_id]);
+    console.log("form", form);
 
     return (
         <DesktopOnly>
