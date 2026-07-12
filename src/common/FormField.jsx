@@ -6,6 +6,7 @@ import "flatpickr/dist/flatpickr.css";
 function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error,}){
 
     const [displayValue, setDisplayValue] = useState("");
+    const [isEditing, setIsEditing] = useState(false);
 
     const formatCurrency = (val) => {
         if (val === "" || val == null) return "";
@@ -19,12 +20,14 @@ function FormField({type="text", format, label, name, value, onChange, options =
     };
 
     useEffect(() => {
+        if(isEditing) return; // Nếu đang chỉnh sửa thì không cập nhật displayValue
+
         if (format === "currency") {
             setDisplayValue(formatCurrency(value));
         } else {
             setDisplayValue(value ?? "");
         }
-    }, [value, format]);
+    }, [value, format, isEditing]);
 
     const handleChange = (e) => {
         let val = e.target.value;
@@ -191,6 +194,18 @@ function FormField({type="text", format, label, name, value, onChange, options =
                 placeholder={placeholder}
                 disabled={disabled}
                 onChange={handleChange}
+                onFocus={() => {
+                    if(format === "currency") {
+                        setIsEditing(true);
+                        setDisplayValue(unFormatCurrency(displayValue));
+                    }   
+                }}
+                onBlur={() => {
+                    if(format === "currency") {
+                        setIsEditing(false);
+                        setDisplayValue(formatCurrency(displayValue));
+                    }
+                }}
             />
         );
     };

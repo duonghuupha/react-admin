@@ -82,7 +82,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                         placeholder={"Chọn khách hàng"}
                         value={selectedCustomer}
                         onChange={(selected) => {
-                            handleSelect(selected);
+                            handleSelect(selected);S
                         }}
                         onInputChange={(value, meta) => {
                             if(meta.action === "input-change"){
@@ -147,27 +147,6 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     value={formData.discount}
                     onChange={onChange}
                 />
-                {/*<label className="form-label">Giảm giá</label>
-                <input
-                    type="text"
-                    inputMode="numeric"
-                    className="form-control text-end"
-                    value={
-                        discountInput !== ""
-                            ? formatMoney(discountInput)
-                            : formatMoney(formData.discount_total)
-                    }
-                    onChange={(e) => {
-                        const raw = parseMoney(e.target.value);
-                        setDiscountInput(raw);
-                        onChange("discount_total", raw); // 🔥 update formData
-                    }}
-                    onBlur={() => setDiscountInput("")}
-                />
-
-                <div className="small text-muted text-end">
-                    {formData.discount_total <= 100 ? "% giảm" : "VNĐ"}
-                </div>*/}
             </div>
             <div className="mb-3 fw-bold">
                 <div className="form-group col-12">
