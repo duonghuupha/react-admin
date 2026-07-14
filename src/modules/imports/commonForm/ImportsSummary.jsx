@@ -46,8 +46,8 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             <div className="mb-3">
                 <FormField col="col-12" type="select" label="Trạng thái" name="status"
                 value={formData.status} required onChange={onChange} options={[
-                    {id: 1, name: 'Phiếu tạm'},
-                    {id: 2, name: 'Hoàn tất'}
+                    {value: 1, label: 'Phiếu tạm'},
+                    {value: 2, label: 'Hoàn tất'}
                 ]}/>
             </div>
             <hr />

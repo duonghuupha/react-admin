@@ -43,8 +43,8 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
                 <FormFiled col="col-4" label="Giá bán" name="sell_price" format="currency" value={form.sell_price} required placeholder="Giá bán..." onChange={handleChange}/>
                 <FormFiled col="col-4" type="select" label="Là vắc xin" name="is_vacxin" format="text" 
                 value={form.is_vacxin} required placeholder="Là vắc xin..." onChange={handleChange} options={[
-                    {id: 1, name: 'Có'},
-                    {id: 0, name: 'Không'}
+                    {value: 1, label: 'Có'},
+                    {value: 0, label: 'Không'}
                 ]}/>
             </div>
         </>

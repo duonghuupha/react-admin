@@ -75,6 +75,37 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             </div>
             {/* Khách hàng */}
             <div className="mb-3">
+                <FormField
+                    col="col-12"
+                    label="Khách hàng"
+                    name="customer_id"
+                    type="select"
+                    value={formData.customer_id}
+                    onChange={onChange}
+                    options={customerOptions}
+                    placeholder={"Chọn khách hàng"}
+                    noOptionsMessage={() => "Không có dữ liệu"}
+                    isClearable
+                    formatOptionLabel={(item) => (
+                        <div>
+                            <div style={{fontWeight: 600}}>
+                                {item.label}
+                            </div>
+                            <div style={{fontSize: "13px", color: "#6c757d"}}>
+                                {item.phone || ""} {item.address ? `- ${item.address}` : ""}
+                            </div>
+                        </div>
+                    )}
+                    onInputChange={(value, meta) => {
+                        if(meta.action === "input-change"){
+                            clearTimeout(debounceRef.current);
+                            debounceRef.current = setTimeout(() => {
+                                onSearch(value); // Gọi API
+                            }, 300);
+                        }
+                    }}
+                />
+                {/*
                 <div className="form-group col-12">
                     <label>Khách hàng</label>
                     <Select
@@ -82,7 +113,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                         placeholder={"Chọn khách hàng"}
                         value={selectedCustomer}
                         onChange={(selected) => {
-                            handleSelect(selected);S
+                            handleSelect(selected);
                         }}
                         onInputChange={(value, meta) => {
                             if(meta.action === "input-change"){
@@ -108,6 +139,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                         )}
                     />
                 </div>
+                */}
             </div>
             <div className="mb-3">
                 <div className="form-group col-12">
@@ -164,9 +196,9 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     value={formData.method} 
                     onChange={onChange} 
                     options={[
-                        { id: 1, name: "Tiền mặt" },
-                        { id: 2, name: "Chuyển khoản" },
-                        { id: 3, name: "Tiền mặt + Chuyển khoản" }
+                        { value: 1, label: "Tiền mặt" },
+                        { value: 2, label: "Chuyển khoản" },
+                        { value: 3, label: "Tiền mặt + Chuyển khoản" }
                     ]} 
                 />
             </div>
