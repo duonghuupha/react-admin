@@ -3,7 +3,7 @@ import Flatpickr from "react-flatpickr";
 import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
-function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange}){
+function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange, selectMinHeight = 38}){
 
     const [displayValue, setDisplayValue] = useState("");
     const [isEditing, setIsEditing] = useState(false);
@@ -67,8 +67,8 @@ function FormField({type="text", format, label, name, value, onChange, options =
     const customSelectStyles = {
         control: (base, state) => ({
             ...base,
-            minHeight: "38px",
-            height: "38px",
+            minHeight: `${selectMinHeight}px`,
+            height: `${selectMinHeight}px`,
             fontSize: "14px",              // 👈 thêm
             fontFamily: "inherit",         // 👈 thêm
             lineHeight: "1.5",             // 👈 thêm
@@ -78,7 +78,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
 
         valueContainer: (base) => ({
             ...base,
-            height: "38px",
+            height: `${selectMinHeight}px`,
             padding: "0 12px",
             fontSize: "14px",
         }),
@@ -136,6 +136,7 @@ function FormField({type="text", format, label, name, value, onChange, options =
                     }}
                     isClearable
                     isSearchable
+                    openMenuOnFocus={true}
                     placeholder={placeholder || "--Chọn--"}
                     isDisabled={disabled}
                     styles={customSelectStyles}

@@ -6,6 +6,12 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
 
     const [discountInput, setDiscountInput] = useState("");
     const [paidInput, setPaidInput] = useState("");
+    const paymentFields = {
+        1: [{label: "Tiền mặt", name: "cash_amount"}],
+        2: [{label: "Chuyển khoản",name: "bank_amount"}],
+        3: [{label: "Tiền mặt",name: "cash_amount"},
+            {label: "Chuyển khoản",name: "bank_amount" }]
+    };
 
     const debounceRef = useRef(null);
 
@@ -86,6 +92,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     placeholder={"Chọn khách hàng"}
                     noOptionsMessage={() => "Không có dữ liệu"}
                     isClearable
+                    selectMinHeight={45}
                     formatOptionLabel={(item) => (
                         <div>
                             <div style={{fontWeight: 600}}>
@@ -105,41 +112,6 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                         }
                     }}
                 />
-                {/*
-                <div className="form-group col-12">
-                    <label>Khách hàng</label>
-                    <Select
-                        options={customerOptions}
-                        placeholder={"Chọn khách hàng"}
-                        value={selectedCustomer}
-                        onChange={(selected) => {
-                            handleSelect(selected);
-                        }}
-                        onInputChange={(value, meta) => {
-                            if(meta.action === "input-change"){
-                                clearTimeout(debounceRef.current);
-                                debounceRef.current = setTimeout(() => {
-                                    onSearch(value); // Gọi API
-                                }, 300);
-                            }
-                        }}
-                        isClearable
-                        openMenuOnFocus
-                        isSearchable
-                        noOptionsMessage={() => "Không có dữ liệu"}
-                        formatOptionLabel={(item) => (
-                            <div>
-                                <div style={{fontWeight: 600}}>
-                                    {item.label}
-                                </div>
-                                <div style={{fontSize: "13px", color: "#6c757d"}}>
-                                    {item.phone || ""} {item.address ? `- ${item.address}` : ""}
-                                </div>
-                            </div>
-                        )}
-                    />
-                </div>
-                */}
             </div>
             <div className="mb-3">
                 <div className="form-group col-12">
@@ -202,6 +174,18 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     ]} 
                 />
             </div>
+            {paymentFields[formData.method]?.map((field, index) => (
+                <div className="mb-3" key={index}>
+                    <FormField
+                        col="col-12"
+                        label={field.label}
+                        name={field.name}
+                        format="currency"
+                        value={formData[field.name]}
+                        onChange={onChange}
+                    />
+                </div>
+            ))}
             <div className="mb-3">
                 <div className="form-group col-12">
                     <label>
