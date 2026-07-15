@@ -531,3 +531,9 @@ td {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+.seller-summary{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}

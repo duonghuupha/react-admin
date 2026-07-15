@@ -74,14 +74,15 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     const balance = paid - finalTotal;
     
     return (
-        <div className="" style={{"fontSize": "16px"}}>
+        <div className="seller-summary" style={{"fontSize": "16px"}}>
             {/* Mã phiếu */}
             <div className="mb-3">
-                <FormField col="col-12" label="Số hóa đơn" name="code" value={formData.code} disabled/>
+                <FormField col="col-12" label="Số hóa đơn" name="code" value={formData.code} disabled required/>
             </div>
             {/* Khách hàng */}
             <div className="mb-3">
                 <FormField
+                    required
                     col="col-12"
                     label="Khách hàng"
                     name="customer_id"
@@ -162,6 +163,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             </div>
             <div className="mb-3">
                 <FormField 
+                    required
                     col="col-12" 
                     label="Hình thức thanh toán" 
                     name="method" type="select" 
@@ -177,6 +179,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             {paymentFields[formData.method]?.map((field, index) => (
                 <div className="mb-3" key={index}>
                     <FormField
+                        required
                         col="col-12"
                         label={field.label}
                         name={field.name}
