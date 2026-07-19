@@ -1,17 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import Select from "react-select";
 import FormField from "../../../common/FormField";
+import {PAYMENT_METHOD, PAYMENT_METHOD_OPTIONS, PAYMENT_FIELDS} from "../../../utils/sellers/paymentMethods";
+import {calculateSummary} from "../../../utils/sellers/summaryCalculator";
 
 function SellersSummary({ products, comboCustomer, customerDebt, formData, onSearch, onChange, onSubmit, onCancel}) {
 
     const [discountInput, setDiscountInput] = useState("");
     const [paidInput, setPaidInput] = useState("");
-    const paymentFields = {
-        1: [{label: "Tiền mặt", name: "cash_amount"}],
-        2: [{label: "Chuyển khoản",name: "bank_amount"}],
-        3: [{label: "Tiền mặt",name: "cash_amount"},
-            {label: "Chuyển khoản",name: "bank_amount" }]
-    };
 
     const debounceRef = useRef(null);
 
@@ -22,36 +18,27 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
         address: item.address
     }));
 
-    const selectedCustomer = customerOptions.find(
-        opt => opt.value === formData.customer_id
-    ) || null;
+    const summary = calculateSummary({products, discount: formData.discount});
 
+    // tong tien san pham
     const total = products.reduce((sum, p) => {
         return sum + (p.total || 0)
     }, 0);
 
+    // tong so luong san pham
     const total_qty = products.reduce((sum, p) => {
         return sum + (p.quantity || 0)
     }, 0);
-
-    const handleSelect = (selected) => {
-        onChange("customer_id", selected?.value || "");
-    };
 
     const formatMoney = (value) => {
         if (value === "" || value === null || value === undefined) return "";
         return Number(value).toLocaleString("vi-VN");
     };
 
-    const parseMoney = (value) => {
-        if (!value) return "";
-        return value.replace(/\D/g, "");
-    };
-
     // tổng tiền hàng
     const subTotal = products.reduce((sum, p) => sum + (p.total || 0), 0);
 
-    // giảm giá
+    // giảm giágiá
     const discount = Number(formData.discount) || 0;
 
     // sau giảm
@@ -76,11 +63,11 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     return (
         <div className="seller-summary" style={{"fontSize": "16px"}}>
             {/* Mã phiếu */}
-            <div className="mb-3">
+            <div className="mb-2">
                 <FormField col="col-12" label="Số hóa đơn" name="code" value={formData.code} disabled required/>
             </div>
             {/* Khách hàng */}
-            <div className="mb-3">
+            <div className="mb-2">
                 <FormField
                     required
                     col="col-12"
@@ -114,7 +101,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     }}
                 />
             </div>
-            <div className="mb-3">
+            <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
                         Công nợ hiện tại: 
@@ -126,24 +113,24 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             </div>
             <hr />
             {/* Tổng sản phẩm */}
-            <div className="mb-3">
+            <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
                         Tổng số lượng sản phẩm
-                        <span className="fw-bold float-end">{total_qty.toLocaleString("vi-VN")}</span>    
+                        <span className="fw-bold float-end">{summary.totalQty.toLocaleString("vi-VN")}</span>    
                     </label>
                 </div>
             </div>
             {/* Tổng tiền */}
-            <div className="mb-3">
+            <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
                         Tổng tiền sản phẩm
-                        <span className="fw-bold float-end">{total.toLocaleString("vi-VN")}</span>
+                        <span className="fw-bold float-end">{summary.totalAmount.toLocaleString("vi-VN")}</span>
                     </label>
                 </div>
             </div>
-            <div className="mb-3">
+            <div className="mb-2">
                 <FormField 
                     col="col-12" 
                     label="Giảm giá" 
@@ -153,15 +140,15 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     onChange={onChange}
                 />
             </div>
-            <div className="mb-3 fw-bold">
+            <div className="mb-2 fw-bold">
                 <div className="form-group col-12">
                     <label>
                         Khách cần trả
-                        <span className="text-primary float-end">{formatMoney(finalTotal)}</span>
+                        <span className="text-primary float-end">{summary.finalTotal.toLocaleString("vi-VN")}</span>
                     </label>
                 </div>
             </div>
-            <div className="mb-3">
+            <div className="mb-2">
                 <FormField 
                     required
                     col="col-12" 
@@ -169,15 +156,11 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     name="method" type="select" 
                     value={formData.method} 
                     onChange={onChange} 
-                    options={[
-                        { value: 1, label: "Tiền mặt" },
-                        { value: 2, label: "Chuyển khoản" },
-                        { value: 3, label: "Tiền mặt + Chuyển khoản" }
-                    ]} 
+                    options={PAYMENT_METHOD_OPTIONS}
                 />
             </div>
-            {paymentFields[formData.method]?.map((field, index) => (
-                <div className="mb-3" key={index}>
+            {PAYMENT_FIELDS[formData.method]?.map((field, index) => (
+                <div className="mb-2" key={index}>
                     <FormField
                         required
                         col="col-12"
@@ -189,7 +172,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                     />
                 </div>
             ))}
-            <div className="mb-3">
+            <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
                         {balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
@@ -200,7 +183,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                 </div>
             </div>
             {/* Ghi chú */}
-            <div className="mb-3">
+            <div className="mb-2">
                 <FormField
                     col="col-12"
                     label="Ghi chú"

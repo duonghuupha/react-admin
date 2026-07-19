@@ -98,7 +98,7 @@ function SellersForm(){
     };
 
     const handleCancel = () => {
-        navigate("/imports", { replace: true })
+        navigate("/sellers", { replace: true })
     }
 
     const handleSubmit = async() => {
@@ -145,7 +145,7 @@ function SellersForm(){
             fetchCustomerDebt(form.customer_id);
         }
     }, [form.customer_id]);
-    console.log("form", form);
+    console.log("form", form, "products", products);
 
     return (
         <DesktopOnly>
@@ -166,7 +166,7 @@ function SellersForm(){
                             onUpdateDiscount={updateDiscount}
                         />
                     </div>
-                    <div className="col-md-3">
+                    <div className="col-md-3" style={{"paddingRight": "0px"}}>
                         <SellersSummary
                             products={products}
                             comboCustomer={comboCustomer}

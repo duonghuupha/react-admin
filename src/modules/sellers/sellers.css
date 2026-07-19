@@ -533,7 +533,10 @@ td {
 }
 
 .seller-summary{
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    height: calc(100vh - 160px); /* điều chỉnh lại theo chiều cao Header của bạn */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+    font-size: 16px;
 }
