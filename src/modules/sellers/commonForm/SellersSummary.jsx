@@ -3,6 +3,7 @@ import Select from "react-select";
 import FormField from "../../../common/FormField";
 import {PAYMENT_METHOD, PAYMENT_METHOD_OPTIONS, PAYMENT_FIELDS} from "../../../utils/sellers/paymentMethods";
 import {calculateSummary} from "../../../utils/sellers/summaryCalculator";
+import {calculatePayment} from "../../../utils/sellers/paymentCalculator";
 
 function SellersSummary({ products, comboCustomer, customerDebt, formData, onSearch, onChange, onSubmit, onCancel}) {
 
@@ -19,46 +20,12 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     }));
 
     const summary = calculateSummary({products, discount: formData.discount});
-
-    // tong tien san pham
-    const total = products.reduce((sum, p) => {
-        return sum + (p.total || 0)
-    }, 0);
-
-    // tong so luong san pham
-    const total_qty = products.reduce((sum, p) => {
-        return sum + (p.quantity || 0)
-    }, 0);
+    const payment = calculatePayment({finalTotal: summary.finalTotal, cash_amount: formData.cash_amount, bank_amount: formData.bank_amount});
 
     const formatMoney = (value) => {
         if (value === "" || value === null || value === undefined) return "";
         return Number(value).toLocaleString("vi-VN");
     };
-
-    // tổng tiền hàng
-    const subTotal = products.reduce((sum, p) => sum + (p.total || 0), 0);
-
-    // giảm giágiá
-    const discount = Number(formData.discount) || 0;
-
-    // sau giảm
-    let finalTotal = subTotal;
-
-    if (discount > 0) {
-        if (discount <= 100) {
-            finalTotal = subTotal - (subTotal * discount / 100);
-        } else {
-            finalTotal = subTotal - discount;
-        }
-    }
-
-    if (finalTotal < 0) finalTotal = 0;
-
-    // tiền khách đưa
-    const paid = Number(formData.paid_amount) || 0;
-
-    // tiền thừa / nợ
-    const balance = paid - finalTotal;
     
     return (
         <div className="seller-summary" style={{"fontSize": "16px"}}>
@@ -175,9 +142,9 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
-                        {balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
-                        <span className={balance >= 0 ? "text-success float-end" : "text-danger float-end fw-bold"}>
-                            {formatMoney(Math.abs(balance))}
+                        {payment.balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
+                        <span className={payment.balance >= 0 ? "text-success float-end" : "text-danger float-end fw-bold"}>
+                            {formatMoney(Math.abs(payment.balance))}
                         </span>
                     </label>
                 </div>

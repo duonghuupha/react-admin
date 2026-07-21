@@ -9,6 +9,8 @@ import {updateProductPrice} from "../../../utils/sellers/updateProductPrice";
 import {updateProductQuantity} from "../../../utils/sellers/updateProductQuantity";
 import {updateProductDiscount} from "../../../utils/sellers/updateProductDiscount";
 import {canAddProduct, getStockWarning} from "../../../utils/sellers/productRules";
+import { calculateSummary } from "../../../utils/sellers/summaryCalculator";
+import { calculatePayment } from "../../../utils/sellers/paymentCalculator";
 import { useToast } from "../../../context/ToastContext";
 import DesktopOnly from "../../../components/DesktopOnly";
 
@@ -91,10 +93,26 @@ function SellersForm(){
     }
 
     const updateFormData = (field, value) => {
-        setForm(prev => ({
-            ...prev,
-            [field] : value
-        }));
+        setForm(prev => {
+            const nextForm = {
+                ...prev,
+                [field]: value
+            };
+            const summary = calculateSummary({
+                products,
+                discount: nextForm.discount
+            });
+            const payment = calculatePayment({
+                finalTotal: summary.finalTotal,
+                cash_amount: nextForm.cash_amount,
+                bank_amount: nextForm.bank_amount
+            });
+            return {
+                ...nextForm,
+                customer_pay: payment.customer_pay,
+                customer_return: payment.balance
+            };
+        });
     };
 
     const handleCancel = () => {

@@ -1,3 +1,8 @@
+/**
+ * Tinh toan tong so luong, tong tien hang, giam gia va thanh tien sau giam gia
+ * @param {*} param0 
+ * @returns 
+ */
 export const calculateSummary = ({products, discount} = {}) => {
 
     // Chuan hoa giam gia
