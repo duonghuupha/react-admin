@@ -11,9 +11,11 @@ export const upsertProduct = (products, product) => {
             if(i !== index){
                 return p;
             }
-
+            const qty = Number(p.quantity) + 1;
+            const price = Math.max(0, Number(p.price) - (Number(p.discount) <= 100 ? Number(p.price) * Number(p.discount)/100 : Number(discount)));
+            const total_product = qty * price; 
             return {
-                ...p, quantity: Number(p.quantity) + 1
+                ...p, quantity: qty, total: total_product
             }
         });
    }

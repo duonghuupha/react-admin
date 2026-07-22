@@ -142,7 +142,7 @@ function SellersForm(){
         };
 
         try{
-            await createImportApi(payload);
+            await createSellersApi(payload);
             toast.success("Thêm mới phiếu nhập thành công");
             navigate("/imports", { replace: true });
         }catch(err){
