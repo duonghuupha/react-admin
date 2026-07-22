@@ -98,6 +98,10 @@ function SellersForm(){
                 ...prev,
                 [field]: value
             };
+            if(field === "method"){
+                nextForm.cash_amount = 0;
+                nextForm.bank_amount = 0;
+            }
             const summary = calculateSummary({
                 products,
                 discount: nextForm.discount
@@ -109,8 +113,8 @@ function SellersForm(){
             });
             return {
                 ...nextForm,
-                customer_pay: payment.customer_pay,
-                customer_return: payment.balance
+                customer_return: summary.finalTotal,
+                customer_pay: payment.customer_pay
             };
         });
     };
@@ -163,7 +167,7 @@ function SellersForm(){
             fetchCustomerDebt(form.customer_id);
         }
     }, [form.customer_id]);
-    console.log("form", form, "products", products);
+    //console.log("form", form, "products", products);
 
     return (
         <DesktopOnly>

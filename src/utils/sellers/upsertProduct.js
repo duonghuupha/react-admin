@@ -13,7 +13,7 @@ export const upsertProduct = (products, product) => {
             }
 
             return {
-                ...p, quantity: Number(p.quantity) + 1,
+                ...p, quantity: Number(p.quantity) + 1
             }
         });
    }

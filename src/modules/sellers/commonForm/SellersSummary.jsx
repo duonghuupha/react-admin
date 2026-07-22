@@ -142,8 +142,8 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
             <div className="mb-2">
                 <div className="form-group col-12">
                     <label>
-                        {payment.balance >= 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
-                        <span className={payment.balance >= 0 ? "text-success float-end" : "text-danger float-end fw-bold"}>
+                        {payment.balance < 0 ? "Tiền thừa trả khách" : "Khách còn nợ"}
+                        <span className={payment.balance < 0 ? "text-success float-end" : "text-danger float-end fw-bold"}>
                             {formatMoney(Math.abs(payment.balance))}
                         </span>
                     </label>
