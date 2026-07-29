@@ -144,7 +144,7 @@ function SellersForm(){
         try{
             await createSellersApi(payload);
             toast.success("Thêm mới phiếu nhập thành công");
-            navigate("/imports", { replace: true });
+            navigate("/sellers", { replace: true });
         }catch(err){
             toast.error(err.message);
         }
