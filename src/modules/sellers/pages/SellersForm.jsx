@@ -167,7 +167,6 @@ function SellersForm(){
             fetchCustomerDebt(form.customer_id);
         }
     }, [form.customer_id]);
-    //console.log("form", form, "products", products);
 
     return (
         <DesktopOnly>
