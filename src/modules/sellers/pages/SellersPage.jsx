@@ -10,9 +10,10 @@ import { useToast } from "../../../context/ToastContext";
 import SellersFilter from "../components/SellersFilter";
 import SellersTable from  "../components/SellersTable";
 import SellersMobileList from "../components/SellersMobileList";
+import SellersDetailDialog from "../components/SellersDetailDialog";
 
 function SellersPage(){
-    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, createSellersApi, updateSellersApi, deleteSellersApi} = useSellers();
+    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, sellerItems, createSellersApi, fetchSellerItems} = useSellers();
     const {toast} = useToast();
     const navigate = useNavigate();
 
@@ -20,6 +21,7 @@ function SellersPage(){
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     const [modelOpen, setModalOpen] = useState(false);
     const [showFilter, setShowFilter] = useState(false);
+    const [selectedSeller, setSelectedSeller] = useState({});
 
     useEffect(() => {
         const handleSize = () => {
@@ -34,7 +36,9 @@ function SellersPage(){
     }
 
     const handleDetail = (item) => {
-        console.log('Update');
+        setSelectedSeller(item);
+        setModalOpen(true);
+        fetchSellerItems(item.id);
     }
     
     return (
@@ -71,6 +75,12 @@ function SellersPage(){
                     </div>
                 </div>
             </div>
+            <SellersDetailDialog
+                open={modelOpen}
+                onClose={() => setModalOpen(false)}
+                header={selectedSeller}
+                items={sellerItems}
+            />
         </div>
     );
 }

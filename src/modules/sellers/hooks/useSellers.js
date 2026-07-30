@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { getSellersApi, createSellersApi, updateSellersApi, deleteSellersApi, getListComboCustomerApi, getListComboProductApi } from "../services/sellers.service";
+import { getSellersApi, createSellersApi, getSellerItmeApi } from "../services/sellers.service";
 
 export default function useSellers(){
     const [sellers, setSellers] = useState([]);
@@ -12,6 +12,9 @@ export default function useSellers(){
 
     //search
     const [keyword, setKeyword] = useState('');
+
+    // Detail Seller
+    const [sellerItems, setSellerItems] = useState([]);
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
@@ -40,6 +43,16 @@ export default function useSellers(){
         }
     };
 
+    //Fetch seller item
+    const fetchSellerItems = useCallback(async (sellerId) => {
+        try{
+            const res = await getSellerItmeApi(sellerId);
+            setSellerItems(res.data || []);
+        }catch(err){
+            console.log("fetchSellerItems error: ", err);
+        }
+    }, []);
+
     const reload = () => {
         setReloadKey((k) => k + 1);
     };
@@ -59,8 +72,8 @@ export default function useSellers(){
         setPageSize,
         setKeyword,
         reload,
+        sellerItems,
         createSellersApi,
-        updateSellersApi,
-        deleteSellersApi
+        fetchSellerItems
     };
 }
