@@ -1,7 +1,8 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
+import {highlight} from "../../../utils/sellers/highlight";
 
-function SellersTable({data, loading, page, pageSize, total, onDetail, onPageChange, onPageSizeChange}){
+function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã hóa đơn", width: "15%"},
@@ -22,9 +23,12 @@ function SellersTable({data, loading, page, pageSize, total, onDetail, onPageCha
                     <td className="text-center">
                         {(page - 1) * pageSize + index + 1}
                     </td>
-                    <td className="text-center">{item.code}</td>
+                    <td className="text-center">{highlight(item.code, keyword.code)}</td>
                     <td className="text-center">{item.created_at}</td>
-                    <td>{item.customer_name}</td>
+                    <td>
+                        {highlight(item.customer_name, keyword.customer)}<br/>
+                        <small style={{"color": "gray"}}>{highlight(item.customer_phone, keyword.customer)} - {item.customer_address}</small>
+                    </td>
                     <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.discount_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.final_amount.toLocaleString('vi-VN')}</td>

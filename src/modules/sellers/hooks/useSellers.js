@@ -24,7 +24,11 @@ export default function useSellers(){
                 page,
                 limit: pageSize,
                 search: {
-                    name: keyword
+                    code: keyword.code,
+                    customer: keyword.customer,
+                    product: keyword.product,
+                    date_start: keyword.date_start,
+                    date_end: keyword.date_end
                 },
             });
             setSellers(res.data.rows || []);
