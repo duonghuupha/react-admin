@@ -22,15 +22,15 @@ function SellersDetailDialog ({open, onClose, header = {}, items = []}){
             <div className="seller-detail-dialog">
                 <div className="seller-dialog-header">
                     <div className="row mb-3">
-                        <div className="col-md-4">
+                        <div className="col-md-3">
                             <strong>Mã hóa đơn:</strong><br/>
                             {header.code}
                         </div>
-                        <div className="col-md-4">
+                        <div className="col-md-3">
                             <strong>Ngày bán hàng:</strong><br/>
                             {header.created_at}
                         </div>
-                        <div className="col-md-4">
+                        <div className="col-md-6">
                             <strong>Khách hàng:</strong><br/>
                             {header.customer_name} - {header.customer_phone}
                         </div>
@@ -81,6 +81,9 @@ function SellersDetailDialog ({open, onClose, header = {}, items = []}){
                                             <td className="text-end">
                                                 {Number(item.price || 0).toLocaleString("vi-VN")}
                                             </td>
+                                            <td className="text-end">
+                                                {Number(item.discount || 0).toLocaleString("vi-VN")}
+                                            </td>
                                             <td className="text-end fw-bold">
                                                 {item.total.toLocaleString("vi-VN")}
                                             </td>
@@ -110,6 +113,20 @@ function SellersDetailDialog ({open, onClose, header = {}, items = []}){
                         Tổng tiền sau giảm :
                         <span className="text-danger ms-2">
                             {header.final_amount?.toLocaleString("vi-VN")} đ
+                        </span>
+                    </span>
+                    <br/>
+                    <span className="fw-bold">
+                        Khách đã thanh toán :
+                        <span className="text-danger ms-2">
+                            {header.paid_amount?.toLocaleString("vi-VN")} đ
+                        </span>
+                    </span>
+                    <br/>
+                    <span className="fw-bold">
+                        Khách nợ lại :
+                        <span className="text-danger ms-2">
+                            {header.debt_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
                 </div>
