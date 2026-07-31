@@ -91,6 +91,19 @@ export const getSellerItmeApi= async(id) => {
     }
 }
 
+export const getPaymentApi= async(id) => {
+    try{
+        const res = await axios.get(`/sellers/details_payment/${id}`);
+        if(res.data.status !== "success"){
+            throw new Error(res.data.message || "Không lấy được phương thức thanh toán theo hóa đơn");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không lấy được phương thức theo hóa đơn";
+        throw new Error(message);
+    }
+}
+
 /*************************************************** Cac ham phu lien quan ******************************************* */
 
 /**

@@ -540,3 +540,10 @@ td {
     padding-right: 8px;
     font-size: 16px;
 }
+
+.payment-detail{
+    margin-right: 8px;
+    margin-top: 2px;
+    font-size: 13px;
+    color: #666;
+}

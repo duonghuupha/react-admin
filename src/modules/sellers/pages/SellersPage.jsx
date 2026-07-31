@@ -13,7 +13,7 @@ import SellersMobileList from "../components/SellersMobileList";
 import SellersDetailDialog from "../components/SellersDetailDialog";
 
 function SellersPage(){
-    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, sellerItems, createSellersApi, fetchSellerItems} = useSellers();
+    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, sellerItems, sellerpayment, createSellersApi, fetchSellerItems, fetchSellerPayment} = useSellers();
     const {toast} = useToast();
     const navigate = useNavigate();
 
@@ -39,6 +39,7 @@ function SellersPage(){
         setSelectedSeller(item);
         setModalOpen(true);
         fetchSellerItems(item.id);
+        fetchSellerPayment(item.id);
     }
     
     return (
@@ -80,6 +81,7 @@ function SellersPage(){
                 onClose={() => setModalOpen(false)}
                 header={selectedSeller}
                 items={sellerItems}
+                payment={sellerpayment}
             />
         </div>
     );

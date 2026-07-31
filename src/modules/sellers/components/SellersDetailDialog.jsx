@@ -1,6 +1,6 @@
 import Modal from "../../../common/Modal";
 
-function SellersDetailDialog ({open, onClose, header = {}, items = []}){
+function SellersDetailDialog ({open, onClose, header = {}, items = [], payment = []}){
      return (
         <Modal
             open={open}
@@ -97,32 +97,43 @@ function SellersDetailDialog ({open, onClose, header = {}, items = []}){
                 <div className="text-end seller-summary">
                     <span className="fw-bold">
                         Tổng tiền sản phẩm :
-                        <span className="text-danger ms-2">
+                        <span className="text-success ms-2">
                             {header.total_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
                     <br/>
                     <span className="fw-bold">
                         Giảm giá :
-                        <span className="text-danger ms-2">
+                        <span className="text-success ms-2">
                             {header.discount_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
                     <br/>
                     <span className="fw-bold">
                         Tổng tiền sau giảm :
-                        <span className="text-danger ms-2">
+                        <span className="text-success ms-2">
                             {header.final_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
                     <br/>
                     <span className="fw-bold">
                         Khách đã thanh toán :
-                        <span className="text-danger ms-2">
+                        <span className="text-success ms-2">
                             {header.paid_amount?.toLocaleString("vi-VN")} đ
                         </span>
                     </span>
-                    <br/>
+                    {payment?.length > 0 && (
+                        <div className="payment-detail ms-2">
+                            {payment.map((item, index) => (
+                                <div key={index}>
+                                    {item.method === "cash" ? "Tiền mặt" : "Chuyển khoản"} : 
+                                    <span className="text-primary ms-2 fw-bold">
+                                        {item.amount?.toLocaleString("vi-VN")} đ
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                     <span className="fw-bold">
                         Khách nợ lại :
                         <span className="text-danger ms-2">
