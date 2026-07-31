@@ -56,7 +56,7 @@ const sidebarMenu = [
             {
                 key: "expenses",
                 title: "Chi",
-                path: "/receipts",
+                path: "/expenses",
                 permission: "revenue"
             }
         ]
