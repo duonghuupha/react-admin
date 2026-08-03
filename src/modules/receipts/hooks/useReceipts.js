@@ -49,7 +49,7 @@ export default function useReceipts(){
         try{
             const res = await getListComboCustomerApi({
                 search: {
-                    name: keyword.customer
+                    name: customerKeyword
                 }
             });
             setComboCustomer(res.data || []);

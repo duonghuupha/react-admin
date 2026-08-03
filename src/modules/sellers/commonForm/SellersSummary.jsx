@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import Select from "react-select";
 import FormField from "../../../common/FormField";
 import {PAYMENT_METHOD, PAYMENT_METHOD_OPTIONS, PAYMENT_FIELDS} from "../../../utils/sellers/paymentMethods";
 import {calculateSummary} from "../../../utils/sellers/summaryCalculator";
