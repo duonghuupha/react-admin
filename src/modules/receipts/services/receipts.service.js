@@ -51,3 +51,16 @@ export const getListComboCustomerApi = async (params) => {
         throw new Error(message);
     }
 }
+
+export const getDebtCustomerApi = async (customerId) => {
+    try{
+        const res = await axios.get(`/customer/${customerId}/debt`);
+        if(res.data.status !== "success"){
+            throw new Error(res.data.message || "Không thể lấy được công nợ khách hàng");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được công nợ khách hàng";
+        throw new Error(message);
+    }
+}

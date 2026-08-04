@@ -24,12 +24,14 @@ function ReceiptsPage(){
         comboCustomer,
         customerKeyword,
         setCustomerKeyword,
+        customerDebt,
         reloadKey,
         setReloadKey,
         createReceiptsApi,
         fetchReceipts,
         updateReceiptsApi,
-        fetchComboCustomer} = useReceipts();
+        fetchComboCustomer,
+        fetchCustomerDebt} = useReceipts();
     const {toast} = useToast();
     const [editting, setEditting] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
@@ -44,13 +46,15 @@ function ReceiptsPage(){
         return () => window.removeEventListener("resize", handleSize);
     }, []);
     
-    const requiredFields = ["code", "customer_id", "cash_amount", "bank_amount", "date_receipt"];
-    const validateRequired = (data, requiredFields) => {
-        return requiredFields.every(key => {
-            const value = data[key];
-            return value !== '' && value !== null && value !== undefined;
-        });
-    };
+    const validateForm = (formData) => {
+        if(!formData.code) return "Chưa có mã phiếu thu";
+        if(!formData.date_receipt) return "Chưa có ngày phiếu thu";
+        if(formData.types === "debt" && !formData.customer_id) return "Chưa chọn khách hàng";
+        const total = Number(formData.cash_amount || 0) + Number(formData.bank_amount || 0);
+        if(total <= 0) return "Tổng tiền thu phải lớn hơn 0";
+        if(formData.types === "debt" && total > Number(customerDebt?.current_debt || 0)) return "Tổng tiền thu không được lớn hơn số nợ hiện tại của khách hàng";
+        return null;
+    }
 
     const handleCreate = () => {
         setEditting(null);
@@ -63,9 +67,10 @@ function ReceiptsPage(){
     }
 
     const handleSubmit = async(formData) => {
+        const error = validateForm(formData);
         if(editting){
-            if(!validateRequired(formData, requiredFields)){
-                toast.error("Vui lòng điền đầy đủ thông tin");
+            if(error){
+                toast.error(error);
                 return;
             }
             try{
@@ -77,8 +82,8 @@ function ReceiptsPage(){
                 toast.error("Có lỗi xảy ra khi cập nhật phiếu thu");
             }
         }else{
-            if(!validateRequired(formData, requiredFields)){
-                toast.error("Vui lòng điền đầy đủ thông tin");
+            if(error){
+                toast.error(error);
                 return;
             }
             try{
@@ -90,6 +95,11 @@ function ReceiptsPage(){
                 toast.error("Có lỗi xảy ra khi tạo phiếu thu");
             }
         }
+    }
+
+    const handleDetail = (item) => {
+        //setSelectItem(item);
+        //setModalOpen(true);
     }
     
     return (
@@ -111,6 +121,7 @@ function ReceiptsPage(){
                             pageSize={pageSize}
                             total={total}
                             keyword={keyword}
+                            onDetail={setSelectItem}
                             onEdit={handleEdit}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
@@ -134,6 +145,8 @@ function ReceiptsPage(){
                 open={modalOpen}
                 editing={editting}
                 comboCustomer={comboCustomer}
+                customerDebt={customerDebt}
+                fetchCustomerDebt={fetchCustomerDebt}
                 onClose={() => setModalOpen(false)}
                 onSubmit={handleSubmit}
             />

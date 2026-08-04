@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import {getReceiptsApi, createReceiptsApi, updateReceiptsApi, getListComboCustomerApi} from '../services/receipts.service';
+import {getReceiptsApi, createReceiptsApi, updateReceiptsApi, getListComboCustomerApi, getDebtCustomerApi} from '../services/receipts.service';
 
 export default function useReceipts(){
     const [receipts, setReceipts] = useState([]);
@@ -16,6 +16,9 @@ export default function useReceipts(){
     //Combo Customer
     const [comboCustomer, setComboCustomer] = useState([]);
     const [customerKeyword, setCustomerKeyword] = useState('');
+
+    //Debt Customer
+    const [customerDebt, setCustomerDebt] = useState(0);
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
@@ -57,6 +60,20 @@ export default function useReceipts(){
             console.error("fetchComboCustomer error: ", err);
         }
     }
+    
+    //Fetch Customer Debt
+    const fetchCustomerDebt = async (customerId) => {
+        if(!customerId) return;
+        try{
+            const res = await getDebtCustomerApi(customerId);
+            const debt = res.data;
+            setCustomerDebt(debt);
+            return debt;
+        }catch(err){
+            console.error("fetchCustomerDebt error:", err);
+            setCustomerDebt(0);
+        }
+    }
 
     // Use effect to fetch receipts when page, pageSize, keyword, or reloadKey changes
     useEffect(() => {
@@ -81,11 +98,13 @@ export default function useReceipts(){
         comboCustomer,
         customerKeyword,
         setCustomerKeyword,
+        customerDebt,
         reloadKey,
         setReloadKey,
         createReceiptsApi,
         fetchReceipts,
         updateReceiptsApi,
-        fetchComboCustomer
+        fetchComboCustomer,
+        fetchCustomerDebt
     };
 }

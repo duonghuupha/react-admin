@@ -33,10 +33,10 @@ function ReceiptsFilter({onSearch, onCreate, isMobile = false}){
                 {show && (
                     <div className="card p-2">
                         <div className="form-row">
-                            <FormField col="col-12" label="Mã hóa đơn" type="text" name="s_code" value={form.code} onChange={handleChange}/>
+                            <FormField col="col-12" label="Mã hóa đơn" type="text" name="code" value={form.code} onChange={handleChange}/>
                         </div>
                         <div className="form-row">
-                            <FormField col="col-12" label="Khách hàng" type="text" name="s_customer" value={form.customer} onChange={handleChange}/>
+                            <FormField col="col-12" label="Khách hàng" type="text" name="customer" value={form.customer} onChange={handleChange}/>
                         </div>
                         <div className="form-row">
                             <FormField col="col-6" label="Từ ngày" type="date" name="date_start" value={form.date_start} onChange={handleChange}/>
@@ -59,18 +59,28 @@ function ReceiptsFilter({onSearch, onCreate, isMobile = false}){
             </button>
             <div className="card p-2">
                 <div className="form-row">
-                    <FormField col="col-12" label="Mã hóa đơn" type="text" name="s_code" value={form.code} onChange={handleChange}/>
+                    <FormField col="col-12" label="Mã hóa đơn" type="text" name="code" value={form.code} onChange={handleChange}/>
                 </div>
                 <div className="form-row">
-                    <FormField col="col-12" label="Khách hàng" type="text" name="s_customer" value={form.customer} onChange={handleChange}/>
+                    <FormField col="col-12" label="Khách hàng" type="text" name="customer" value={form.customer} onChange={handleChange}/>
                 </div>
                 <div className="form-row">
                     <FormField col="col-6" label="Từ ngày" type="date" name="date_start" value={form.date_start} onChange={handleChange}/>
                     <FormField col="col-6" label="Đến ngày" type="date" name="date_end" value={form.date_end}  onChange={handleChange}/>
                 </div>
-                <button className="btn btn-success w-100" onClick={handleSearch}>
-                    Tìm kiếm
-                </button>
+                <div className="form-row">
+                    <div className="col-5">
+                        <button className="btn btn-success w-100" onClick={handleSearch}>
+                            Tìm kiếm
+                        </button>
+                    </div>
+                    <div className="col-2"></div>
+                    <div className="col-5">
+                        <button className="btn btn-primary w-100" onClick={handleSearch}>
+                            Làm mới
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     );

@@ -19,17 +19,17 @@ function ReceiptsCard({item, index, page, pageSize, onDetail}){
             <div className="card-grid">
                 <div className="card-item">
                     <span>Tổng tiến hàng:</span>
-                    <strong>{item.total_amount.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.cash_amount.toLocaleString('vi-VN')}</strong>
                 </div>
                 <div className="card-item">
                     <span>Giảm giá:</span>
-                    <strong>{item.discount_amount.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.bank_amount.toLocaleString('vi-VN')}</strong>
                 </div>
             </div>
             <div className="card-grid">
                 <div className="card-item">
                     <span>Tổng tiền sau giảm:</span>
-                    <strong>{item.final_amount.toLocaleString('vi-VN')}</strong>
+                    <strong>{item.total_amount.toLocaleString('vi-VN')}</strong>
                 </div>
             </div>
             <div className="product-card-actions">

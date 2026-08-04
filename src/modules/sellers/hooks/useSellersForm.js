@@ -48,8 +48,8 @@ export default function useSellersForm(){
         if(!customerId) return;
         try{
             const res = await getDebtCustomerApi(customerId);
-            const debt = res.data.debt;
-            setCustomerDebt(Number(debt));
+            const debt = res.data;
+            setCustomerDebt(debt);
         }catch(err){
             console.error("fetchCustomerDebt error:", err);
             setCustomerDebt(0);

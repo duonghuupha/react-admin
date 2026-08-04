@@ -1,11 +1,15 @@
 import {useEffect, useState, useRef} from "react";
 import FormField from "../../../common/FormField";
+import {toDisplayDate, todayDisplay} from "../../../utils/dateUtils";
+import {RECEIPT_TYPES, RECEIPT_TYPE_OPTIONS} from "../../../utils/receipts/receiptTypes";
+import {useToast} from "../../../context/ToastContext";
 
-function ReceiptsForm({data, comboCustomer, onChange}){
+function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onChange}){
     const defaultForm = {
-        code: '', customer_id: '', cash_amount: 0, bank_amount: 0, date_receipt: new Date().toLocaleDateString('vi-VN')
+        code: '', customer_id: '', types: RECEIPT_TYPES.DEBT, cash_amount: 0, bank_amount: 0, date_receipt: todayDisplay(), note: ''
     };
     const [form, setForm] = useState(defaultForm);
+    const {toast} = useToast();
 
     const customerOptions = (comboCustomer || []).map(item => ({
         value: item.id,
@@ -28,29 +32,83 @@ function ReceiptsForm({data, comboCustomer, onChange}){
     };
 
     useEffect(() => {
-        const initForm = data
-            ? data
-            : {...defaultForm, code: generateCode()};
+        let initForm;
+        if(data){
+            initForm = {...data, date_receipt: toDisplayDate(data.date_receipt)};
+        }else{
+            initForm = {...defaultForm, code: generateCode()};
+        }
         setForm(initForm);
         onChange?.(initForm);
+        console.log(customerDebt);
     }, [data]);
 
-    const handleChange = (name, value) => {
-        const newForm = {...form, [name] : value};
+    const handleChange = async (name, value) => {
+        let newForm = {...form, [name] : value};
+        // Doi loai phieu thu, neu la khach hang thi lay no cua khach hang
+        if(name === "types"){
+            if(value === "other"){
+                newForm.customer_id = 0;
+                newForm.cash_amount = 0;
+                newForm.bank_amount = 0;
+            }
+        }
+        // chon khach hang, lay no cua khach hang
+        if(name === "customer_id" && value && newForm.types === "debt"){
+            if(value){
+                const debt = await fetchCustomerDebt(value);
+                if (debt) {
+                    const currentDebt = Number(debt.current_debt || 0);
+                    // Khách không còn nợ hoặc đang dư tiền
+                    if (currentDebt <= 0) {
+                        toast.warning(
+                            currentDebt === 0
+                                ? "Khách hàng hiện không còn công nợ."
+                                : `Khách hàng đang dư ${Math.abs(currentDebt).toLocaleString("vi-VN")} đ tại cửa hàng.`
+                        );
+                        newForm = {
+                            ...newForm,
+                            customer_id: null,
+                            cash_amount: 0,
+                            bank_amount: 0,
+                        };
+                    } else {
+                        // Tự động điền số tiền phải thu
+                        newForm = {
+                            ...newForm,
+                            cash_amount: currentDebt,
+                            bank_amount: 0,
+                        };
+                    }
+                }
+            }
+        }
         setForm(newForm);
         onChange?.(newForm);
     };
-    console.log(form);
 
     return (
         <>
             <div className="form-row">
-                <FormField col="col-6" label="Mã phiếu thu" name="code" format="text" value={form.code} required placeholder="Mã phiếu thu..." onChange={handleChange}/>
+                <FormField col="col-6" label="Mã phiếu thu" name="code" format="text" value={form.code} required disabled placeholder="Mã phiếu thu..." onChange={handleChange}/>
                 <FormField col="col-6" label="Ngày thu tiền" name="date_receipt" type="date" value={form.date_receipt} required placeholder="Ngày thu tiền..." onChange={handleChange}/>
             </div>
             <div className="form-row">
                 <FormField
                     required
+                    col="col-12"
+                    name="types"
+                    type="select"
+                    value={form.types}
+                    options={RECEIPT_TYPE_OPTIONS}
+                    onChange={handleChange}
+                    label="Loại phiếu thu"
+                    placeholder="Chọn loại phiếu thu"
+                />
+            </div>
+            <div className="form-row">
+                <FormField
+                    required={form.types === RECEIPT_TYPES.DEBT}
                     col="col-12"
                     label="Khách hàng"
                     name="customer_id"

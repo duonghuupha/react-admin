@@ -71,8 +71,8 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                 <div className="form-group col-12">
                     <label>
                         Công nợ hiện tại: 
-                        <span className={`float-end fw-bold ${customerDebt > 0 ? "text-danger" : "text-success"}`}>
-                            {Number(customerDebt).toLocaleString("vi-VN")}
+                        <span className={`float-end fw-bold ${customerDebt.current_debt > 0 ? "text-danger" : "text-success"}`}>
+                            {Number(customerDebt.current_debt).toLocaleString("vi-VN")}
                         </span>
                     </label>
                 </div>
