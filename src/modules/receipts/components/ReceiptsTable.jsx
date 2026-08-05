@@ -31,7 +31,8 @@ function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail,
                     <td className="text-center">{item.created_at}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)}>
-                            Huy phieu
+                            <i className="bi bi-trash"></i>
+                            Hủy
                         </button>
                         &nbsp;
                         <button className="btn btn-sm btn-primary" onClick={() => onDetail(item)}>

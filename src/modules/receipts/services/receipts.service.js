@@ -38,6 +38,19 @@ export const updateReceiptsApi = async (id, data) => {
         throw new Error(message);
     }
 }
+
+export const deleteReceiptsApi = async (id, data) => {
+    try{
+        const res = await axios.put(`/receipts/${id}`, {data});
+        if (res.data.status !== "success"){
+            throw new Error(res.data.message || "Không thể xóa phiếu thu");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể xóa phiếu thu";
+        throw new Error(message);
+    }
+}
 /***********************Cac ham phu lien quan***************************************************** */
 export const getListComboCustomerApi = async (params) => {
     try{

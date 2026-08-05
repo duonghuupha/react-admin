@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import {getReceiptsApi, createReceiptsApi, updateReceiptsApi, getListComboCustomerApi, getDebtCustomerApi} from '../services/receipts.service';
+import {getReceiptsApi, createReceiptsApi, updateReceiptsApi, deleteReceiptsApi ,getListComboCustomerApi, getDebtCustomerApi} from '../services/receipts.service';
 
 export default function useReceipts(){
     const [receipts, setReceipts] = useState([]);
@@ -104,6 +104,7 @@ export default function useReceipts(){
         createReceiptsApi,
         fetchReceipts,
         updateReceiptsApi,
+        deleteReceiptsApi,
         fetchComboCustomer,
         fetchCustomerDebt
     };

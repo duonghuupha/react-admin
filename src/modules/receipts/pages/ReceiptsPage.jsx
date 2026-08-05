@@ -9,6 +9,7 @@ import ReceiptsFilter from "../components/ReceiptsFilter";
 import ReceiptsTable from "../components/ReceiptsTable";
 import ReceiptsMobileList from "../components/ReceiptsMobileList";
 import ReceiptsModal from "../components/ReceiptsModal";
+import ReceiptsConfirmDelete from "../components/ReceiptsConfirmDelete";
 
 function ReceiptsPage(){
     const {
@@ -30,18 +31,20 @@ function ReceiptsPage(){
         createReceiptsApi,
         fetchReceipts,
         updateReceiptsApi,
+        deleteReceiptsApi,
         fetchComboCustomer,
         fetchCustomerDebt} = useReceipts();
     const {toast} = useToast();
     const [editting, setEditting] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState(null);
+    const [confirmOpen, setConfirmOpen] = useState(false);
 
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     useEffect(() => {
         const handleSize = () => {
             setIsMobile(window.innerWidth <= 768);
-        };
+        };<i className="bi bi-search"></i>
         window.addEventListener("resize", handleSize);
         return () => window.removeEventListener("resize", handleSize);
     }, []);
@@ -61,10 +64,10 @@ function ReceiptsPage(){
         setModalOpen(true);
     }
 
-    /*const handleEdit = (item) => {
+    const handleEdit = (item) => {
         setEditting(item);
         setModalOpen(true);
-    }*/
+    }
 
     const handleSubmit = async(formData) => {
         const error = validateForm(formData);
@@ -101,6 +104,26 @@ function ReceiptsPage(){
         //setSelectItem(item);
         //setModalOpen(true);
     }
+
+    const handleDelete = async(item) => {
+        setSelectItem(item);
+        setConfirmOpen(true);
+    }
+
+    const handleConfirmDelete = async ({id, reason}) => {
+        const res = await deleteReceiptsApi(id, reason);
+        if(res.status === "success"){
+            toast.success("Hủy phiếu thu thành công");
+            setConfirmOpen(false);
+            setSelectItem(null);
+            reload();
+        }else{
+            toast.error("Hủy phiếu thu không thành công");
+            setConfirmOpen(false);
+            setSelectItem(null);
+        }
+       //console.log("Delete receipt", id, reason);
+    }
     
     return (
         <div className="module-page">
@@ -122,7 +145,7 @@ function ReceiptsPage(){
                             total={total}
                             keyword={keyword}
                             onDetail={setSelectItem}
-                            onEdit={handleEdit}
+                            onDelete={handleDelete}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
                         />
@@ -149,6 +172,12 @@ function ReceiptsPage(){
                 fetchCustomerDebt={fetchCustomerDebt}
                 onClose={() => setModalOpen(false)}
                 onSubmit={handleSubmit}
+            />
+            <ReceiptsConfirmDelete
+                open={confirmOpen}  
+                item={selectItem}
+                onConfirm={handleConfirmDelete}
+                onCancel={() => setConfirmOpen(false)}
             />
         </div>
     );
