@@ -61,10 +61,10 @@ function ReceiptsPage(){
         setModalOpen(true);
     }
 
-    const handleEdit = (item) => {
+    /*const handleEdit = (item) => {
         setEditting(item);
         setModalOpen(true);
-    }
+    }*/
 
     const handleSubmit = async(formData) => {
         const error = validateForm(formData);
@@ -136,7 +136,7 @@ function ReceiptsPage(){
                             total={total}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
-                            onEdit={handleEdit}
+                            onDelete={handleDelete}
                         />
                     </div>
                 </div>

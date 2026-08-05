@@ -1,7 +1,7 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
-function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail, onEdit, onPageChange, onPageSizeChange}){
+function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail, onDelete, onPageChange, onPageSizeChange}){
     const receiptsColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã phiếu thu", width: "15%"},
@@ -30,8 +30,8 @@ function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail,
                     <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-center">{item.created_at}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
-                            Sửa
+                        <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)}>
+                            Huy phieu
                         </button>
                         &nbsp;
                         <button className="btn btn-sm btn-primary" onClick={() => onDetail(item)}>
