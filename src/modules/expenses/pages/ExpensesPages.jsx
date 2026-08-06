@@ -9,7 +9,7 @@ import ExpensesFilter from "../components/ExpensesFilter";
 import ExpensesTable from "../components/ExpensesTable";
 import ExpensesMobileList from "../components/ExpensesMobileList";
 import ExpensesModal from "../components/ExpensesModal";
-//import ExpensesConfirmDelete from "../components/ExpensesConfirmDelete";
+import ExpensesConfirmDelete from "../components/ExpensesConfirmDelete";
 
 function ExpensesPages(){
     const {
@@ -76,13 +76,12 @@ function ExpensesPages(){
             toast.success("Hủy phiếu chi thành công");
             setConfirmOpen(false);
             setSelectItem(null);
-            reload();
+            fetchExpenses();
         }else{
             toast.error("Hủy phiếu chi không thành công");
             setConfirmOpen(false);
             setSelectItem(null);
         }
-       //console.log("Delete receipt", id, reason);
     }
 
     const handleSubmit = async(formData) => {
@@ -163,6 +162,12 @@ function ExpensesPages(){
                 fetchSupplierDebt={fetchSupplierDebt}
                 onClose={() => setModalOpen(false)}
                 onSubmit={handleSubmit}
+            />
+            <ExpensesConfirmDelete
+                open={confirmOpen}
+                item={selectItem}
+                onConfirm={handleConfirmDelete}
+                onCancel={() => setConfirmOpen(false)}
             />
         </div>
     );

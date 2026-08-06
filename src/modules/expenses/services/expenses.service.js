@@ -71,7 +71,7 @@ export const getDebtSupplierApi = async (supplierId) => {
         if(res.data.status !== "success"){
             throw new Error(res.data.message || "Không thể lấy được danh sách công nợ nhà cung cấp");
         }
-        return res.data;
+        return res.data; console.log(res.data);
     }catch(error){
         const message = error.response?.data?.message || error.message || "Không thể lấy được danh sách công nợ nhà cung cấp";
         throw new Error(message);

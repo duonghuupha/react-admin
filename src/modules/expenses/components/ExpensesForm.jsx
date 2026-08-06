@@ -6,7 +6,7 @@ import {useToast} from "../../../context/ToastContext";
 
 function ExpensesForm({data, comboSupplier, supplierDebt, fetchSupplierDebt, onChange}){
     const defaultForm = {
-        code: '', supplier_id: '', types: EXPENSE_TYPES.DEBT, cash_amount: 0, bank_amount: 0, date_expense: todayDisplay(), note: '', types: ''
+        code: '', supplier_id: '', types: EXPENSE_TYPES.DEBT, cash_amount: 0, bank_amount: 0, date_expense: todayDisplay(), note: ''
     };
     const [form, setForm] = useState(defaultForm);
     const {toast} = useToast();
@@ -65,6 +65,7 @@ function ExpensesForm({data, comboSupplier, supplierDebt, fetchSupplierDebt, onC
                         };
                     } else {
                         // Tự động điền số tiền phải thu
+                        
                         newForm = {
                             ...newForm,
                             cash_amount: currentDebt,
@@ -82,7 +83,7 @@ function ExpensesForm({data, comboSupplier, supplierDebt, fetchSupplierDebt, onC
         <>
             <div className="form-row">
                 <FormField col="col-6" label="Mã phiếu chi" name="code" value={form.code} onChange={handleChange} required disabled/> 
-                <FormField col="col-6" label="Ngày phiếu chi" namem="date_expense" type="date" value={form.date_expense} onChange={handleChange} required/>
+                <FormField col="col-6" label="Ngày phiếu chi" name="date_expense" type="date" value={form.date_expense} onChange={handleChange} required/>
             </div>
             <div className="form-row">
                 <FormField 

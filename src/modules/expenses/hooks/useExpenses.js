@@ -65,6 +65,7 @@ export default function useExpenses(){
         try{
             const res = await getDebtSupplierApi(supplierId);
             setSupplierDebt(res.data || 0);
+            return res.data;
         }catch(err){
             console.error("fetchSupplierDebt error: ", err);
         }
