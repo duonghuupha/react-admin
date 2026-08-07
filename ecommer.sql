@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 06, 2026 at 03:42 PM
+-- Generation Time: Aug 07, 2026 at 04:22 PM
 -- Server version: 8.0.46-0ubuntu0.24.04.3
 -- PHP Version: 8.3.32
 
@@ -3678,15 +3678,6 @@ INSERT INTO `import_items` (`id`, `import_id`, `product_id`, `qty`, `price`, `to
 (1621, 638, 8, 1, 28000, 28000),
 (1622, 638, 9, 1, 33900, 33900);
 
---
--- Triggers `import_items`
---
-DELIMITER $$
-CREATE TRIGGER `trg_import_stock` AFTER INSERT ON `import_items` FOR EACH ROW UPDATE products SET stock = stock + NEW.qty WHERE id = NEW.product_id
-$$
-$$
-DELIMITER ;
-
 -- --------------------------------------------------------
 
 --
@@ -3715,21 +3706,102 @@ CREATE TABLE `internal_transfer_items` (
   `qty_to` double DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
+-- --------------------------------------------------------
+
 --
--- Triggers `internal_transfer_items`
+-- Table structure for table `medical_progress`
 --
-DELIMITER $$
-CREATE TRIGGER `trg_internal_stock` AFTER INSERT ON `internal_transfer_items` FOR EACH ROW BEGIN
-    UPDATE products 
-    SET stock = stock - NEW.qty_from 
-    WHERE id = NEW.product_from_id$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trg_internal_stock_delete` AFTER DELETE ON `internal_transfer_items` FOR EACH ROW BEGIN
-    UPDATE products 
-    SET stock = stock + OLD.qty_from 
-    WHERE id = OLD.product_from_id$$
-DELIMITER ;
+
+CREATE TABLE `medical_progress` (
+  `id` bigint UNSIGNED NOT NULL,
+  `medical_record_id` bigint UNSIGNED NOT NULL,
+  `doctor_id` bigint UNSIGNED NOT NULL,
+  `progress_date` datetime NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Tiêu đề',
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Diễn biến điều trị',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_records`
+--
+
+CREATE TABLE `medical_records` (
+  `id` bigint UNSIGNED NOT NULL,
+  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã bệnh án',
+  `customer_id` bigint UNSIGNED NOT NULL COMMENT 'Chủ thú cưng',
+  `pet_id` bigint UNSIGNED NOT NULL COMMENT 'Thú cưng',
+  `doctor_id` bigint UNSIGNED NOT NULL COMMENT 'Bác sĩ phụ trách',
+  `visit_date` datetime NOT NULL COMMENT 'Ngày giờ khám',
+  `visit_type` enum('first_visit','follow_up','emergency') COLLATE utf8mb4_unicode_ci DEFAULT 'first_visit' COMMENT 'Loại khám',
+  `treatment_type` enum('outpatient','inpatient') COLLATE utf8mb4_unicode_ci DEFAULT 'outpatient' COMMENT 'Điều trị ngoại trú / nội trú',
+  `status` enum('draft','treating','completed','cancelled') COLLATE utf8mb4_unicode_ci DEFAULT 'draft',
+  `chief_complaint` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Lý do đến khám',
+  `history` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Tiền sử bệnh',
+  `weight` decimal(6,2) DEFAULT NULL COMMENT 'Cân nặng (kg)',
+  `temperature` decimal(4,1) DEFAULT NULL COMMENT 'Nhiệt độ',
+  `heart_rate` smallint DEFAULT NULL COMMENT 'Nhịp tim',
+  `respiratory_rate` smallint DEFAULT NULL COMMENT 'Nhịp thở',
+  `clinical_exam` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Khám lâm sàng',
+  `diagnosis` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Chẩn đoán',
+  `treatment_plan` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Phác đồ điều trị',
+  `prognosis` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Tiên lượng',
+  `follow_up_date` date DEFAULT NULL COMMENT 'Ngày tái khám',
+  `note` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_service_receipts`
+--
+
+CREATE TABLE `medical_service_receipts` (
+  `id` bigint UNSIGNED NOT NULL,
+  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu dịch vụ',
+  `medical_record_id` bigint UNSIGNED NOT NULL,
+  `customer_id` bigint UNSIGNED NOT NULL,
+  `pet_id` bigint UNSIGNED NOT NULL,
+  `subtotal` decimal(18,2) NOT NULL DEFAULT '0.00' COMMENT 'Tổng tiền trước giảm',
+  `discount_type` enum('amount','percent') COLLATE utf8mb4_unicode_ci DEFAULT 'amount',
+  `discount_value` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `total_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `cash_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `bank_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `paid_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `debt_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `payment_status` enum('unpaid','partial','paid') COLLATE utf8mb4_unicode_ci DEFAULT 'unpaid',
+  `status` enum('draft','completed','cancelled') COLLATE utf8mb4_unicode_ci DEFAULT 'draft',
+  `note` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_service_receipt_items`
+--
+
+CREATE TABLE `medical_service_receipt_items` (
+  `id` bigint UNSIGNED NOT NULL,
+  `receipt_id` bigint UNSIGNED NOT NULL COMMENT 'Phiếu dịch vụ',
+  `service_id` bigint UNSIGNED NOT NULL COMMENT 'Dịch vụ',
+  `quantity` decimal(10,2) NOT NULL DEFAULT '1.00',
+  `unit_price` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_type` enum('amount','percent') COLLATE utf8mb4_unicode_ci DEFAULT 'amount',
+  `discount_value` decimal(18,2) DEFAULT '0.00',
+  `discount_amount` decimal(18,2) DEFAULT '0.00',
+  `total_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -30479,15 +30551,6 @@ INSERT INTO `seller_items` (`id`, `seller_id`, `product_id`, `qty`, `price`, `di
 (17594, 8328, 8, 1, 35000, 0, 35000, 35000),
 (17595, 8328, 9, 1, 45000, 0, 45000, 45000);
 
---
--- Triggers `seller_items`
---
-DELIMITER $$
-CREATE TRIGGER `trg_sell_stock` AFTER INSERT ON `seller_items` FOR EACH ROW UPDATE products SET stock = stock - NEW.qty WHERE id = NEW.product_id
-$$
-$$
-DELIMITER ;
-
 -- --------------------------------------------------------
 
 --
@@ -38742,20 +38805,20 @@ INSERT INTO `users` (`id`, `username`, `password`, `fullname`, `active`) VALUES
 -- (See below for the actual view)
 --
 CREATE TABLE `v_expenses` (
-`bank_amount` double
-,`cash_amount` double
+`id` int
 ,`code` varchar(50)
-,`created_at` datetime
-,`date_expense` date
-,`id` int
-,`note` text
 ,`status` tinyint
-,`supplier_address` text
+,`types` varchar(20)
 ,`supplier_id` int
 ,`supplier_name` varchar(255)
 ,`supplier_phone` varchar(50)
+,`supplier_address` text
+,`cash_amount` double
+,`bank_amount` double
 ,`total_amount` double
-,`types` varchar(20)
+,`date_expense` date
+,`note` text
+,`created_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -38765,16 +38828,16 @@ CREATE TABLE `v_expenses` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_imports` (
-`code` varchar(255)
-,`created_at` datetime
-,`debt_amount` double
-,`id` int
-,`note` text
-,`paid_amount` double
-,`status` varchar(20)
+`id` int
+,`code` varchar(255)
 ,`supplier_id` int
-,`supplier_name` varchar(255)
 ,`total_amount` double
+,`paid_amount` double
+,`debt_amount` double
+,`status` varchar(20)
+,`created_at` datetime
+,`note` text
+,`supplier_name` varchar(255)
 );
 
 -- --------------------------------------------------------
@@ -38784,16 +38847,16 @@ CREATE TABLE `v_imports` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_products` (
-`category_id` int
-,`category_name` varchar(255)
+`id` int
 ,`code` varchar(255)
-,`id` int
-,`import_price` double
 ,`name` varchar(255)
+,`unit_id` int
+,`category_id` int
+,`import_price` double
 ,`sell_price` double
 ,`stock` double
-,`unit_id` int
 ,`unit_name` varchar(255)
+,`category_name` varchar(255)
 );
 
 -- --------------------------------------------------------
@@ -38803,20 +38866,20 @@ CREATE TABLE `v_products` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_receipts` (
-`bank_amount` double
-,`cash_amount` double
+`id` int
 ,`code` varchar(50)
-,`created_at` datetime
-,`customer_address` text
 ,`customer_id` int
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
+,`customer_address` text
+,`types` varchar(20)
+,`cash_amount` double
+,`bank_amount` double
+,`total_amount` double
 ,`date_receipt` date
-,`id` int
 ,`note` text
 ,`status` tinyint
-,`total_amount` double
-,`types` varchar(20)
+,`created_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -38826,19 +38889,19 @@ CREATE TABLE `v_receipts` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_sellers` (
-`code` varchar(255)
-,`created_at` datetime
-,`customer_address` text
+`id` int
+,`code` varchar(255)
 ,`customer_id` int
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
-,`debt_amount` double
+,`customer_address` text
+,`total_amount` double
 ,`discount_amount` double
 ,`final_amount` double
-,`id` int
 ,`paid_amount` double
+,`debt_amount` double
 ,`status` varchar(20)
-,`total_amount` double
+,`created_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -38957,6 +39020,47 @@ ALTER TABLE `internal_transfer_items`
   ADD KEY `transfer_id` (`transfer_id`);
 
 --
+-- Indexes for table `medical_progress`
+--
+ALTER TABLE `medical_progress`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_medical_record` (`medical_record_id`),
+  ADD KEY `idx_doctor` (`doctor_id`),
+  ADD KEY `idx_progress_date` (`progress_date`);
+
+--
+-- Indexes for table `medical_records`
+--
+ALTER TABLE `medical_records`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`),
+  ADD KEY `idx_customer` (`customer_id`),
+  ADD KEY `idx_pet` (`pet_id`),
+  ADD KEY `idx_doctor` (`doctor_id`),
+  ADD KEY `idx_visit_date` (`visit_date`),
+  ADD KEY `idx_status` (`status`);
+
+--
+-- Indexes for table `medical_service_receipts`
+--
+ALTER TABLE `medical_service_receipts`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`),
+  ADD KEY `idx_medical_record` (`medical_record_id`),
+  ADD KEY `idx_customer` (`customer_id`),
+  ADD KEY `idx_pet` (`pet_id`),
+  ADD KEY `idx_payment_status` (`payment_status`),
+  ADD KEY `idx_status` (`status`);
+
+--
+-- Indexes for table `medical_service_receipt_items`
+--
+ALTER TABLE `medical_service_receipt_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_receipt` (`receipt_id`),
+  ADD KEY `idx_service` (`service_id`);
+
+--
 -- Indexes for table `products`
 --
 ALTER TABLE `products`
@@ -39069,6 +39173,30 @@ ALTER TABLE `internal_transfers`
 --
 ALTER TABLE `internal_transfer_items`
   MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_progress`
+--
+ALTER TABLE `medical_progress`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_records`
+--
+ALTER TABLE `medical_records`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_service_receipts`
+--
+ALTER TABLE `medical_service_receipts`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_service_receipt_items`
+--
+ALTER TABLE `medical_service_receipt_items`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `products`
