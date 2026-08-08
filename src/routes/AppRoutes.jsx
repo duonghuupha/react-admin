@@ -13,6 +13,7 @@ import importRoutes from "../modules/imports/import.routes";
 import sellersRoutes from "../modules/sellers/sellers.routes";
 import receiptsRoutes from "../modules/receipts/receipts.routes";
 import expensesRoutes from "../modules/expenses/expenses.routes";
+import examinationRoutes from "../modules/examination/examination.routes";
 
 function AppRoutes() {
     return (
@@ -48,6 +49,10 @@ function AppRoutes() {
                 ))}
 
                 {expensesRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
+                ))}
+
+                {examinationRoutes.map((routes, index) => (
                     <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Aug 07, 2026 at 04:22 PM
+-- Generation Time: Aug 08, 2026 at 02:52 PM
 -- Server version: 8.0.46-0ubuntu0.24.04.3
 -- PHP Version: 8.3.32
 
@@ -3709,18 +3709,102 @@ CREATE TABLE `internal_transfer_items` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `medical_invoices`
+--
+
+CREATE TABLE `medical_invoices` (
+  `id` int NOT NULL,
+  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu dịch vụ',
+  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám / bệnh án',
+  `customer_id` int NOT NULL COMMENT 'Khách hàng',
+  `pet_id` int NOT NULL COMMENT 'Thú cưng',
+  `subtotal` double NOT NULL DEFAULT '0' COMMENT 'Tổng tiền trước giảm giá',
+  `discount` double NOT NULL DEFAULT '0' COMMENT 'Giảm giá tổng phiếu',
+  `total_amount` double NOT NULL DEFAULT '0' COMMENT 'Tổng tiền phải thanh toán',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: hủy',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_invoice_items`
+--
+
+CREATE TABLE `medical_invoice_items` (
+  `id` int NOT NULL,
+  `medical_invoice_id` int NOT NULL COMMENT 'Phiếu dịch vụ',
+  `service_id` int DEFAULT NULL COMMENT 'ID dịch vụ',
+  `service_code` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm lập phiếu',
+  `service_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ tại thời điểm lập phiếu',
+  `quantity` double NOT NULL DEFAULT '1' COMMENT 'Số lượng',
+  `unit` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Đơn vị tính',
+  `unit_price` double NOT NULL DEFAULT '0' COMMENT 'Đơn giá',
+  `discount` double NOT NULL DEFAULT '0' COMMENT 'Nếu <=100 là %, nếu >100 là số tiền',
+  `total_amount` double NOT NULL DEFAULT '0' COMMENT 'Thành tiền',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_procedures`
+--
+
+CREATE TABLE `medical_procedures` (
+  `id` int NOT NULL,
+  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám',
+  `service_id` int DEFAULT NULL COMMENT 'Dịch vụ được chỉ định',
+  `service_code` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm chỉ định',
+  `service_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ tại thời điểm chỉ định',
+  `status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending' COMMENT 'pending: chờ thực hiện, completed: hoàn thành, cancelled: hủy',
+  `result` text COLLATE utf8mb4_unicode_ci COMMENT 'Kết quả thực hiện',
+  `conclusion` text COLLATE utf8mb4_unicode_ci COMMENT 'Kết luận',
+  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ/người thực hiện',
+  `procedure_date` datetime DEFAULT NULL COMMENT 'Thời gian thực hiện',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `medical_procedure_files`
+--
+
+CREATE TABLE `medical_procedure_files` (
+  `id` int NOT NULL,
+  `procedure_id` int NOT NULL COMMENT 'Thủ thuật',
+  `file_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên file',
+  `file_path` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Đường dẫn file',
+  `file_type` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'image, pdf, video, document, ...',
+  `mime_type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'MIME type',
+  `file_size` bigint DEFAULT NULL COMMENT 'Dung lượng file',
+  `sort_order` int NOT NULL DEFAULT '0',
+  `note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `medical_progress`
 --
 
 CREATE TABLE `medical_progress` (
-  `id` bigint UNSIGNED NOT NULL,
-  `medical_record_id` bigint UNSIGNED NOT NULL,
-  `doctor_id` bigint UNSIGNED NOT NULL,
-  `progress_date` datetime NOT NULL,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Tiêu đề',
-  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Diễn biến điều trị',
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id` int NOT NULL,
+  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám / bệnh án',
+  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ/người cập nhật',
+  `progress_date` datetime NOT NULL COMMENT 'Thời gian ghi nhận',
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Diễn biến điều trị',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3730,77 +3814,62 @@ CREATE TABLE `medical_progress` (
 --
 
 CREATE TABLE `medical_records` (
-  `id` bigint UNSIGNED NOT NULL,
-  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã bệnh án',
-  `customer_id` bigint UNSIGNED NOT NULL COMMENT 'Chủ thú cưng',
-  `pet_id` bigint UNSIGNED NOT NULL COMMENT 'Thú cưng',
-  `doctor_id` bigint UNSIGNED NOT NULL COMMENT 'Bác sĩ phụ trách',
+  `id` int NOT NULL,
+  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu khám',
+  `customer_id` int NOT NULL COMMENT 'Khách hàng',
+  `pet_id` int NOT NULL COMMENT 'Thú cưng',
+  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ phụ trách',
   `visit_date` datetime NOT NULL COMMENT 'Ngày giờ khám',
-  `visit_type` enum('first_visit','follow_up','emergency') COLLATE utf8mb4_unicode_ci DEFAULT 'first_visit' COMMENT 'Loại khám',
-  `treatment_type` enum('outpatient','inpatient') COLLATE utf8mb4_unicode_ci DEFAULT 'outpatient' COMMENT 'Điều trị ngoại trú / nội trú',
-  `status` enum('draft','treating','completed','cancelled') COLLATE utf8mb4_unicode_ci DEFAULT 'draft',
-  `chief_complaint` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Lý do đến khám',
-  `history` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Tiền sử bệnh',
-  `weight` decimal(6,2) DEFAULT NULL COMMENT 'Cân nặng (kg)',
-  `temperature` decimal(4,1) DEFAULT NULL COMMENT 'Nhiệt độ',
-  `heart_rate` smallint DEFAULT NULL COMMENT 'Nhịp tim',
-  `respiratory_rate` smallint DEFAULT NULL COMMENT 'Nhịp thở',
-  `clinical_exam` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Khám lâm sàng',
-  `diagnosis` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Chẩn đoán',
-  `treatment_plan` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Phác đồ điều trị',
-  `prognosis` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Tiên lượng',
-  `follow_up_date` date DEFAULT NULL COMMENT 'Ngày tái khám',
-  `note` longtext COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `weight` double DEFAULT NULL COMMENT 'Cân nặng kg',
+  `temperature` double DEFAULT NULL COMMENT 'Nhiệt độ',
+  `vaccination_status` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa rõ/chưa đủ, 1: đã tiêm phòng',
+  `deworming_status` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa rõ/chưa tẩy, 1: đã tẩy giun',
+  `history` text COLLATE utf8mb4_unicode_ci COMMENT 'Tiền sử: thức ăn, bệnh cũ, tiêm phòng, tẩy giun...',
+  `symptoms` text COLLATE utf8mb4_unicode_ci COMMENT 'Triệu chứng',
+  `clinical_exam` text COLLATE utf8mb4_unicode_ci COMMENT 'Thông tin khám lâm sàng',
+  `diagnosis` text COLLATE utf8mb4_unicode_ci COMMENT 'Chẩn đoán',
+  `treatment_plan` text COLLATE utf8mb4_unicode_ci COMMENT 'Phác đồ điều trị',
+  `treatment_type` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'outpatient' COMMENT 'outpatient: ngoại trú, inpatient: nội trú, no_treatment: không điều trị',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang điều trị, 2: hoàn thành, 0: hủy',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `medical_service_receipts`
+-- Table structure for table `pets`
 --
 
-CREATE TABLE `medical_service_receipts` (
-  `id` bigint UNSIGNED NOT NULL,
-  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu dịch vụ',
-  `medical_record_id` bigint UNSIGNED NOT NULL,
-  `customer_id` bigint UNSIGNED NOT NULL,
-  `pet_id` bigint UNSIGNED NOT NULL,
-  `subtotal` decimal(18,2) NOT NULL DEFAULT '0.00' COMMENT 'Tổng tiền trước giảm',
-  `discount_type` enum('amount','percent') COLLATE utf8mb4_unicode_ci DEFAULT 'amount',
-  `discount_value` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `discount_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `total_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `cash_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `bank_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `paid_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `debt_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `payment_status` enum('unpaid','partial','paid') COLLATE utf8mb4_unicode_ci DEFAULT 'unpaid',
-  `status` enum('draft','completed','cancelled') COLLATE utf8mb4_unicode_ci DEFAULT 'draft',
-  `note` longtext COLLATE utf8mb4_unicode_ci,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+CREATE TABLE `pets` (
+  `id` int NOT NULL,
+  `customer_id` int NOT NULL COMMENT 'ID chủ thú cưng',
+  `name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên thú cưng',
+  `breed_id` int DEFAULT NULL COMMENT 'ID giống',
+  `gender` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa xác định, 1: đực, 2: cái',
+  `birthday` date DEFAULT NULL COMMENT 'Ngày sinh',
+  `color` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Màu lông',
+  `microchip` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã microchip',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `medical_service_receipt_items`
+-- Table structure for table `pet_breeds`
 --
 
-CREATE TABLE `medical_service_receipt_items` (
-  `id` bigint UNSIGNED NOT NULL,
-  `receipt_id` bigint UNSIGNED NOT NULL COMMENT 'Phiếu dịch vụ',
-  `service_id` bigint UNSIGNED NOT NULL COMMENT 'Dịch vụ',
-  `quantity` decimal(10,2) NOT NULL DEFAULT '1.00',
-  `unit_price` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `discount_type` enum('amount','percent') COLLATE utf8mb4_unicode_ci DEFAULT 'amount',
-  `discount_value` decimal(18,2) DEFAULT '0.00',
-  `discount_amount` decimal(18,2) DEFAULT '0.00',
-  `total_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
-  `note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE `pet_breeds` (
+  `id` int NOT NULL,
+  `name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên giống thú cưng',
+  `species` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Loài: dog, cat, ...',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -38780,6 +38849,25 @@ INSERT INTO `seller_payments` (`id`, `seller_id`, `method`, `amount`, `created_a
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `services`
+--
+
+CREATE TABLE `services` (
+  `id` int NOT NULL,
+  `code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã dịch vụ',
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ',
+  `type` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Module sử dụng: medical, beauty, ...',
+  `price` double NOT NULL DEFAULT '0' COMMENT 'Giá dịch vụ',
+  `duration` int DEFAULT NULL COMMENT 'Thời gian thực hiện, phút',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `note` text COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
@@ -38805,20 +38893,20 @@ INSERT INTO `users` (`id`, `username`, `password`, `fullname`, `active`) VALUES
 -- (See below for the actual view)
 --
 CREATE TABLE `v_expenses` (
-`id` int
+`bank_amount` double
+,`cash_amount` double
 ,`code` varchar(50)
+,`created_at` datetime
+,`date_expense` date
+,`id` int
+,`note` text
 ,`status` tinyint
-,`types` varchar(20)
+,`supplier_address` text
 ,`supplier_id` int
 ,`supplier_name` varchar(255)
 ,`supplier_phone` varchar(50)
-,`supplier_address` text
-,`cash_amount` double
-,`bank_amount` double
 ,`total_amount` double
-,`date_expense` date
-,`note` text
-,`created_at` datetime
+,`types` varchar(20)
 );
 
 -- --------------------------------------------------------
@@ -38828,16 +38916,16 @@ CREATE TABLE `v_expenses` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_imports` (
-`id` int
-,`code` varchar(255)
-,`supplier_id` int
-,`total_amount` double
-,`paid_amount` double
-,`debt_amount` double
-,`status` varchar(20)
+`code` varchar(255)
 ,`created_at` datetime
+,`debt_amount` double
+,`id` int
 ,`note` text
+,`paid_amount` double
+,`status` varchar(20)
+,`supplier_id` int
 ,`supplier_name` varchar(255)
+,`total_amount` double
 );
 
 -- --------------------------------------------------------
@@ -38847,16 +38935,16 @@ CREATE TABLE `v_imports` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_products` (
-`id` int
+`category_id` int
+,`category_name` varchar(255)
 ,`code` varchar(255)
-,`name` varchar(255)
-,`unit_id` int
-,`category_id` int
+,`id` int
 ,`import_price` double
+,`name` varchar(255)
 ,`sell_price` double
 ,`stock` double
+,`unit_id` int
 ,`unit_name` varchar(255)
-,`category_name` varchar(255)
 );
 
 -- --------------------------------------------------------
@@ -38866,20 +38954,20 @@ CREATE TABLE `v_products` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_receipts` (
-`id` int
+`bank_amount` double
+,`cash_amount` double
 ,`code` varchar(50)
+,`created_at` datetime
+,`customer_address` text
 ,`customer_id` int
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
-,`customer_address` text
-,`types` varchar(20)
-,`cash_amount` double
-,`bank_amount` double
-,`total_amount` double
 ,`date_receipt` date
+,`id` int
 ,`note` text
 ,`status` tinyint
-,`created_at` datetime
+,`total_amount` double
+,`types` varchar(20)
 );
 
 -- --------------------------------------------------------
@@ -38889,19 +38977,19 @@ CREATE TABLE `v_receipts` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_sellers` (
-`id` int
-,`code` varchar(255)
+`code` varchar(255)
+,`created_at` datetime
+,`customer_address` text
 ,`customer_id` int
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
-,`customer_address` text
-,`total_amount` double
+,`debt_amount` double
 ,`discount_amount` double
 ,`final_amount` double
+,`id` int
 ,`paid_amount` double
-,`debt_amount` double
 ,`status` varchar(20)
-,`created_at` datetime
+,`total_amount` double
 );
 
 -- --------------------------------------------------------
@@ -39020,12 +39108,49 @@ ALTER TABLE `internal_transfer_items`
   ADD KEY `transfer_id` (`transfer_id`);
 
 --
+-- Indexes for table `medical_invoices`
+--
+ALTER TABLE `medical_invoices`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_medical_invoice_code` (`code`),
+  ADD KEY `idx_medical_record_id` (`medical_record_id`),
+  ADD KEY `idx_customer_id` (`customer_id`),
+  ADD KEY `idx_pet_id` (`pet_id`),
+  ADD KEY `idx_status` (`status`);
+
+--
+-- Indexes for table `medical_invoice_items`
+--
+ALTER TABLE `medical_invoice_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_medical_invoice_id` (`medical_invoice_id`),
+  ADD KEY `idx_service_id` (`service_id`);
+
+--
+-- Indexes for table `medical_procedures`
+--
+ALTER TABLE `medical_procedures`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_medical_record_id` (`medical_record_id`),
+  ADD KEY `idx_service_id` (`service_id`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_doctor_id` (`doctor_id`),
+  ADD KEY `idx_procedure_date` (`procedure_date`);
+
+--
+-- Indexes for table `medical_procedure_files`
+--
+ALTER TABLE `medical_procedure_files`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_procedure_id` (`procedure_id`);
+
+--
 -- Indexes for table `medical_progress`
 --
 ALTER TABLE `medical_progress`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `idx_medical_record` (`medical_record_id`),
-  ADD KEY `idx_doctor` (`doctor_id`),
+  ADD KEY `idx_medical_record_id` (`medical_record_id`),
+  ADD KEY `idx_doctor_id` (`doctor_id`),
   ADD KEY `idx_progress_date` (`progress_date`);
 
 --
@@ -39033,32 +39158,33 @@ ALTER TABLE `medical_progress`
 --
 ALTER TABLE `medical_records`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `code` (`code`),
-  ADD KEY `idx_customer` (`customer_id`),
-  ADD KEY `idx_pet` (`pet_id`),
-  ADD KEY `idx_doctor` (`doctor_id`),
+  ADD UNIQUE KEY `uk_medical_code` (`code`),
+  ADD KEY `idx_customer_id` (`customer_id`),
+  ADD KEY `idx_pet_id` (`pet_id`),
+  ADD KEY `idx_doctor_id` (`doctor_id`),
   ADD KEY `idx_visit_date` (`visit_date`),
+  ADD KEY `idx_treatment_type` (`treatment_type`),
   ADD KEY `idx_status` (`status`);
 
 --
--- Indexes for table `medical_service_receipts`
+-- Indexes for table `pets`
 --
-ALTER TABLE `medical_service_receipts`
+ALTER TABLE `pets`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `code` (`code`),
-  ADD KEY `idx_medical_record` (`medical_record_id`),
-  ADD KEY `idx_customer` (`customer_id`),
-  ADD KEY `idx_pet` (`pet_id`),
-  ADD KEY `idx_payment_status` (`payment_status`),
-  ADD KEY `idx_status` (`status`);
+  ADD KEY `idx_customer_id` (`customer_id`),
+  ADD KEY `idx_breed_id` (`breed_id`),
+  ADD KEY `idx_gender` (`gender`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_microchip` (`microchip`);
 
 --
--- Indexes for table `medical_service_receipt_items`
+-- Indexes for table `pet_breeds`
 --
-ALTER TABLE `medical_service_receipt_items`
+ALTER TABLE `pet_breeds`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `idx_receipt` (`receipt_id`),
-  ADD KEY `idx_service` (`service_id`);
+  ADD UNIQUE KEY `uk_breed_name_species` (`name`,`species`),
+  ADD KEY `idx_species` (`species`),
+  ADD KEY `idx_status` (`status`);
 
 --
 -- Indexes for table `products`
@@ -39103,6 +39229,15 @@ ALTER TABLE `seller_items`
 ALTER TABLE `seller_payments`
   ADD PRIMARY KEY (`id`),
   ADD KEY `seller_id` (`seller_id`);
+
+--
+-- Indexes for table `services`
+--
+ALTER TABLE `services`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_service_code` (`code`),
+  ADD KEY `idx_type` (`type`),
+  ADD KEY `idx_status` (`status`);
 
 --
 -- Indexes for table `users`
@@ -39175,28 +39310,52 @@ ALTER TABLE `internal_transfer_items`
   MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `medical_invoices`
+--
+ALTER TABLE `medical_invoices`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_invoice_items`
+--
+ALTER TABLE `medical_invoice_items`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_procedures`
+--
+ALTER TABLE `medical_procedures`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `medical_procedure_files`
+--
+ALTER TABLE `medical_procedure_files`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `medical_progress`
 --
 ALTER TABLE `medical_progress`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_records`
 --
 ALTER TABLE `medical_records`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `medical_service_receipts`
+-- AUTO_INCREMENT for table `pets`
 --
-ALTER TABLE `medical_service_receipts`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+ALTER TABLE `pets`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `medical_service_receipt_items`
+-- AUTO_INCREMENT for table `pet_breeds`
 --
-ALTER TABLE `medical_service_receipt_items`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+ALTER TABLE `pet_breeds`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `products`
@@ -39235,6 +39394,12 @@ ALTER TABLE `seller_payments`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8199;
 
 --
+-- AUTO_INCREMENT for table `services`
+--
+ALTER TABLE `services`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
@@ -39243,6 +39408,50 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `medical_invoices`
+--
+ALTER TABLE `medical_invoices`
+  ADD CONSTRAINT `fk_medical_invoice_record` FOREIGN KEY (`medical_record_id`) REFERENCES `medical_records` (`id`);
+
+--
+-- Constraints for table `medical_invoice_items`
+--
+ALTER TABLE `medical_invoice_items`
+  ADD CONSTRAINT `fk_medical_invoice_item_invoice` FOREIGN KEY (`medical_invoice_id`) REFERENCES `medical_invoices` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `medical_procedures`
+--
+ALTER TABLE `medical_procedures`
+  ADD CONSTRAINT `fk_procedure_medical_record` FOREIGN KEY (`medical_record_id`) REFERENCES `medical_records` (`id`);
+
+--
+-- Constraints for table `medical_procedure_files`
+--
+ALTER TABLE `medical_procedure_files`
+  ADD CONSTRAINT `fk_procedure_file_procedure` FOREIGN KEY (`procedure_id`) REFERENCES `medical_procedures` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `medical_progress`
+--
+ALTER TABLE `medical_progress`
+  ADD CONSTRAINT `fk_progress_medical_record` FOREIGN KEY (`medical_record_id`) REFERENCES `medical_records` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `medical_records`
+--
+ALTER TABLE `medical_records`
+  ADD CONSTRAINT `fk_medical_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`),
+  ADD CONSTRAINT `fk_medical_pet` FOREIGN KEY (`pet_id`) REFERENCES `pets` (`id`);
+
+--
+-- Constraints for table `pets`
+--
+ALTER TABLE `pets`
+  ADD CONSTRAINT `fk_pets_breed` FOREIGN KEY (`breed_id`) REFERENCES `pet_breeds` (`id`),
+  ADD CONSTRAINT `fk_pets_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`);
 
 --
 -- Constraints for table `receipt_cancel`
