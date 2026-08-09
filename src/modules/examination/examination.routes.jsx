@@ -1,10 +1,14 @@
 import ExaminationPages from './pages/ExaminationPages';
-//import SellersForm from './pages/SellersForm';
+import ExaminationForm from './pages/ExaminationForm';
 
 const examinationRoutes = [
     {
         path: "examination",
         element: <ExaminationPages/>
+    },
+    {
+        path: "examination/create",
+        element: <ExaminationForm/>
     }
 ];
 

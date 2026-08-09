@@ -13,9 +13,33 @@ const sidebarMenu = [
         icon: "bi-card-list",
         children: [
             {
+                key: "cate-global",
+                title: "Dung chung",
+                path: "/cate-global",
+                permission: "products.view"
+            },
+            {
                 key: "cate-product",
                 title: "Sản phẩm",
                 path: "/cate-product",
+                permission: "products.view"
+            },
+            {
+                key: "pet-breeds",
+                title: "Giong thu canh",
+                path: "/cate-pet",
+                permission: "products.view"
+            },
+            {
+                key: "cate_service",
+                title: "Dich vu",
+                path: "/cate-service",
+                permission: "products.view"
+            },
+            {
+                key: "cate-supplier",
+                title: "Nha cung cap",
+                path: "/cate-supplier",
                 permission: "products.view"
             }
         ]

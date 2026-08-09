@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "../../../context/ToastContext";
 
 import ExaminationFilter from "../components/ExaminationFilter";
+import ExaminationTable from "../components/ExaminationTable";
 
 function ExaminationPages (){
     const {toast} = useToast();
@@ -39,7 +40,13 @@ function ExaminationPages (){
                         isMobile={isMobile}
                     />
                 </div>
-                <div className="col-12 col-md-9"></div>
+                <div className="col-12 col-md-9">
+                    <div className="module-table desktop-only">
+                        <ExaminationTable
+                            data={[]}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     );
