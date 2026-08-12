@@ -1,10 +1,10 @@
-import ProductsPage from './pages/ProductsPage';
+import CategolbalPages from './pages/CateglobalPages';
 
-const productRoutes = [
+const categlobalRoutes = [
     {
-        path: "cate-product",
-        element: <ProductsPage/>
+        path: "cate-global",
+        element: <CategolbalPages/>
     },
 ];
 
-export default productRoutes;
+export default categlobalRoutes;
