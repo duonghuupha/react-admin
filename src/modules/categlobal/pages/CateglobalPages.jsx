@@ -5,8 +5,14 @@ import useCateglobal from "../hooks/useCateglobal";
 import { useToast } from "../../../context/ToastContext";
 
 import CateglobalTable_Units from "../components/CateglobalTable_Units";
+import CateglobalHeader_Units from "../components/CateglobalHeader_Units";
 
 import CateglobalTable_Category from "../components/CateglobalTable_Category";
+import CateglobalHeader_Category from "../components/CateglobalHeader_Category";
+
+import CateglobalModal from "../components/CateglobalModal";
+import DesktopOnly from "../../../components/DesktopOnly";
+import CateglobalConfirmDelete from "../components/CateglobalConfirmDelete";
 
 function CateGlobal(){
     const {units, loaddingUnits, pageUnits, pageSizeUnits, totalUnits, setPageUnits, setPageSizeUnits, category, loaddingCategory, pageCategory, pageSizeCategory, totalCategory, setPageCategory, setPageSizeCategory, createUnitsApi, updateUnitsApi, deleteUnitsApi, fetchUnits, createCategoryApi, updateCategoryApi, deleteCategoryApi, fetchCategory} = useCateglobal();
@@ -155,40 +161,60 @@ function CateGlobal(){
     }
 ////////////////////////////////////////////////////////////////////////////////////////////
     return(
-        <div className="module-page">
-            <div className="row">
-                <div className="col-12 col-md-6">
-                    <div className="module-table desktop-only">
-                        <CateglobalTable_Units
-                            data={units}
-                            loadding={loaddingUnits}
-                            page={pageUnits}
-                            pageSize={pageSizeUnits}
-                            total={totalUnits}
-                            onEdit={handleEdit_Units}
-                            onDelete={handleDeleteClick_Units}
-                            onPageChange={setPageUnits}
-                            onPageSizeChange={setPageSizeUnits}
+        <DesktopOnly>
+            <div className="module-page">
+                <div className="row">
+                    <div className="col-12 col-md-6">
+                        <CateglobalHeader_Units
+                            onCreate={handleCreate_Units}
                         />
+                        <div className="module-table desktop-only">
+                            <CateglobalTable_Units
+                                data={units}
+                                loadding={loaddingUnits}
+                                page={pageUnits}
+                                pageSize={pageSizeUnits}
+                                total={totalUnits}
+                                onEdit={handleEdit_Units}
+                                onDelete={handleDeleteClick_Units}
+                                onPageChange={setPageUnits}
+                                onPageSizeChange={setPageSizeUnits}
+                            />
+                        </div>
+                    </div>
+                    <div className="col-12 col-md-6">
+                        <CateglobalHeader_Category
+                            onCreate={handleCreate_Category}
+                        />
+                        <div className="module-table desktop-only">
+                            <CateglobalTable_Category
+                                data={category}
+                                loadding={loaddingCategory}
+                                page={pageCategory}
+                                pageSize={pageSizeCategory}
+                                total={totalCategory}
+                                onEdit={handleEdit_Category}
+                                onDelete={handleDeleteClick_Category}
+                                onPageChange={setPageCategory}
+                                onPageSizeChange={setPageSizeCategory}
+                            />
+                        </div>
                     </div>
                 </div>
-                <div className="col-12 col-md-6">
-                    <div className="module-table desktop-only">
-                        <CateglobalTable_Category
-                            data={category}
-                            loadding={loaddingCategory}
-                            page={pageCategory}
-                            pageSize={pageSizeCategory}
-                            total={totalCategory}
-                            onEdit={handleEdit_Category}
-                            onDelete={handleDeleteClick_Category}
-                            onPageChange={setPageCategory}
-                            onPageSizeChange={setPageSizeCategory}
-                        />
-                    </div>
-                </div>
+                <CateglobalModal
+                    open={modalOpen}
+                    editing={editting}
+                    onClose={() => setModelOpen(false)}
+                    onSubmit={handleSubmit_Units}
+                />
+                <CateglobalConfirmDelete
+                    open={confirmOpen}
+                    item={selectItem}
+                    onConfirm={handelConfirmDelete_Units}
+                    onCancel={() => setConfirmOpen(false)}
+                />
             </div>
-        </div>
+        </DesktopOnly>
     );
 }
 

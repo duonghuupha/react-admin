@@ -19,7 +19,7 @@ export default function useCateglobal(){
         try{
             setLoadingUnits(true);
             const res = await getUnitsApi({
-                pageUnits,
+                page: pageUnits,
                 limit: pageSizeUnits
             });
             setUnits(res.data.rows || []);
@@ -36,7 +36,7 @@ export default function useCateglobal(){
         try{
             setLoaddingCategory(true);
             const res = await getCategoryApi({
-                pageCategory,
+                page: pageCategory,
                 limit: pageSizeCategory
             });
             setCategory(res.data.rows || []);
