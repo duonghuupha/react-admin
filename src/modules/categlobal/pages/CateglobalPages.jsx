@@ -4,9 +4,13 @@ import { use, useEffect, useState } from "react";
 import useCateglobal from "../hooks/useCateglobal";
 import { useToast } from "../../../context/ToastContext";
 
+import CateglobalTable_Units from "../components/CateglobalTable_Units";
+
+import CateglobalTable_Category from "../components/CateglobalTable_Category";
+
 function CateGlobal(){
-    const {units, laddingUnits, pageUnits, pageSizeUnits, totalUnits, setPageUnits, setPageSizeUnits, category, loaddingCategory, pageCategory, pageSizeCategory, totalCategory, setPageCategory, setPageSizeCategory, createUnitsApi, updateUnitsApi, deleteUnitsApi, fetchUnits, createCategoryApi, updateCategoryApi, deleteCategoryApi, fetchCategory} = useCateglobal();
-    const [editUnits, setEditUnits] = useState(null);
+    const {units, loaddingUnits, pageUnits, pageSizeUnits, totalUnits, setPageUnits, setPageSizeUnits, category, loaddingCategory, pageCategory, pageSizeCategory, totalCategory, setPageCategory, setPageSizeCategory, createUnitsApi, updateUnitsApi, deleteUnitsApi, fetchUnits, createCategoryApi, updateCategoryApi, deleteCategoryApi, fetchCategory} = useCateglobal();
+    const [editting, setEditting] = useState(null);
     const [modalOpen, setModelOpen] = useState(false);
     const [selectItem, setSelectItem] = useState(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -29,12 +33,12 @@ function CateGlobal(){
     };
 ///////////////////////////////////////////////////////////////////////////////////////////
     const handleCreate_Units = () =>{
-        setEditUnits(null);
+        setEditting(null);
         setModelOpen(true);
     }
 
     const handleEdit_Units = (item) =>{
-        setEditUnits(item);
+        setEditting(item);
         setModelOpen(true);
     }
 
@@ -46,28 +50,145 @@ function CateGlobal(){
     const handelConfirmDelete_Units = async () => {
         const res = await deleteUnitsApi(selectItem.id);
         if(res.status === "success"){
-            toast.success("Xoa don vi tinh thanh cong");
+            toast.success("Xóa đơn vị tính thành công");
             setConfirmOpen(false);
             setSelectItem(null);
             fetchUnits();
         }else{
-            toast.error("Xoa don vi tinh khong thanh cong");
+            toast.error("Xóa đơn vị tính không thành công");
             setConfirmOpen(false);
             setSelectItem(null);
         }
     }
 
-    const handleSubmit_Units = async (formData_Units) => {
+    const handleSubmit_Units = async (formData) => {
+        if(editting){
+            if(!validateRequired_Units(formData, requireFields_Units)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
+            try{
+                await updateUnitsApi(editting.id, formData);
+                toast.success("Cập nhật đơn vị tính thành công");
+                setModelOpen(false);
+                fetchUnits();
+            }catch(error){
+                toast.error(error.message);
+                return;
+            }
+        }else{
+            if(!validateRequired_Units(formData, requireFields_Units)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
+            try{
+                await createUnitsApi(formData);
+                toast.success("Thêm mới đơn vị tính thành công");
+                setModelOpen(false);
+                fetchUnits();
+            }catch(error){
+                toast.error(error.message);
+                return;
+            }
+        }
+    }
+////////////////////////////////////////////////////////////////////////////////////////////
+    const handleCreate_Category = () =>{
+        setEditting(null);
+        setModelOpen(true);
+    }
+
+    const handleEdit_Category = (item) =>{
+        setEditting(item);
+        setModelOpen(true);
+    }
+
+    const handleDeleteClick_Category = (item) => {
+        setSelectItem(item);
+        setConfirmOpen(true);
+    }
+
+    const handelConfirmDelete_Category = async () => {
+        const res = await deleteCategoryApi(selectItem.id);
+        if(res.status === "success"){
+            toast.success("Xóa loại sản phẩm thành công");
+            setConfirmOpen(false);
+            setSelectItem(null);
+            fetchCategory();
+        }else{
+            toast.error("Xóa loại sản phẩm không thành công");
+            setConfirmOpen(false);
+            setSelectItem(null);
+        }
+    }
+
+    const handleSubmit_Category = async (formData) => {
         if(editUnits){
-            if(!validateRequired_Units(formData_Units, requireFields_Units)){
-                toast.warning("Vui long dien du thong tin");
+            if(!validateRequired_Category(formData, requiredFields_Category)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
+            try{
+                await updateCategoryApi(editUnits.id, formData);
+                toast.success("Cập nhật loại sản phẩm thành công");
+                setModelOpen(false);
+                fetchCategory();
+            }catch(error){
+                toast.error(error.message);
+                return;
+            }
+        }else{
+            if(!validateRequired_Category(formData, requiredFields_Category)){
+                toast.warning("Vui lòng điền đầy đủ thông tin");
+                return;
+            }
+            try{
+                await createCategoryApi(formData);
+                toast.success("Thêm mới loại sản phẩm thành công");
+                setModelOpen(false);
+                fetchCategory();
+            }catch(error){
+                toast.error(error.message);
                 return;
             }
         }
     }
 ////////////////////////////////////////////////////////////////////////////////////////////
     return(
-        <></>
+        <div className="module-page">
+            <div className="row">
+                <div className="col-12 col-md-6">
+                    <div className="module-table desktop-only">
+                        <CateglobalTable_Units
+                            data={units}
+                            loadding={loaddingUnits}
+                            page={pageUnits}
+                            pageSize={pageSizeUnits}
+                            total={totalUnits}
+                            onEdit={handleEdit_Units}
+                            onDelete={handleDeleteClick_Units}
+                            onPageChange={setPageUnits}
+                            onPageSizeChange={setPageSizeUnits}
+                        />
+                    </div>
+                </div>
+                <div className="col-12 col-md-6">
+                    <div className="module-table desktop-only">
+                        <CateglobalTable_Category
+                            data={category}
+                            loadding={loaddingCategory}
+                            page={pageCategory}
+                            pageSize={pageSizeCategory}
+                            total={totalCategory}
+                            onEdit={handleEdit_Category}
+                            onDelete={handleDeleteClick_Category}
+                            onPageChange={setPageCategory}
+                            onPageSizeChange={setPageSizeCategory}
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }
 

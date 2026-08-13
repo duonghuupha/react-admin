@@ -14,7 +14,7 @@ const sidebarMenu = [
         children: [
             {
                 key: "cate-global",
-                title: "Dung chung",
+                title: "Dùng chung",
                 path: "/cate-global",
                 permission: "products.view"
             },
@@ -26,19 +26,19 @@ const sidebarMenu = [
             },
             {
                 key: "pet-breeds",
-                title: "Giong thu canh",
+                title: "Giống thú cưng",
                 path: "/cate-pet",
                 permission: "products.view"
             },
             {
                 key: "cate_service",
-                title: "Dich vu",
+                title: "Dịch vụ",
                 path: "/cate-service",
                 permission: "products.view"
             },
             {
                 key: "cate-supplier",
-                title: "Nha cung cap",
+                title: "Nhà cung cấp",
                 path: "/cate-supplier",
                 permission: "products.view"
             }

@@ -7,6 +7,7 @@ import Login from "../pages/Login";
 import Forbidden from "../pages/Forbidden";
 
 import {dashboardRoutes} from "../modules/dashboard";
+import categlobalRoutes from "../modules/categlobal/categlobal.routes";
 import productRoutes from "../modules/products/product.routes";
 import customerRoutes from "../modules/customer/customer.routes";
 import importRoutes from "../modules/imports/import.routes";
@@ -26,6 +27,10 @@ function AppRoutes() {
                 
                 {dashboardRoutes.map((routes, index) =>(
                     <Route key={index} {...routes}/>
+                ))}
+
+                {categlobalRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 
                 {productRoutes.map((routes, index) => (
