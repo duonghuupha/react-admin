@@ -21,6 +21,7 @@ function CateGlobal(){
     const [selectItem, setSelectItem] = useState(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const {toast} = useToast();
+    const [typeModal, setTypeModal] = useState(0); // 0 la Units 1 la Category
 
     const requireFields_Units = ["name"];
     const validateRequired_Units = (data, requireFields_Units) => {
@@ -41,16 +42,19 @@ function CateGlobal(){
     const handleCreate_Units = () =>{
         setEditting(null);
         setModelOpen(true);
+        setTypeModal(0);
     }
 
     const handleEdit_Units = (item) =>{
         setEditting(item);
         setModelOpen(true);
+        setTypeModal(0)
     }
 
     const handleDeleteClick_Units = (item) => {
         setSelectItem(item);
         setConfirmOpen(true);
+        setTypeModal(0)
     }
 
     const handelConfirmDelete_Units = async () => {
@@ -102,16 +106,19 @@ function CateGlobal(){
     const handleCreate_Category = () =>{
         setEditting(null);
         setModelOpen(true);
+        setTypeModal(1);
     }
 
     const handleEdit_Category = (item) =>{
         setEditting(item);
         setModelOpen(true);
+        setTypeModal(1);
     }
 
     const handleDeleteClick_Category = (item) => {
         setSelectItem(item);
         setConfirmOpen(true);
+        setTypeModal(1);
     }
 
     const handelConfirmDelete_Category = async () => {
@@ -129,13 +136,13 @@ function CateGlobal(){
     }
 
     const handleSubmit_Category = async (formData) => {
-        if(editUnits){
+        if(editting){
             if(!validateRequired_Category(formData, requiredFields_Category)){
                 toast.warning("Vui lòng điền đầy đủ thông tin");
                 return;
             }
             try{
-                await updateCategoryApi(editUnits.id, formData);
+                await updateCategoryApi(editting.id, formData);
                 toast.success("Cập nhật loại sản phẩm thành công");
                 setModelOpen(false);
                 fetchCategory();
@@ -204,13 +211,15 @@ function CateGlobal(){
                 <CateglobalModal
                     open={modalOpen}
                     editing={editting}
+                    title_label={typeModal}
                     onClose={() => setModelOpen(false)}
-                    onSubmit={handleSubmit_Units}
+                    onSubmit={typeModal === 0 ? handleSubmit_Units : handleSubmit_Category}
                 />
                 <CateglobalConfirmDelete
                     open={confirmOpen}
                     item={selectItem}
-                    onConfirm={handelConfirmDelete_Units}
+                    title_label={typeModal}
+                    onConfirm={typeModal === 0 ? handelConfirmDelete_Units : handelConfirmDelete_Category}
                     onCancel={() => setConfirmOpen(false)}
                 />
             </div>

@@ -24,7 +24,7 @@ function CateglobalForm ({data, title_label, onChange}){
     return (
         <>
             <div className="form-row">
-                <FormField col="col-12" label={title_label} name="name" format="text" value={form.name} required placeholder={title_label} onChange={handleChange} />
+                <FormField col="col-12" label={title_label === 0 ? "Ten don vi tinh" : "Ten loai san pham"} name="name" format="text" value={form.name} required placeholder={title_label === 0 ? 'Ten don vi tinh' : 'Ten loai san pham'} onChange={handleChange} />
             </div>
         </>
     );

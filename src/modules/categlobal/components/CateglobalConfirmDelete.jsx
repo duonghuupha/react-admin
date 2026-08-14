@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ConfirmDialog from "../../../common/ConfirmDialog";
 
-function CateglobalConfirmDelete({open, item, onConfirm, onCancel}){
+function CateglobalConfirmDelete({open, item, title_label, onConfirm, onCancel}){
     const [selectedItem, setSelectedItem] = useState(null);
     const handleDelete = () => {
         setSelectedItem(item);
@@ -11,7 +11,7 @@ function CateglobalConfirmDelete({open, item, onConfirm, onCancel}){
         <ConfirmDialog
             open={open}
             title="Thông báo xác nhận"
-            message={`Bạn có chắc muốn xóa don vi tinh "${item?.name}" không`}
+            message={`Bạn có chắc muốn xóa ${title_label === 0 ? 'don vi tinh' : 'loai san pham'} "${item?.name}" không?`}
             confirmText="Đồng ý"
             onConfirm={handleDelete}
             onCancel={onCancel}
