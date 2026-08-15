@@ -9,6 +9,7 @@ import Forbidden from "../pages/Forbidden";
 import {dashboardRoutes} from "../modules/dashboard";
 import categlobalRoutes from "../modules/categlobal/categlobal.routes";
 import productRoutes from "../modules/products/product.routes";
+import petbreedsRoutes from "../modules/petbreeds/petbreeds.routes";
 import customerRoutes from "../modules/customer/customer.routes";
 import importRoutes from "../modules/imports/import.routes";
 import sellersRoutes from "../modules/sellers/sellers.routes";
@@ -34,6 +35,10 @@ function AppRoutes() {
                 ))}
 
                 {productRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
+                ))}
+
+                {petbreedsRoutes.map((routes, index) => (
                     <Route key={index} path={routes.path} element={routes.element}/>
                 ))}
 
