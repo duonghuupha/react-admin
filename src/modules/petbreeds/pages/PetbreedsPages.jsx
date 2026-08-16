@@ -44,12 +44,12 @@ function PetbreedsPage(){
     const handleConfirmDelete = async () => {
         const res = await deletePetbreedsApi(selectItem.id);
         if(res.status === "success"){
-            toast.success("Xóa giong thu cung thành công");
+            toast.success("Xóa giống thú cưng thành công");
             setConfirmOpen(false);
             setSelectItem(null);
             reload();
         }else{
-            toast.error("Xóa giong thu cung không thành công");
+            toast.error("Xóa giống thú cưng không thành công");
             setConfirmOpen(false);
             setSelectItem(null);
         }
@@ -63,7 +63,7 @@ function PetbreedsPage(){
             }
             try{
                 await updatePetbreedsApi(editing.id, formData);
-                toast.success("Cập nhật giong thu cung thành công");
+                toast.success("Cập nhật giống thú cưng thành công");
                 setModalOpen(false);
                 reload();
             }catch(error){
@@ -77,7 +77,7 @@ function PetbreedsPage(){
             }
             try{
                 await createPetbreedsApi(formData);
-                toast.success("Thêm giong thu cung thành công");
+                toast.success("Thêm giống thú cưng thành công");
                 setModalOpen(false);
                 reload();
             }catch(error){

@@ -24,14 +24,14 @@ function PetbreedsForm({data, onChange}){
     return (
         <>
             <div className="form-row">
-                <FormFiled col="col-12" type="select" label="Loai vat" name="species" format="text" 
-                value={form.species} required placeholder="Loai vat..." onChange={handleChange} options={[
-                    {value: 'dog', label: 'Cho'},
-                    {value: 'cat', label: 'Meo'}
+                <FormFiled col="col-12" type="select" label="Loài vật" name="species" format="text" 
+                value={form.species} required placeholder="Loài vật..." onChange={handleChange} options={[
+                    {value: 'dog', label: 'Chó'},
+                    {value: 'cat', label: 'Mèo'}
                 ]}/>
             </div>
             <div className="form-row">
-                <FormFiled col="col-12" label="Ten giong thu cung" name="name" format="text" value={form.name} required placeholder="Tên giongs thu cung..." onChange={handleChange}/>
+                <FormFiled col="col-12" label="Tên giống thú cưng" name="name" format="text" value={form.name} required placeholder="Tên giống thú cưng..." onChange={handleChange}/>
             </div> 
         </>
     );

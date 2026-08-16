@@ -11,7 +11,7 @@ function PetbreedsModal({open, editing, onClose, onSubmit}){
     return (
         <Modal
             open={open}
-            title={editing ? "Sửa giont thu cung" : "Thêm mới giong thu cung"}
+            title={editing ? "Sửa giống thú cưng" : "Thêm mới giống thú cưng"}
             onClose={onClose}
             footer={
                 <>
@@ -19,7 +19,7 @@ function PetbreedsModal({open, editing, onClose, onSubmit}){
                     <button className="btn btn-primary" onClick={handleSubmit}>Lưu</button>
                 </>
             }
-            width="600px"
+            width="400px"
         >
             <PetbreedsForm data={editing} onChange={setFormData}/>
         </Modal>

@@ -1,11 +1,11 @@
 function PetbreedsHeader({keyword, onSearch, onCreate}){
     return(
         <div className="module-header">
-            <h2 className="module-title">Danh sách giong thu cung</h2>
+            <h2 className="module-title">Danh sách giống thú cưng</h2>
             <div className="module-actions">
                 <input
                     type="text"
-                    placeholder="Tìm kiếm giong thu cung..."
+                    placeholder="Tìm kiếm giống thú cưng..."
                     value={keyword}
                     onChange={(e) => onSearch(e.target.value)}
                 />

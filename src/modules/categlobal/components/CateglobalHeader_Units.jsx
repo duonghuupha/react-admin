@@ -3,7 +3,7 @@ function CateglobalHeader_Units ({onCreate}){
         <div className="module-header">
             <div className="module-actions">
                 <button className="btn-primary" onClick={onCreate}>
-                    Them moi don vi tinh
+                    Thêm mới đơn vị tính
                 </button>
             </div>
         </div>

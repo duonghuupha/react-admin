@@ -20,8 +20,8 @@ function CateglobalModal ({open, editing, title_label, onClose, onSubmit}){
             onClose={onClose}
             footer={
                 <>
-                    <button className="btn btn-danger" onClick={onClose}>Huy</button>
-                    <button className="btn btn-primary" onClick={handleSubmit}>Luu</button>
+                    <button className="btn btn-danger" onClick={onClose}>Hủy</button>
+                    <button className="btn btn-primary" onClick={handleSubmit}>Lưu</button>
                 </>
             }
             width="400px"

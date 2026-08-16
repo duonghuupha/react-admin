@@ -11,7 +11,7 @@ function PetbreedsConfirmDelete({open, item, onConfirm, onCancel}){
         <ConfirmDialog
             open={open}
             title="Thông báo xác nhận"
-            message={`Bạn có chắc muốn xóa giong thu cung "${item?.name}" không`}
+            message={`Bạn có chắc muốn xóa giống thú cưng "${item?.name}" không`}
             confirmText="Đồng ý"
             onConfirm={handleDelete}
             onCancel={onCancel}

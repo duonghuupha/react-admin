@@ -3,7 +3,7 @@ function CateglobalHeader_Category ({onCreate}){
         <div className="module-header">
             <div className="module-actions">
                 <button className="btn-primary" onClick={onCreate}>
-                    Them moi loai san pham
+                    Thêm mới loại sản phẩm
                 </button>
             </div>
         </div>

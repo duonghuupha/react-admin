@@ -9,21 +9,21 @@ function PetbreedCard({item, index, page, pageSize, onEdit, onDelete}){
             </div>
             <div className="card-grid">
                 <div className="card-item">
-                    <span>Loai:</span>
+                    <span>Loài vật:</span>
                     <strong>{item.unit_name}</strong>
                 </div>
                 <div className="card-item">
-                    <span>Ngay tao:</span>
+                    <span>Ngày tạo:</span>
                     <strong>{item.category_name}</strong>
                 </div>
             </div>
             <div className="card-grid">
                 <div className="card-item">
-                    <span>Trang thai:</span>
+                    <span>Trạng thái:</span>
                     <strong>{item.import_price}</strong>
                 </div>
                 <div className="card-item">
-                    <span>Cap nhat lan cuoi:</span>
+                    <span>Cập nhật lần cuối:</span>
                     <strong>{item.sell_price}</strong>
                 </div>
             </div>

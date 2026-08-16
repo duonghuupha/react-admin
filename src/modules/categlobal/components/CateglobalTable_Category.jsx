@@ -4,7 +4,7 @@ import Pagination from "../../../common/Pagination";
 function CateglobalTable_Category ({data, loadding, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
     const unitsColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "title", title: "Tên loai san pham", width: "75%"},
+        {key: "title", title: "Tên loại sản phẩm", width: "75%"},
         {key: "action", title: "Thao tác", width: "20%"}
     ];
 
