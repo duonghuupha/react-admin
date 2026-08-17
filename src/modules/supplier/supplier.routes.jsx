@@ -1,10 +1,10 @@
-import CustomerPage from './pages/CustomerPage';
+import SupplierPages from './pages/SupplierPages';
 
-const customerRoutes = [
+const supplierRoutes = [
     {
-        path: "customer",
-        element: <CustomerPage/>
+        path: "cate-supplier",
+        element: <SupplierPages/>
     },
 ];
 
-export default customerRoutes;
+export default supplierRoutes;
