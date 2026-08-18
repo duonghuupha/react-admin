@@ -3,7 +3,7 @@ import Flatpickr from "react-flatpickr";
 import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
-function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 3, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange, selectMinHeight = 38}){
+function FormField({type="text", format, label, name, value, onChange, options = [], placeholder, disabled = false, rows = 50, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange, selectMinHeight = 38}){
 
     const [displayValue, setDisplayValue] = useState("");
     const [isEditing, setIsEditing] = useState(false);
@@ -152,11 +152,10 @@ function FormField({type="text", format, label, name, value, onChange, options =
                 <textarea
                     className="form-control"
                     name={name}
-                    row={rows}
                     value={value ?? ""}
                     placeholder={placeholder}
                     onChange={handleChange}
-                    style={{"resize": 'none'}}
+                    style={{"resize": 'none', 'height': rows+'px'}}
                 />
             );
         }
