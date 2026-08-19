@@ -3,7 +3,7 @@ import FormFiled from "../../../common/FormField";
 
 function ServicesForm({data, onChange}){
     const defaultForm = {
-        code: '', name: '', type: '', price: 0, duration: 0, status: 1, note: ''
+        code: '', name: '', type: 'medical', price: 0, duration: 0, status: 1, note: ''
     };
     const [form, setForm] = useState(defaultForm);
 
