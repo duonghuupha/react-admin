@@ -29,10 +29,10 @@ function ExaminationFormLeft(){
                 <FormField col="col-6" label="Tiểu sử " name="code" value="" placeholder="Thức ăn, bệnh cũ, tiêm phòng, tẩy giun..." onChange={() => e.target.value} required />
             </div>
             <div className="form-row">
-                <FormField col="col-12" className="examination-textarea" label="Triệu chừng" name="symptoms" placeholder="Triệu chứng..." type="textarea" onChange={() => e.target.value} rows={130} required/>
+                <FormField col="col-12" className="examination-textarea" label="Triệu chừng" name="symptoms" placeholder="Triệu chứng..." type="textarea" onChange={() => e.target.value} rows={150} required/>
             </div>
             <div className="form-row">
-                <FormField col="col-12" className="examination-textarea" label="Thông tin khám lâm sàng" name="clinical_exam" placeholder="Thông tin khám lâm sàng..." type="textarea" onChange={() => e.target.value} rows={130} required/>
+                <FormField col="col-12" className="examination-textarea" label="Thông tin khám lâm sàng" name="clinical_exam" placeholder="Thông tin khám lâm sàng..." type="textarea" onChange={() => e.target.value} rows={150} required/>
             </div>
         </div>
     );

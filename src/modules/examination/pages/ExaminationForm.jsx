@@ -18,11 +18,15 @@ function ExaminationForm(){
                 <div className="col-12 col-lg-9 examination-form-left">
                     <ExaminationFormLeft/>
                 </div>
-                <div className="col-12 col-lg-3">
+                <div className="col-12 col-lg-3 examination-form-right-col">
                     <ExaminationFormRight
                         dataService={dataService}
                     />
                 </div>
+            </div>
+            <div className="examination-form-actions">
+                <button type="button" className="btn btn-secondary">Huy</button>
+                <button type="button" className="btn btn-primary">Luu phieu kham</button>
             </div>
         </div>
     );

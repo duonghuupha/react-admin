@@ -1,58 +1,101 @@
 /* =========================================================
    EXAMINATION FORM
-   CSS riêng cho module Khám bệnh
-   Không ảnh hưởng FormField và các module khác
    ========================================================= */
 
 .examination-form {
     width: 100%;
-    height: calc(100dvh - 120px);
-    min-height: 0;
-}
+    height: calc(100dvh - 150px);
 
-.examination-form-row {
-    height: 100%;
+    min-width: 0;
     min-height: 0;
-}
 
-/* =========================
-   LEFT - THÔNG TIN KHÁM
-   ========================= */
+    display: flex;
+    flex-direction: column;
 
-.examination-form-left {
-    height: 100%;
-    min-height: 0;
     overflow: hidden;
 }
 
-/*
- * Phần nội dung bên trái.
- * Không cho toàn bộ khu vực tạo scrollbar.
- */
-.examination-form-left-content {
-    height: 100%;
+
+/* =========================================================
+   FORM CONTENT / ROW
+   ========================================================= */
+
+.examination-form-row {
+    /*
+     * Chiếm toàn bộ phần còn lại của form
+     * sau khi dành chỗ cho action buttons.
+     */
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
     min-height: 0;
+
+    margin: 0;
+
+    align-items: stretch;
+
+    overflow: hidden;
 }
 
-/* =========================
+
+/* =========================================================
+   LEFT
+   ========================================================= */
+
+.examination-form-left {
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.examination-form-left-content {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
    TEXTAREA
-   ========================= */
+   ========================================================= */
 
 .examination-textarea {
-    height: 130px !important;
-    min-height: 130px !important;
-    max-height: 130px !important;
+    width: 100%;
 
-    resize: none !important;
+    min-height: 120px;
+
+    resize: vertical;
+
     overflow-y: auto;
 }
 
-/* =========================
-   RIGHT - DỊCH VỤ
-   ========================= */
+
+/* =========================================================
+   RIGHT COLUMN
+   ========================================================= */
+
+.examination-form-right-col {
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+}
+
+
+/* =========================================================
+   RIGHT PANEL
+   ========================================================= */
 
 .examination-form-right {
+    width: 100%;
     height: 100%;
+
+    min-width: 0;
     min-height: 0;
 
     display: flex;
@@ -60,29 +103,46 @@
 
     border: 1px solid #dee2e6;
     border-radius: 6px;
+
     background: #fff;
 
     overflow: hidden;
 }
 
-/* Header */
+
+/* =========================================================
+   SERVICE HEADER
+   ========================================================= */
 
 .examination-service-header {
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
     padding: 12px 14px;
 
     border-bottom: 1px solid #dee2e6;
+
+    font-size: 15px;
     font-weight: 600;
 }
 
-/* =========================
+
+/* =========================================================
    SERVICE LIST
-   ========================= */
+   ========================================================= */
 
 .examination-service-list {
-    flex: 1 1 auto;
+    /*
+     * Đây là vùng duy nhất được scroll.
+     */
+    flex: 1 1 0;
+
+    min-width: 0;
     min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -90,11 +150,17 @@
     padding: 6px 8px;
 }
 
-/*
- * Thanh scroll riêng cho danh sách dịch vụ
- */
+
+/* =========================================================
+   SERVICE LIST SCROLLBAR
+   ========================================================= */
+
 .examination-service-list::-webkit-scrollbar {
     width: 6px;
+}
+
+.examination-service-list::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .examination-service-list::-webkit-scrollbar-thumb {
@@ -102,13 +168,14 @@
     border-radius: 10px;
 }
 
-.examination-service-list::-webkit-scrollbar-track {
-    background: transparent;
+.examination-service-list::-webkit-scrollbar-thumb:hover {
+    background: #aaaaaa;
 }
 
-/* =========================
+
+/* =========================================================
    SERVICE ITEM
-   ========================= */
+   ========================================================= */
 
 .examination-service-item {
     display: flex;
@@ -130,32 +197,46 @@
         border-color 0.15s ease;
 }
 
+
+/* Hover */
+
 .examination-service-item:hover {
     background-color: #f8f9fa;
 }
 
+
+/* Selected */
+
 .examination-service-item.selected {
     background-color: #f1f8ff;
+
     border-color: #cfe2ff;
 }
 
-/* Checkbox */
+
+/* =========================================================
+   SERVICE CHECKBOX
+   ========================================================= */
 
 .examination-service-checkbox {
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
     width: 18px;
     height: 18px;
 
-    margin-right: 10px;
+    margin: 0 10px 0 0;
 
     cursor: pointer;
 }
 
-/* Tên dịch vụ */
+
+/* =========================================================
+   SERVICE NAME
+   ========================================================= */
 
 .examination-service-name {
-    flex: 1;
+    flex: 1 1 auto;
+
     min-width: 0;
 
     padding-right: 8px;
@@ -165,12 +246,16 @@
 
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* Giá */
+
+/* =========================================================
+   SERVICE PRICE
+   ========================================================= */
 
 .examination-service-price {
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
     white-space: nowrap;
 
@@ -178,12 +263,19 @@
     font-weight: 500;
 }
 
-/* =========================
-   SUMMARY
-   ========================= */
+
+/* =========================================================
+   SERVICE SUMMARY
+   ========================================================= */
 
 .examination-service-summary {
-    flex-shrink: 0 0 auto;
+    /*
+     * Không co.
+     * Luôn nằm cuối panel.
+     */
+    flex: 0 0 auto;
+
+    width: 100%;
 
     padding: 12px 14px;
 
@@ -192,25 +284,39 @@
     background: #fff;
 }
 
+
+/* =========================================================
+   SUMMARY ROW
+   ========================================================= */
+
 .examination-service-summary-row {
     display: flex;
+
     align-items: center;
     justify-content: space-between;
 
     margin-bottom: 5px;
 }
 
+
 .examination-service-summary-label {
     font-size: 14px;
 }
+
 
 .examination-service-summary-value {
     font-size: 14px;
     font-weight: 500;
 }
 
+
+/* =========================================================
+   TOTAL
+   ========================================================= */
+
 .examination-service-total {
     display: flex;
+
     align-items: center;
     justify-content: space-between;
 
@@ -221,75 +327,263 @@
     font-weight: 600;
 }
 
+
 .examination-service-total-value {
     font-size: 18px;
 }
 
-/* =========================
-   MOBILE
-   ========================= */
+
+/* =========================================================
+   FORM ACTIONS - DESKTOP
+   ========================================================= */
+
+.examination-form-actions {
+    /*
+     * Đây là một vùng riêng bên dưới row.
+     * Không để Right có thể đẩy button xuống.
+     */
+    flex: 0 0 52px;
+
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    padding: 8px 0 4px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 991.98px) {
 
     .examination-form {
         height: auto;
         min-height: 0;
+
+        overflow: visible;
     }
 
+
+    /* -----------------------------------------
+       ROW
+       ----------------------------------------- */
+
     .examination-form-row {
+        flex: none;
+
+        width: 100%;
         height: auto;
+
+        min-height: 0;
+
+        align-items: stretch;
+
+        overflow: visible;
     }
+
+
+    /* -----------------------------------------
+       LEFT
+       ----------------------------------------- */
 
     .examination-form-left {
         height: auto;
+        min-height: 0;
+
+        overflow: visible;
     }
 
-    .examination-form-left-content {
+
+    /* -----------------------------------------
+       RIGHT COLUMN
+       ----------------------------------------- */
+
+    .examination-form-right-col {
         height: auto;
+
+        display: block;
     }
 
-    /*
-     * Textarea trên tablet/mobile
-     */
+
+    /* -----------------------------------------
+       RIGHT PANEL
+       ----------------------------------------- */
+
+    .examination-form-right {
+        width: 100%;
+        height: 420px;
+
+        min-height: 0;
+    }
+
+
+    /* -----------------------------------------
+       TEXTAREA
+       ----------------------------------------- */
+
     .examination-textarea {
-        height: 110px !important;
-        min-height: 110px !important;
-        max-height: 110px !important;
+        min-height: 110px;
+    }
+
+
+    /* -----------------------------------------
+       ACTIONS
+       ----------------------------------------- */
+
+    .examination-form-actions {
+        flex: 0 0 auto;
+
+        height: auto;
+        min-height: 52px;
+
+        padding: 8px 0;
     }
 }
 
-/* =========================
-   ĐIỆN THOẠI
-   ========================= */
 
-@media (max-width: 575.98px) {
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    /*
+     * Chừa khoảng phía dưới để nội dung cuối form
+     * không bị fixed button che.
+     */
+    .examination-form {
+        padding-bottom: 70px;
+    }
+
+
+    /* -----------------------------------------
+       RIGHT
+       ----------------------------------------- */
+
+    .examination-form-right {
+        height: 400px;
+    }
+
+
+    /* -----------------------------------------
+       ACTION BUTTONS
+       ----------------------------------------- */
+
+    .examination-form-actions {
+        position: fixed;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 1000;
+
+        width: 100%;
+        height: 60px;
+        min-height: 60px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: 8px;
+
+        padding: 8px 12px;
+
+        background: #fff;
+
+        border-top: 1px solid #dee2e6;
+
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+
+        box-sizing: border-box;
+    }
+
+
+    /* -----------------------------------------
+       TEXTAREA
+       ----------------------------------------- */
 
     .examination-textarea {
-        height: 105px !important;
-        min-height: 105px !important;
-        max-height: 105px !important;
+        min-height: 100px;
     }
+
+
+    /* -----------------------------------------
+       SERVICE ITEM
+       ----------------------------------------- */
 
     .examination-service-item {
         min-height: 48px;
+
         padding: 9px 10px;
     }
+
+
+    /* -----------------------------------------
+       CHECKBOX
+       ----------------------------------------- */
 
     .examination-service-checkbox {
         width: 20px;
         height: 20px;
+
         margin-right: 10px;
     }
+
+
+    /* -----------------------------------------
+       SERVICE NAME
+       ----------------------------------------- */
 
     .examination-service-name {
         font-size: 14px;
     }
 
+
+    /* -----------------------------------------
+       SERVICE PRICE
+       ----------------------------------------- */
+
     .examination-service-price {
         font-size: 13px;
     }
 
+
+    /* -----------------------------------------
+       TOTAL
+       ----------------------------------------- */
+
     .examination-service-total-value {
         font-size: 17px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .examination-textarea {
+        min-height: 95px;
+    }
+
+
+    .examination-form-right {
+        height: 400px;
     }
 }

@@ -6,7 +6,7 @@ function ExaminationFormRight ({dataService = []}){
         setSelectedService((prev) => {
             const exits = prev.some((item) => item.id === service.id);
             if(exits){
-                return prev.filter((item) => item.id === service.id);
+                return prev.filter((item) => item.id !== service.id);
             }
             return [...prev, service];
         });
@@ -29,19 +29,25 @@ function ExaminationFormRight ({dataService = []}){
                         (item) => item.id === service.id
                     )
                     return (
-                        <div key={service.id} className={`examination-service-item ${selected ? "seleccted" : ""}`}
+                        <div key={service.id} className={`examination-service-item ${selected ? "selected" : ""}`}
                         onClick={() => toggleService(service)}>
                             <input 
                                 type="checkbox"
                                 className="examination-service-checkbox"
                                 checked={selected}
-                                onChange={() => toggleService(service)}
+                                onChange={(e) => {
+                                    e.stopPropagation();
+                                    toggleService(service);
+                                }}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                }}
                             />
                             <span className="examination-service-name">
                                 {service.name}
                             </span>
                             <span className="examination-service-price">
-                                {service.price}
+                                {service.price.toLocaleString('vi-VN')}
                             </span>
                         </div>
                     );
@@ -60,7 +66,7 @@ function ExaminationFormRight ({dataService = []}){
                 <div className="examination-service-total">
                     <span>Tổng tiền</span>
                     <span className="examination-service-total-value">
-                        {totalAmount}
+                        {totalAmount.toLocaleString('vi-VN')}
                     </span>
                 </div>
             </div>
