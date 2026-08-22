@@ -10,8 +10,6 @@
     min-height: 0;
 
     /*
-     * Dùng GRID thay vì FLEX.
-     *
      * Hàng 1: khu vực Left + Right
      * Hàng 2: khu vực Button
      */
@@ -19,6 +17,10 @@
 
     grid-template-rows: minmax(0, 1fr) 52px;
 
+    /*
+     * Không cho toàn bộ form tạo scrollbar.
+     * Chỉ service list được phép scroll.
+     */
     overflow: hidden;
 }
 
@@ -27,22 +29,7 @@
    FORM ROW
    ========================================================= */
 
-/*
- * Phải dùng selector có độ ưu tiên cao hơn Bootstrap .row.
- *
- * Bootstrap .row đang tạo:
- *
- * margin-top: -1rem
- *
- * Trong khi form cần row kết thúc đúng tại vị trí
- * bắt đầu của khu vực button.
- */
 .examination-form .examination-form-row {
-    /*
-     * Không dùng flex để quyết định chiều cao nữa.
-     * Grid của examination-form quyết định chiều cao.
-     */
-
     width: 100%;
     height: 100%;
 
@@ -50,11 +37,9 @@
     min-height: 0;
 
     /*
-     * QUAN TRỌNG:
+     * Bootstrap .row có margin-top: -1rem.
      * Chỉ reset margin trên/dưới.
-     *
-     * Không reset margin-left/right vì vẫn cần
-     * gutter ngang giữa Left và Right.
+     * Không reset trái/phải để vẫn giữ gutter ngang.
      */
     margin-top: 0;
     margin-bottom: 0;
@@ -64,7 +49,7 @@
     overflow: hidden;
 
     /*
-     * Không tạo gutter theo chiều dọc.
+     * Không tạo khoảng cách dọc giữa row và actions.
      */
     --bs-gutter-y: 0;
 }
@@ -80,31 +65,19 @@
     min-width: 0;
     min-height: 0;
 
-    overflow: hidden;
+    overflow: visible;
+
+    display: block;
 }
 
-
-.examination-form-left-content {
+.examination-form-left .examination-textarea {
     width: 100%;
 
-    min-width: 0;
+    min-height: 0;
+    max-height: none;
+
+    resize: none;
 }
-
-
-/* =========================================================
-   TEXTAREA
-   ========================================================= */
-
-.examination-textarea {
-    width: 100%;
-
-    min-height: 120px;
-
-    resize: vertical;
-
-    overflow-y: auto;
-}
-
 
 /* =========================================================
    RIGHT COLUMN
@@ -112,10 +85,8 @@
 
 .examination-form-right-col {
     height: 100%;
-
     min-width: 0;
     min-height: 0;
-
     display: flex;
 }
 
@@ -165,7 +136,8 @@
 
 .examination-service-list {
     /*
-     * Đây là vùng duy nhất được phép scroll.
+     * ĐÂY LÀ VÙNG DUY NHẤT TRÊN DESKTOP
+     * ĐƯỢC PHÉP SCROLL.
      */
 
     flex: 1 1 0;
@@ -181,7 +153,7 @@
 
 
 /* =========================================================
-   SCROLLBAR
+   SERVICE LIST SCROLLBAR
    ========================================================= */
 
 .examination-service-list::-webkit-scrollbar {
@@ -296,7 +268,7 @@
 
 .examination-service-summary {
     /*
-     * Summary luôn nằm dưới cùng của Right.
+     * Summary luôn nằm sát đáy của Right.
      */
     flex: 0 0 auto;
 
@@ -364,22 +336,13 @@
 
 .examination-form-actions {
     /*
-     * Đây chính là hàng thứ 2 của GRID.
-     *
-     * examination-form:
-     *
-     * ┌──────────────────────────┐
-     * │ row                      │
-     * │ Left + Right             │
-     * │                          │
-     * ├──────────────────────────┤
-     * │ actions 52px             │
-     * └──────────────────────────┘
+     * Hàng thứ 2 của GRID.
+     * Luôn dành riêng 52px cho button.
      */
 
     width: 100%;
-    height: 52px;
 
+    height: 52px;
     min-height: 52px;
 
     display: flex;
@@ -425,9 +388,6 @@
 
         overflow: visible;
 
-        /*
-         * Tiếp tục loại bỏ gutter dọc trên tablet.
-         */
         margin-top: 0;
         margin-bottom: 0;
 
@@ -444,6 +404,9 @@
 
         min-height: 0;
 
+        /*
+         * Không scroll bên trái.
+         */
         overflow: visible;
     }
 
@@ -504,7 +467,7 @@
 @media (max-width: 767.98px) {
 
     /*
-     * Chừa chỗ cho action bar fixed.
+     * Chừa khoảng phía dưới cho action bar fixed.
      */
     .examination-form {
         padding-bottom: 70px;
