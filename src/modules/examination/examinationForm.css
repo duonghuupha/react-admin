@@ -9,33 +9,64 @@
     min-width: 0;
     min-height: 0;
 
-    display: flex;
-    flex-direction: column;
+    /*
+     * Dùng GRID thay vì FLEX.
+     *
+     * Hàng 1: khu vực Left + Right
+     * Hàng 2: khu vực Button
+     */
+    display: grid;
+
+    grid-template-rows: minmax(0, 1fr) 52px;
 
     overflow: hidden;
 }
 
 
 /* =========================================================
-   FORM CONTENT / ROW
+   FORM ROW
    ========================================================= */
 
-.examination-form-row {
+/*
+ * Phải dùng selector có độ ưu tiên cao hơn Bootstrap .row.
+ *
+ * Bootstrap .row đang tạo:
+ *
+ * margin-top: -1rem
+ *
+ * Trong khi form cần row kết thúc đúng tại vị trí
+ * bắt đầu của khu vực button.
+ */
+.examination-form .examination-form-row {
     /*
-     * Chiếm toàn bộ phần còn lại của form
-     * sau khi dành chỗ cho action buttons.
+     * Không dùng flex để quyết định chiều cao nữa.
+     * Grid của examination-form quyết định chiều cao.
      */
-    flex: 1 1 0;
 
     width: 100%;
+    height: 100%;
+
     min-width: 0;
     min-height: 0;
 
-    margin: 0;
+    /*
+     * QUAN TRỌNG:
+     * Chỉ reset margin trên/dưới.
+     *
+     * Không reset margin-left/right vì vẫn cần
+     * gutter ngang giữa Left và Right.
+     */
+    margin-top: 0;
+    margin-bottom: 0;
 
     align-items: stretch;
 
     overflow: hidden;
+
+    /*
+     * Không tạo gutter theo chiều dọc.
+     */
+    --bs-gutter-y: 0;
 }
 
 
@@ -44,16 +75,18 @@
    ========================================================= */
 
 .examination-form-left {
+    height: 100%;
+
     min-width: 0;
     min-height: 0;
-
-    height: 100%;
 
     overflow: hidden;
 }
 
+
 .examination-form-left-content {
     width: 100%;
+
     min-width: 0;
 }
 
@@ -132,17 +165,13 @@
 
 .examination-service-list {
     /*
-     * Đây là vùng duy nhất được scroll.
+     * Đây là vùng duy nhất được phép scroll.
      */
+
     flex: 1 1 0;
 
     min-width: 0;
     min-height: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    justify-content: flex-start;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -152,7 +181,7 @@
 
 
 /* =========================================================
-   SERVICE LIST SCROLLBAR
+   SCROLLBAR
    ========================================================= */
 
 .examination-service-list::-webkit-scrollbar {
@@ -165,6 +194,7 @@
 
 .examination-service-list::-webkit-scrollbar-thumb {
     background: #c8c8c8;
+
     border-radius: 10px;
 }
 
@@ -198,14 +228,10 @@
 }
 
 
-/* Hover */
-
 .examination-service-item:hover {
     background-color: #f8f9fa;
 }
 
-
-/* Selected */
 
 .examination-service-item.selected {
     background-color: #f1f8ff;
@@ -215,7 +241,7 @@
 
 
 /* =========================================================
-   SERVICE CHECKBOX
+   CHECKBOX
    ========================================================= */
 
 .examination-service-checkbox {
@@ -270,8 +296,7 @@
 
 .examination-service-summary {
     /*
-     * Không co.
-     * Luôn nằm cuối panel.
+     * Summary luôn nằm dưới cùng của Right.
      */
     flex: 0 0 auto;
 
@@ -339,23 +364,32 @@
 
 .examination-form-actions {
     /*
-     * Đây là một vùng riêng bên dưới row.
-     * Không để Right có thể đẩy button xuống.
+     * Đây chính là hàng thứ 2 của GRID.
+     *
+     * examination-form:
+     *
+     * ┌──────────────────────────┐
+     * │ row                      │
+     * │ Left + Right             │
+     * │                          │
+     * ├──────────────────────────┤
+     * │ actions 52px             │
+     * └──────────────────────────┘
      */
-    flex: 0 0 52px;
 
     width: 100%;
     height: 52px;
+
     min-height: 52px;
 
     display: flex;
 
-    align-items: flex-start;
+    align-items: center;
     justify-content: flex-end;
 
     gap: 8px;
 
-    padding: 8px 0 4px;
+    padding: 6px 0;
 
     box-sizing: border-box;
 }
@@ -369,7 +403,10 @@
 
     .examination-form {
         height: auto;
+
         min-height: 0;
+
+        display: block;
 
         overflow: visible;
     }
@@ -379,17 +416,22 @@
        ROW
        ----------------------------------------- */
 
-    .examination-form-row {
-        flex: none;
-
+    .examination-form .examination-form-row {
         width: 100%;
+
         height: auto;
 
         min-height: 0;
 
-        align-items: stretch;
-
         overflow: visible;
+
+        /*
+         * Tiếp tục loại bỏ gutter dọc trên tablet.
+         */
+        margin-top: 0;
+        margin-bottom: 0;
+
+        --bs-gutter-y: 0;
     }
 
 
@@ -399,6 +441,7 @@
 
     .examination-form-left {
         height: auto;
+
         min-height: 0;
 
         overflow: visible;
@@ -417,11 +460,12 @@
 
 
     /* -----------------------------------------
-       RIGHT PANEL
+       RIGHT
        ----------------------------------------- */
 
     .examination-form-right {
         width: 100%;
+
         height: 420px;
 
         min-height: 0;
@@ -442,9 +486,10 @@
        ----------------------------------------- */
 
     .examination-form-actions {
-        flex: 0 0 auto;
+        width: 100%;
 
         height: auto;
+
         min-height: 52px;
 
         padding: 8px 0;
@@ -459,8 +504,7 @@
 @media (max-width: 767.98px) {
 
     /*
-     * Chừa khoảng phía dưới để nội dung cuối form
-     * không bị fixed button che.
+     * Chừa chỗ cho action bar fixed.
      */
     .examination-form {
         padding-bottom: 70px;
@@ -477,7 +521,7 @@
 
 
     /* -----------------------------------------
-       ACTION BUTTONS
+       ACTIONS
        ----------------------------------------- */
 
     .examination-form-actions {
@@ -490,6 +534,7 @@
         z-index: 1000;
 
         width: 100%;
+
         height: 60px;
         min-height: 60px;
 

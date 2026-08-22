@@ -25,8 +25,8 @@ function ExaminationForm(){
                 </div>
             </div>
             <div className="examination-form-actions">
-                <button type="button" className="btn btn-secondary">Huy</button>
-                <button type="button" className="btn btn-primary">Luu phieu kham</button>
+                <button type="button" className="btn btn-secondary">Hủy</button>
+                <button type="button" className="btn btn-primary">Lưu phiếu khám</button>
             </div>
         </div>
     );
