@@ -2,7 +2,7 @@ import {useState, useEffect} from "react";
 import Modal from "../../../common/Modal";
 import ReceiptsForm from "./ReceiptsForm";
 
-function ReceiptsModal({open, editing, comboCustomer, customerDebt, fetchCustomerDebt, onClose, onSubmit}){
+function ReceiptsModal({open, editing, comboCustomer, customerDebt, fetchCustomerDebt, onSearch, onClose, onSubmit}){
     const [formData, setFormData] = useState(null);
     const handleSubmit = () => {
         if(!formData) return;
@@ -21,7 +21,7 @@ function ReceiptsModal({open, editing, comboCustomer, customerDebt, fetchCustome
             }
             width="600px"
         >
-            <ReceiptsForm data={editing} comboCustomer={comboCustomer} customerDebt={customerDebt} fetchCustomerDebt={fetchCustomerDebt} onChange={setFormData}/>
+            <ReceiptsForm data={editing} comboCustomer={comboCustomer} customerDebt={customerDebt} fetchCustomerDebt={fetchCustomerDebt} onSearch={onSearch} onChange={setFormData}/>
         </Modal>
     );
 }

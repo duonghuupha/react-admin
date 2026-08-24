@@ -193,7 +193,7 @@ function SellersForm(){
                             comboCustomer={comboCustomer}
                             customerKeyword={customerKeyword}
                             customerDebt={customerDebt}
-                            setCustomerKeyword={setCustomerKeyword}
+                            onSearch={setCustomerKeyword}
                             formData={form}
                             onChange={updateFormData}
                             onSubmit={handleSubmit}

@@ -3,7 +3,7 @@ import Flatpickr from "react-flatpickr";
 import Select from "react-select";
 import "flatpickr/dist/flatpickr.css";
 
-function FormField({type="text", className, format, label, name, value, onChange, options = [], placeholder, disabled = false, rows, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange, selectMinHeight = 38}){
+function FormField({type="text", className, format, label, labelAction, name, value, onChange, options = [], placeholder, disabled = false, rows, col, required = false, min, max, error, noOptionsMessage, formatOptionLabel, onInputChange, selectMinHeight = 38}){
 
     const [displayValue, setDisplayValue] = useState("");
     const [isEditing, setIsEditing] = useState(false);
@@ -175,16 +175,26 @@ function FormField({type="text", className, format, label, name, value, onChange
                     onChange={(dates, dateStr) => {
                         onChange?.(name, dateStr);
                     }}
+                    style={{height: selectMinHeight+'px'}}
                     onReady={(selectedDates, dateStr, instance) => {
+                        if(!instance || !instance.calendarContainer){
+                            return;
+                        }
+                        // khong tao lai nut neu da ton tai
+                        if(instance.calendarContainer.querySelector(".fp-clear-btn")){
+                            return;
+                        }
                         const btn = document.createElement("button");
                         btn.type = "button";
                         btn.innerHTML = '<i class="bi bi-x-circle"></i> Xóa';
                         btn.className = "btn btn-sm btn-outline-danger fp-clear-btn";
                         btn.onclick = () => {
+                            if(!instance || !instance.calendarContainer){
+                                return;
+                            }
                             instance.clear();
-                            onChange?.(name, '');
+                            onChange?.(name, "");
                         };
-
                         instance.calendarContainer.appendChild(btn);
                     }}
                     disabled={disabled}
@@ -200,6 +210,7 @@ function FormField({type="text", className, format, label, name, value, onChange
                 placeholder={placeholder}
                 disabled={disabled}
                 onChange={handleChange}
+                style={{height: selectMinHeight+'px'}}
                 onFocus={() => {
                     if(format === "currency") {
                         setIsEditing(true);
@@ -218,7 +229,19 @@ function FormField({type="text", className, format, label, name, value, onChange
 
     return (
         <div className={`form-group ${col} ${errorMsg ? "has-error" : ""}`}>
-            {label && <label>{label} {required && <span className="red">(*) </span>}</label>}
+            {label && (
+                <div className="form-field-label">
+                    <label>
+                        {label} {required && <span className="red">(*) </span>}
+                    </label>
+
+                    {labelAction && (
+                        <div className="form-field-label-action">
+                            {labelAction}
+                        </div>
+                    )}
+                </div>
+            )}
             {renderField()}
             {errorMsg&& <div className="form-error">{errorMsg}</div>}
         </div>

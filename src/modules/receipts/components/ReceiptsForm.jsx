@@ -4,7 +4,7 @@ import {toDisplayDate, todayDisplay} from "../../../utils/dateUtils";
 import {RECEIPT_TYPES, RECEIPT_TYPE_OPTIONS} from "../../../utils/receipts/receiptTypes";
 import {useToast} from "../../../context/ToastContext";
 
-function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onChange}){
+function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onSearch, onChange}){
     const defaultForm = {
         code: '', customer_id: '', types: RECEIPT_TYPES.DEBT, cash_amount: 0, bank_amount: 0, date_receipt: todayDisplay(), note: ''
     };
@@ -40,7 +40,6 @@ function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onC
         }
         setForm(initForm);
         onChange?.(initForm);
-        console.log(customerDebt);
     }, [data]);
 
     const handleChange = async (name, value) => {
@@ -91,7 +90,7 @@ function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onC
         <>
             <div className="form-row">
                 <FormField col="col-6" label="Mã phiếu thu" name="code" format="text" value={form.code} required disabled placeholder="Mã phiếu thu..." onChange={handleChange}/>
-                <FormField col="col-6" label="Ngày thu tiền" name="date_receipt" type="date" value={form.date_receipt} required placeholder="Ngày thu tiền..." onChange={handleChange}/>
+                <FormField col="col-6" label="Ngày thu tiền" name="visit_date" type="date" value={form.date_receipt} required placeholder="Ngày thu tiền..." onChange={handleChange}/>
             </div>
             <div className="form-row">
                 <FormField

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import FormField from "../../../common/FormField";
 import {PAYMENT_METHOD, PAYMENT_METHOD_OPTIONS, PAYMENT_FIELDS} from "../../../utils/sellers/paymentMethods";
 import {calculateSummary} from "../../../utils/sellers/summaryCalculator";
@@ -9,14 +9,22 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     const [discountInput, setDiscountInput] = useState("");
     const [paidInput, setPaidInput] = useState("");
 
-    const debounceRef = useRef(null);
-
-    const customerOptions = (comboCustomer || []).map(item => ({
-        value: item.id,
-        label: item.title || item.name,
-        phone: item.phone,
-        address: item.address
-    }));
+    const customerOptions = useMemo(() => {
+            return (comboCustomer || []).map(item => ({
+                value: item.id,
+                label: item.title || item.name,
+                phone: item.phone,
+                address: item.address
+            }));
+        }, [comboCustomer]);
+    
+        const debounceRef = useRef(null);
+    
+        useEffect (() => {
+            return () => {
+                clearTimeout(debounceRef.current)
+            }
+        })
 
     const summary = calculateSummary({products, discount: formData.discount});
     const payment = calculatePayment({finalTotal: summary.finalTotal, cash_amount: formData.cash_amount, bank_amount: formData.bank_amount});
@@ -62,7 +70,7 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
                             clearTimeout(debounceRef.current);
                             debounceRef.current = setTimeout(() => {
                                 onSearch(value); // Gọi API
-                            }, 300);
+                            }, 200);
                         }
                     }}
                 />

@@ -170,6 +170,7 @@ function ReceiptsPage(){
                 comboCustomer={comboCustomer}
                 customerDebt={customerDebt}
                 fetchCustomerDebt={fetchCustomerDebt}
+                omSearch={setCustomerKeyword}
                 onClose={() => setModalOpen(false)}
                 onSubmit={handleSubmit}
             />
