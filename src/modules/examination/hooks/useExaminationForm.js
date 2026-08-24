@@ -17,17 +17,28 @@ export default function useExaminationForm(){
         }
     }
 
-    const fetchComboCustomer = async () =>{
+    const fetchComboCustomer = async (keyword = customerKeyword) =>{
         try{
             const res = await getListComboCustomer({
                 search: {
-                    name: customerKeyword
+                    name: keyword
                 }
             });
+            const data = res.data || [];
             setComboCustomer(res.data || []);
+            return data;
         }catch(err){    
             console.error("fetchComboCustomer error: ", err);
+            return [];
         }
+    }
+
+    const handleCreateCustomer = async(data) => {
+        const res = await createCustomerApi(data);
+        if(res.status === "success"){
+            await fetchComboCustomer("");
+        }
+        return res;
     }
 
     useEffect(() => {
@@ -45,6 +56,6 @@ export default function useExaminationForm(){
         comboCustomer,
         customerKeyword,
         setCustomerKeyword,
-        createCustomerApi
+        createCustomer: handleCreateCustomer
     }
 }

@@ -12,6 +12,13 @@ function ExaminationCustomerModal({open, onClose, onSubmit}){
     };
     const [customerForm, setCustomerForm] = useState({...defaultForm, code: generateCode()});
 
+    const handleGenerateCode = () => {
+        setCustomerForm(prev => ({
+            ...prev,
+            code: generateCode()
+        }));
+    };
+
     const handleSubmit = () => {
         if(!customerForm) return;
         onSubmit(customerForm);
@@ -30,7 +37,7 @@ function ExaminationCustomerModal({open, onClose, onSubmit}){
             }
             width="500px"
         >
-            <ExaminationFormCustomer customerForm={customerForm} onChange={setCustomerForm}/>
+            <ExaminationFormCustomer customerForm={customerForm} onChange={setCustomerForm} onGeneralCode={handleGenerateCode}/>
         </Modal>
     );
 }

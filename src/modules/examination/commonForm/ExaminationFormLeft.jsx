@@ -78,9 +78,9 @@ function ExaminationFormLeft({formData, comboCustomer, onSearch, onChange, onCre
                 toast.error("Thêm mới khách hàng không thành công");
                 return;
             }
-            //const customer = res.data;
-            //onChange("customer_id", customer.id);
-            toast.succcess("Thêm mới khách hàng thành công");
+            const customer = res.data;
+            onChange("customer_id", customer.new_customer_id);
+            toast.success("Thêm mới khách hàng thành công");
             setShowCustomerModal(false);
         }catch(error){
             toast.error(error.message);
@@ -139,7 +139,7 @@ function ExaminationFormLeft({formData, comboCustomer, onSearch, onChange, onCre
                 <div className="form-row">
                     <FormField col="col-6" label="Lựa chọn thú cưng" name="pet_id" type="select" placeholder="Lựa chọn thú cưng..." onChange={onChange} required />
                     <FormField col="col-3" label="Cân nặng" name="weight" type="number" value={formData.weight} placeholder="Cân nặng" onChange={onChange} required />
-                    <FormField col="col-3" label="Nhiệt độ" name="temperature" type="number" value={formData.temperature}vplaceholder="Nhiệt độ" onChange={onChange} required />
+                    <FormField col="col-3" label="Nhiệt độ" name="temperature" type="number" value={formData.temperature} placeholder="Nhiệt độ" onChange={onChange} required />
                 </div>
                 <div className="form-row">
                     <FormField col="col-3" type="select" label="Tiêm phòng" name="vaccination_status"
@@ -159,7 +159,7 @@ function ExaminationFormLeft({formData, comboCustomer, onSearch, onChange, onCre
                     <FormField col="col-12" className="symptoms" label="Triệu chừng" name="symptoms" value={formData.symptoms} placeholder="Triệu chứng..." type="textarea" onChange={onChange} rows={textareaHeight} required />
                 </div>
                 <div className="form-row">
-                    <FormField col="col-12" className="clinical_exam" label="Thông tin khám lâm sàng" name="clinical_exam" value={formData.clinical_exam} laceholder="Thông tin khám lâm sàng..." type="textarea" onChange={onChange} rows={textareaHeight} required />
+                    <FormField col="col-12" className="clinical_exam" label="Thông tin khám lâm sàng" name="clinical_exam" value={formData.clinical_exam} placeholder="Thông tin khám lâm sàng..." type="textarea" onChange={onChange} rows={textareaHeight} required />
                 </div>
             </div>
             <ExaminationCustomerModal

@@ -16,7 +16,6 @@ export const getDatasService = async () => {
 export const createCustomerApi = async (data) => {
     try{
         const res = await axios.post("/customer", data);
-
         if(res.data.status !== "success") {
             throw new Error(res.data.message || "Không thể thêm mới khách hàng");
         }

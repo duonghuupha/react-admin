@@ -11,7 +11,7 @@ import ExaminationFormLeft from "../commonForm/ExaminationFormLeft";
 import ExaminationFormRight from "../commonForm/ExaminationFormRight";
 
 function ExaminationForm(){
-    const {dataService, setDataService, fetchDataService, comboCustomer, customerKeyword, setCustomerKeyword, createCustomerApi} = useExaminationForm();
+    const {dataService, setDataService, fetchDataService, comboCustomer, customerKeyword, setCustomerKeyword, createCustomer} = useExaminationForm();
 
     const generateImportCode = () => {
         const now = new Date();
@@ -45,7 +45,7 @@ function ExaminationForm(){
         }));
     };
 
-    //onsole.log(form);
+    console.log(form);
 
     return (
         <div className="examination-form">
@@ -56,7 +56,7 @@ function ExaminationForm(){
                         comboCustomer={comboCustomer}
                         onSearch={setCustomerKeyword}
                         onChange={updateFormData}
-                        onCreateCustomer={createCustomerApi}
+                        onCreateCustomer={createCustomer}
                     />
                 </div>
                 <div className="col-12 col-lg-3 examination-form-right-col">
