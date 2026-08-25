@@ -35,7 +35,7 @@ function ExaminationCustomerModal({open, onClose, onSubmit}){
                     <button className="btn btn-primary" onClick={handleSubmit}>Lưu</button>
                 </>
             }
-            width="500px"
+            width="700px"
         >
             <ExaminationFormCustomer customerForm={customerForm} onChange={setCustomerForm} onGeneralCode={handleGenerateCode}/>
         </Modal>
