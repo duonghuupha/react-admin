@@ -1,7 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
 function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange}){
+    const navigate = useNavigate();
     const customnerColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã khách hành", width: "10%"},
@@ -23,7 +25,11 @@ function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                     <td className="text-center">
                         {(page - 1) * pageSize + index + 1}
                     </td>
-                    <td className="text-center">{item.code}</td>
+                    <td className="text-center">
+                        <span className="customer-code-link" onClick={() => navigate(`/customer/detail/${item.id}`)}>
+                            {item.code}
+                        </span>
+                    </td>
                     <td>{item.name}</td>
                     <td className="text-center">{item.phone}</td>
                     <td>{item.address}</td>
