@@ -1,7 +1,10 @@
+import { useNavigate } from "react-router-dom";
+
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
 function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, onPageChange, onPageSizeChange, onViewDetail}){
+    const navigate = useNavigate();
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã phiếu nhập", width: "15%"},
@@ -21,15 +24,19 @@ function ImportsTable({data, loading, page, pageSize, total, onEdit, onDelete, o
                     <td className="text-center">
                         {(page - 1) * pageSize + index + 1}
                     </td>
-                    <td className="text-center">{item.code}</td>
+                    <td className="text-center">
+                        <span className="customer-code-link" onClick={() => onViewDetail(item)}>
+                            {item.code}
+                        </span>
+                    </td>
                     <td>{item.supplier_name}</td>
                     <td className="text-center">{item.created_at}</td>
                     <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-left">{item.ghi_chu}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-primary" onClick={() => onViewDetail(item)}>
-                            <i className="bi bi-search"></i>
-                            Xem chi tiết
+                        <button className="btn btn-sm btn-primary" onClick={() => navigate(`/imports/print_label/${item.id}`)}>
+                            <i className="bi bi-prints"></i>
+                            In tem
                         </button>
                     </td>
                 </>

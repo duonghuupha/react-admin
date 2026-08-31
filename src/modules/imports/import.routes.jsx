@@ -1,5 +1,6 @@
 import ImportsPage from './pages/ImportsPage';
 import ImportsForm from './pages/ImportsForm';
+import ImportPrintLabel from './pages/ImportPrintLabel';
 
 const importRoutes = [
     {
@@ -9,6 +10,10 @@ const importRoutes = [
     {
         path: "imports/create",
         element: <ImportsForm/>
+    },
+    {
+        path: "imports/print_label/:id",
+        element: <ImportPrintLabel/>
     }
 ];
 

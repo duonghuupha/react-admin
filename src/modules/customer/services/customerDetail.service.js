@@ -2,7 +2,7 @@ import axios from "../../../api/axios";
 
 export const getCustomerInfoApi = async (id) => {
     try{
-        const res = await axios.get(`/customer/info${id}`);
+        const res = await axios.get(`/customer/info/${id}`);
         if(res.data.status !== "success"){
             throw new Error(res.data.message || "Không lấy được thông tin khách hàng");
         }
@@ -15,7 +15,7 @@ export const getCustomerInfoApi = async (id) => {
 
 export const getCustomerHistoryApi = async (id, params) => {
     try{
-        const res = await axios.get(`/customer/history${id}`, {params});
+        const res = await axios.get(`/customer/history/${id}`, {params});
         if(res.data.status !== "success"){
             throw new Error(res.data.message || "Không lấy được danh sách phiếu mua hàng của khách hàng");
         }

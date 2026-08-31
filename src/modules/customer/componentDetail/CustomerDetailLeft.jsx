@@ -19,7 +19,7 @@ function CustomerDetailLeft({ customer }) {
                             </div>
 
                             <div className="customer-detail-value customer-code">
-                                {customer?.maxcc || "--"}
+                                {customer?.code || "--"}
                             </div>
                         </div>
 
