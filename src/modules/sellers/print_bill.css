@@ -1,0 +1,212 @@
+/* ================================
+   PRINT BILL
+================================ */
+
+.print-bill-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f5f5;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.print-bill {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #000;
+}
+
+/* HEADER */
+
+.bill-header {
+    text-align: center;
+    line-height: 1.4;
+}
+
+.bill-store-name {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bill-store-info {
+    font-size: 12px;
+}
+
+/* TITLE */
+
+.bill-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* INFORMATION */
+
+.bill-info,
+.bill-customer {
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.bill-info span,
+.bill-customer span {
+    font-weight: 600;
+}
+
+/* LINE */
+
+.bill-line {
+    border-top: 1px dashed #000;
+    margin: 8px 0;
+}
+
+/* ITEM HEADER */
+
+.bill-item-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35px 80px;
+
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.item-name {
+    text-align: left;
+}
+
+.item-qty {
+    text-align: center;
+}
+
+.item-total {
+    text-align: right;
+}
+
+/* ITEM */
+
+.bill-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35px 80px;
+
+    margin-bottom: 8px;
+    line-height: 1.35;
+}
+
+.bill-item-name {
+    min-width: 0;
+    padding-right: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.bill-item-code {
+    font-size: 11px;
+    color: #555;
+}
+
+.bill-item-price {
+    font-size: 11px;
+    color: #555;
+}
+
+.bill-item-qty {
+    text-align: center;
+}
+
+.bill-item-total {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* SUMMARY */
+
+.bill-summary {
+    margin-top: 5px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    line-height: 1.6;
+}
+
+.summary-row span {
+    flex: 1;
+}
+
+.summary-row strong {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.summary-total {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 3px 0;
+}
+
+/* FOOTER */
+
+.bill-footer {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.bill-thanks {
+    font-weight: 700;
+}
+
+
+/* =================================
+   PRINT
+================================= */
+
+@media print {
+
+    @page {
+        margin: 0;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        width: 100%;
+        background: #fff;
+    }
+
+    .print-bill-page {
+        width: 100%;
+        min-height: 0;
+
+        margin: 0 !important;
+        padding: 1mm !important;
+
+        background: #fff;
+    }
+
+    .print-bill {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+        padding: 0;
+
+        background: #fff;
+    }
+}

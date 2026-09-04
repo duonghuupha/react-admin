@@ -13,7 +13,7 @@ import SellersMobileList from "../components/SellersMobileList";
 import SellersDetailDialog from "../components/SellersDetailDialog";
 
 function SellersPage(){
-    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, sellerItems, sellerpayment, createSellersApi, fetchSellerItems, fetchSellerPayment} = useSellers();
+    const {sellers, loading, page, pageSize, total, keyword, keyproduct, setPage, setPageSize, setKeyword, reload, sellerItems, sellerpayment, createSellersApi, fetchSellerItems, fetchSellerPayment, fetchSellerInfo, sellerInfo} = useSellers();
     const {toast} = useToast();
     const navigate = useNavigate();
 

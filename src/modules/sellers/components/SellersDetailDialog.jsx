@@ -1,6 +1,9 @@
 import Modal from "../../../common/Modal";
 
 function SellersDetailDialog ({open, onClose, header = {}, items = [], payment = []}){
+    const handlePrintBill = (id) => {
+        window.open (`sellers/print-bill/${id}`, "_blank", "noopener, noreferrer");
+    }
      return (
         <Modal
             open={open}
@@ -11,7 +14,7 @@ function SellersDetailDialog ({open, onClose, header = {}, items = [], payment =
                     <button className="btn btn-danger" onClick={onClose}>
                         <i className="bi bi-x-lg"></i> Đóng
                     </button>
-                    <button className="btn btn-primary" onClick={onClose}>
+                    <button className="btn btn-primary" onClick={() => handlePrintBill(header.id)}>
                         <i className="bi bi-printer"></i> In hóa đơn
                     </button>
                 </>

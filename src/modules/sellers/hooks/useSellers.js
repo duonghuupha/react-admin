@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { getSellersApi, createSellersApi, getSellerItmeApi, getPaymentApi } from "../services/sellers.service";
+import { getSellersApi, createSellersApi, getSellerItmeApi, getPaymentApi, getSellerInfoApi } from "../services/sellers.service";
 
 export default function useSellers(){
     const [sellers, setSellers] = useState([]);
@@ -18,6 +18,9 @@ export default function useSellers(){
 
     // Seller Payment
     const [sellerpayment, setSellerpayment] = useState([]);
+
+    // Seller Info
+    const [sellerInfo, setSellerInfo] = useState({});
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
@@ -66,6 +69,16 @@ export default function useSellers(){
         }
     }, []);
 
+    // Fetch Seller Info
+    const fetchSellerInfo = useCallback(async (sellerId) => {
+        try{
+            const res = await getSellerInfoApi(sellerId);
+            setSellerInfo(res.data || {});
+        }catch(error){
+            console.log("fetchSellerInfo error: ", error);
+        }
+    }, []);
+
     const reload = () => {
         setReloadKey((k) => k + 1);
     };
@@ -89,6 +102,8 @@ export default function useSellers(){
         sellerpayment,
         createSellersApi,
         fetchSellerItems,
-        fetchSellerPayment
+        fetchSellerPayment,
+        fetchSellerInfo,
+        sellerInfo
     };
 }

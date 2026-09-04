@@ -703,52 +703,44 @@
     display: none;
 }
 
-
 /* =========================================================
    PRINT
    ========================================================= */
 
 @media print {
 
-    @page {
-        size: auto;
+    /* =====================================================
+       CẤU HÌNH TRANG IN
+       ===================================================== */
 
+    @page {
         margin: 0;
     }
 
-
     html,
     body {
-        width: 100%;
-
-        height: auto;
-
         margin: 0 !important;
-
         padding: 0 !important;
-
-        overflow: visible !important;
     }
 
 
-    /*
-     * Ẩn toàn bộ giao diện
-     */
+    /* =====================================================
+       ẨN TOÀN BỘ GIAO DIỆN, CHỈ HIỆN KHU VỰC IN
+       ===================================================== */
 
     body * {
-        visibility: hidden !important;
+        visibility: hidden;
     }
-
-
-    /*
-     * Chỉ hiện vùng tem
-     */
 
     .print-label-area,
     .print-label-area * {
-        visibility: visible !important;
+        visibility: visible;
     }
 
+
+    /* =====================================================
+       VÙNG IN TEM
+       ===================================================== */
 
     .print-label-area {
         display: flex !important;
@@ -756,49 +748,55 @@
         flex-wrap: wrap;
 
         align-items: flex-start;
-
         justify-content: flex-start;
 
-        position: absolute;
+        /*
+        * Dùng fixed để top/left tính theo trang in,
+        * không phụ thuộc container bên ngoài.
+        */
+        position: fixed !important;
 
-        top: 0;
+        top: 1mm !important;
+        left: 1mm !important;
 
-        left: 0;
+        /*
+        * Quan trọng:
+        * vẫn phải có chiều rộng để flex tự xuống dòng.
+        */
+        width: 100vw !important;
+        max-width: 100vw !important;
 
-        width: auto;
+        height: auto !important;
 
-        height: auto;
-
-        margin: 0;
-
-        padding: 0;
+        margin: 0 !important;
+        padding: 0 !important;
 
         box-sizing: border-box;
 
-        overflow: visible;
+        overflow: visible !important;
     }
 
-
-    /*
-     * Tem
-     */
+    /* =====================================================
+       TỪNG TEM
+       ===================================================== */
 
     .print-label-area .product-label {
         flex: 0 0 auto;
 
-        margin: 0;
+        margin: 0 !important;
+
+        box-sizing: border-box;
 
         page-break-inside: avoid;
-
         break-inside: avoid;
 
         border: 1px solid #000;
     }
 
 
-    /*
-     * Barcode khi in
-     */
+    /* =====================================================
+       BARCODE
+       ===================================================== */
 
     .print-label-area
     .product-label-barcode svg {
@@ -806,24 +804,22 @@
     }
 
 
-    /*
-     * Giá khi in
-     */
+    /* =====================================================
+       GIÁ
+       ===================================================== */
 
     .print-label-area
     .product-label-price {
         font-size: 16px;
-
         font-weight: 800;
     }
 
 
-    /*
-     * Không in giao diện
-     */
+    /* =====================================================
+       KHÔNG IN CÁC PHẦN GIAO DIỆN
+       ===================================================== */
 
     .no-print {
         display: none !important;
     }
-
 }

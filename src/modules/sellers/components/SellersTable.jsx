@@ -12,7 +12,12 @@ function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, 
         {key: "discount_amount", title: "Giảm giá", width: "10%"},
         {key: "final_amount", title: "Tổng tiền sau giảm", width: "10%"},
         {key: "action", title: "Thao tác", width: "10%"}
-    ]
+    ];
+
+    const handlePrintBill = (id) => {
+        window.open (`sellers/print-bill/${id}`, "_blank", "noopener, noreferrer");
+    }
+
     return (
         <DataTable
             columns={productColumns}
@@ -23,7 +28,11 @@ function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, 
                     <td className="text-center">
                         {(page - 1) * pageSize + index + 1}
                     </td>
-                    <td className="text-center">{highlight(item.code, keyword.code)}</td>
+                    <td className="text-center">
+                        <span className="customer-code-link" onClick={() => onDetail(item)}>
+                            {highlight(item.code, keyword.code)}
+                        </span>
+                    </td>
                     <td className="text-center">{item.created_at}</td>
                     <td>
                         {highlight(item.customer_name, keyword.customer)}<br/>
@@ -33,9 +42,9 @@ function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, 
                     <td className="text-right">{item.discount_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.final_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-success" onClick={() => onDetail(item)}>
-                            <i className="bi bi-search"></i>
-                            Chi tiết
+                        <button className="btn btn-sm btn-primary" onClick={() => handlePrintBill(item.id)}>
+                            <i className="bi bi-printer"></i>
+                            In hóa đơn
                         </button>
                     </td>
                 </>

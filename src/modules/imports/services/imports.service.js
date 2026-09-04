@@ -98,6 +98,26 @@ export const getImportItemsApi = async (id) => {
     }
 };
 
+/**
+ * 
+ * @param {*} id 
+ * @returns 
+ */
+export const getImportInfoApi = async (id) => {
+    try{
+        const res = await axios.get(`/imports/info/${id}`);
+
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được thông tin phiếu nhập kho");
+        }
+
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể lấy được thông tin phiếu nhập kho";
+        throw new Error(message);
+    }
+}
+
 /*************************************************** Cac ham phu lien quan ******************************************* */
 
 /**

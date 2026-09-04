@@ -1,173 +1,65 @@
-import React, { useEffect, useRef, useState } from "react";
-import JsBarcode from "jsbarcode";
-
 import "../import_print.css";
 
-const demoProducts = [
-    {
-        id: 1,
-        barcode: "8938505970011",
-        name: "Thức ăn cho chó Royal Canin",
-        price: 125000,
-        quantity: 10,
-    },
-    {
-        id: 2,
-        barcode: "8938505970028",
-        name: "Thức ăn cho mèo Me-O",
-        price: 85000,
-        quantity: 8,
-    },
-    {
-        id: 3,
-        barcode: "8938505970035",
-        name: "Sữa tắm cho thú cưng",
-        price: 145000,
-        quantity: 5,
-    },
-];
+import { useEffect, useState } from "react";
+import useImportPrint from "../hooks/useImportPrint";
+import { useNavigate } from "react-router-dom";
 
-
-/* =========================================================
-   DEFAULT LABEL CONFIG
-   ========================================================= */
-
-const defaultLabelConfig = {
-    name: "Tem 50 × 30 mm",
-
-    width: 50,
-
-    height: 30,
-
-    gap: 2,
-
-    marginLeft: 0,
-
-    marginTop: 0,
-};
-
+import ProductListPrint from "../commonPrint/ProductListPrint";
+import LabelPrintConfig from "../commonPrint/LabelPrintConfig";
+import PreviewLabel from "../commonPrint/PreviewLabel";
+import PrintLabel from "../commonPrint/PrintLabel";
 
 function ImportLabelPrint() {
 
-    /* =====================================================
-       LABEL CONFIG
-       ===================================================== */
-
-    const [labelConfig, setLabelConfig] = useState(
-        defaultLabelConfig
-    );
-
-
-    /* =====================================================
-       PRODUCTS
-       ===================================================== */
-
-    const [products, setProducts] = useState(
-        demoProducts.map(item => ({
-            ...item,
-
-            // Mặc định số tem = số lượng nhập
-            labelQuantity: item.quantity,
-        }))
-    );
-
-
-    /* =====================================================
-       FORMAT MONEY
-       ===================================================== */
-
-    const formatMoney = (value) => {
-
-        return new Intl.NumberFormat("vi-VN").format(
-            value
-        );
-
+    const {id, products, importInfo} = useImportPrint();
+    const defaultLabelConfig = {
+        name: "Tem 45 x 23 mm", width: 45, height: 23, gap: 2, marginLeft: 0, marginTop: 0
     };
+    const navigate = useNavigate();
 
+    const [labelConfig, setLabelConfig] = useState(defaultLabelConfig);
+    const [product, setProduct] = useState([]);
+    useEffect(() => {
+        setProduct(
+            products.map(item => ({
+                ...item,
+                labelQuantity: item.qty
+            }))
+        );
+    }, [products]);
 
-    /* =====================================================
-       UPDATE LABEL CONFIG
-       ===================================================== */
-
-    const updateLabelConfig = (
-        field,
-        value
-    ) => {
-
+    const updateLabelConfig = (field, value) => {
         setLabelConfig(prev => ({
-            ...prev,
-
-            [field]: value,
+            ...prev, [field]: value
         }));
-
     };
 
-
-    /* =====================================================
-       UPDATE LABEL QUANTITY
-       ===================================================== */
-
-    const updateLabelQuantity = (
-        id,
-        value
-    ) => {
-
-        const quantity = Math.max(
-            0,
-            Number(value) || 0
+    const updateLabelQuantity = (id, value) => {
+        const quantity = Math.max(0, Number(value) || 0);
+        setProduct(prev => 
+            prev.map(item => item.id === id ? {...item, labelQuantity : quantity} : item)
         );
-
-
-        setProducts(prev =>
-            prev.map(item =>
-                item.id === id
-                    ? {
-                        ...item,
-                        labelQuantity: quantity,
-                    }
-                    : item
-            )
-        );
-
-    };
-
-
-    /* =====================================================
-       RESET CONFIG
-       ===================================================== */
+    }
 
     const resetLabelConfig = () => {
-
-        setLabelConfig(
-            defaultLabelConfig
-        );
-
-    };
-
-
-    /* =====================================================
-       PRINT
-       ===================================================== */
+        setLabelConfig(defaultLabelConfig);
+    }
 
     const handlePrint = () => {
-
         window.print();
-
-    };
-
+    }
 
     return (
-
         <div className="import-label-page">
             <div className="import-label-header no-print">
                 <div>
                     <h4>In tem sản phẩm</h4>
                     <div className="import-label-subtitle">
-                        Phiếu nhập:<strong>{" "}PN000125</strong>
+                        Phiếu nhập:<strong>{importInfo?.code || '...'}</strong>
                     </div>
                 </div>
                 <div className="import-label-header-actions">
-                    <button type="button" className="btn btn-outline-secondary">
+                    <button type="button" className="btn btn-outline-secondary" onClick={() => navigate(-1)}>
                         <i className="bi bi-arrow-left"></i>
                         <span>Quay lại</span>
                     </button>
@@ -178,9 +70,26 @@ function ImportLabelPrint() {
                 </div>
             </div>
             <div className="import-label-content no-print">
-                
+                <ProductListPrint
+                    products={product}
+                    onChange={updateLabelQuantity}
+                />
+                <div className="import-label-right">
+                    <LabelPrintConfig
+                        resetLabelConfig={resetLabelConfig}
+                        labelConfig={labelConfig}
+                        onChange={updateLabelConfig}
+                    />
+                    <PreviewLabel
+                        products={product}
+                        labelConfig={labelConfig}
+                    />
+                </div>
             </div>
-
+            <PrintLabel
+                products={product}
+                labelConfig={labelConfig}
+            />
         </div>
     );
 }
