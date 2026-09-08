@@ -2,7 +2,7 @@ import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 import {highlight} from "../../../utils/sellers/highlight";
 
-function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, onPageChange, onPageSizeChange}){
+function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, onDelete, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã hóa đơn", width: "15%"},
@@ -15,7 +15,14 @@ function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, 
     ];
 
     const handlePrintBill = (id) => {
-        window.open (`sellers/print-bill/${id}`, "_blank", "noopener, noreferrer");
+        const printWindow = window.open("", "_blank");
+
+        if (!printWindow) {
+            alert("Trình duyệt đang chặn cửa sổ bật lên. Vui lòng cho phép popup.");
+            return;
+        }
+
+        printWindow.location.href = `/sellers/print-bill/${id}`;
     }
 
     return (
@@ -42,9 +49,12 @@ function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, 
                     <td className="text-right">{item.discount_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.final_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-center">
-                        <button className="btn btn-sm btn-primary" onClick={() => handlePrintBill(item.id)}>
-                            <i className="bi bi-printer"></i>
-                            In hóa đơn
+                        <button className="btn btn-sm btn-primary" onClick={() => handlePrintBill(item.id)} title="IN HÓA ĐƠN">
+                            <i className="bi bi-printer"></i> In
+                        </button>
+                        &nbsp;
+                        <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)} title="Xóa">
+                            <i className="bi bi-trash"></i> Hủy
                         </button>
                     </td>
                 </>

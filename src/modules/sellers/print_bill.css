@@ -1,179 +1,422 @@
-/* ================================
-   PRINT BILL
-================================ */
+/* =========================================
+   PAGE
+========================================= */
 
 .print-bill-page {
     width: 100%;
     min-height: 100vh;
-    background: #f5f5f5;
+
+    margin: 0;
     padding: 20px;
+
     box-sizing: border-box;
+
+    background: #f5f5f5;
 }
+
+
+/* =========================================
+   BILL
+========================================= */
 
 .print-bill {
     width: 100%;
     max-width: 600px;
-    margin: 0 auto;
-    background: #fff;
 
+    margin: 0 auto;
     padding: 12px;
+
     box-sizing: border-box;
 
+    background: #fff;
+
     font-family: Arial, Helvetica, sans-serif;
+
     font-size: 13px;
+
     color: #000;
 }
 
-/* HEADER */
+
+/* =========================================
+   HEADER
+========================================= */
 
 .bill-header {
     text-align: center;
+
     line-height: 1.4;
 }
 
+
 .bill-store-name {
     font-size: 18px;
+
     font-weight: 700;
+
     text-transform: uppercase;
 }
+
 
 .bill-store-info {
     font-size: 12px;
 }
 
-/* TITLE */
+
+/* =========================================
+   TITLE
+========================================= */
 
 .bill-title {
-    text-align: center;
-    font-size: 16px;
-    font-weight: 700;
     margin-top: 10px;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    font-weight: 700;
 }
 
-/* INFORMATION */
+
+/* =========================================
+   BILL INFO
+========================================= */
 
 .bill-info,
 .bill-customer {
     margin-top: 7px;
+
     line-height: 1.5;
 }
+
 
 .bill-info span,
 .bill-customer span {
     font-weight: 600;
 }
 
-/* LINE */
+
+/* =========================================
+   LINE
+========================================= */
 
 .bill-line {
-    border-top: 1px dashed #000;
     margin: 8px 0;
+
+    border-top: 1px dashed #000;
 }
 
-/* ITEM HEADER */
+
+/* =========================================
+   PRODUCTS
+========================================= */
+
+.bill-items {
+    width: 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PRODUCT HEADER
+========================================= */
 
 .bill-item-header {
     display: grid;
+
     grid-template-columns: minmax(0, 1fr) 35px 80px;
 
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 6px;
+
+    font-size: 12px;
+
     font-weight: 700;
-    margin-bottom: 5px;
 }
+
 
 .item-name {
     text-align: left;
 }
 
+
 .item-qty {
     text-align: center;
 }
+
 
 .item-total {
     text-align: right;
 }
 
-/* ITEM */
+
+/* =========================================
+   PRODUCT ITEM
+========================================= */
 
 .bill-item {
     display: grid;
+
     grid-template-columns: minmax(0, 1fr) 35px 80px;
 
-    margin-bottom: 8px;
-    line-height: 1.35;
+    align-items: start;
+
+    width: 100%;
+
+    margin-bottom: 7px;
+
+    box-sizing: border-box;
+
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
+
+
+/* =========================================
+   PRODUCT MAIN
+========================================= */
+
+.bill-item-main {
+    grid-column: 1;
+
+    min-width: 0;
+
+    padding-right: 5px;
+}
+
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
 
 .bill-item-name {
-    min-width: 0;
-    padding-right: 5px;
+    width: 100%;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.3;
 
     overflow-wrap: anywhere;
+
+    word-break: break-word;
 }
+
+
+/* =========================================
+   PRODUCT CODE + UNIT
+========================================= */
 
 .bill-item-code {
-    font-size: 11px;
+    width: 100%;
+
+    margin-top: 1px;
+
+    font-size: 10px;
+
     color: #555;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
 }
+
+
+/* =========================================
+   PRODUCT PRICE
+========================================= */
 
 .bill-item-price {
+    width: 100%;
+
+    margin-top: 2px;
+
     font-size: 11px;
-    color: #555;
+
+    line-height: 1.25;
 }
+
+
+/* =========================================
+   QUANTITY
+========================================= */
 
 .bill-item-qty {
+    grid-column: 2;
+
     text-align: center;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+
+    padding-top: 1px;
 }
+
+
+/* =========================================
+   ITEM TOTAL
+========================================= */
 
 .bill-item-total {
+    grid-column: 3;
+
     text-align: right;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
     white-space: nowrap;
+
+    line-height: 1.3;
+
+    padding-top: 1px;
 }
 
-/* SUMMARY */
+
+/* =========================================
+   PRODUCT DISCOUNT
+========================================= */
+
+.bill-item-discount {
+    grid-column: 1 / -1;
+
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    color: #555;
+
+    line-height: 1.2;
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
 
 .bill-summary {
     margin-top: 5px;
+
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
+
 
 .summary-row {
     display: flex;
+
+    align-items: baseline;
+
     justify-content: space-between;
+
+    width: 100%;
+
     gap: 10px;
 
-    line-height: 1.6;
+    line-height: 1.55;
 }
+
 
 .summary-row span {
     flex: 1;
+
+    min-width: 0;
 }
 
+
 .summary-row strong {
+    flex-shrink: 0;
+
     text-align: right;
+
     white-space: nowrap;
 }
 
+
 .summary-total {
-    font-size: 15px;
-    font-weight: 700;
     margin: 3px 0;
+
+    font-size: 15px;
+
+    font-weight: 700;
 }
 
-/* FOOTER */
+
+/* =========================================
+   PAYMENT DETAIL
+========================================= */
+
+.payment-detail {
+    margin: 1px 0 3px 15px;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+.payment-detail-row {
+    display: flex;
+
+    align-items: baseline;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+.payment-detail-row span {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.payment-detail-row strong {
+    flex-shrink: 0;
+
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .bill-footer {
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.5;
     margin-top: 10px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
+
 
 .bill-thanks {
     font-weight: 700;
 }
 
 
-/* =================================
+/* =========================================
    PRINT
-================================= */
+========================================= */
 
 @media print {
 
@@ -181,32 +424,137 @@
         margin: 0;
     }
 
+
     html,
     body {
+        width: 100%;
+
         margin: 0 !important;
         padding: 0 !important;
 
-        width: 100%;
-        background: #fff;
+        background: #fff !important;
     }
 
-    .print-bill-page {
-        width: 100%;
-        min-height: 0;
 
-        margin: 0 !important;
-        padding: 1mm !important;
-
-        background: #fff;
+    body * {
+        visibility: hidden;
     }
+
+
+    .print-bill,
+    .print-bill * {
+        visibility: visible;
+    }
+
 
     .print-bill {
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
         width: 100%;
+
         max-width: none;
 
         margin: 0;
-        padding: 0;
+
+        padding: 1mm;
+
+        box-sizing: border-box;
 
         background: #fff;
     }
+
+
+    .print-bill-page {
+        width: 100%;
+
+        min-height: 0;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #fff;
+    }
+
+
+    /* =====================================
+       PRODUCTS WHEN PRINTING
+    ====================================== */
+
+    .bill-items {
+        width: 100%;
+    }
+
+
+    .bill-item-header {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr) 35px 80px;
+
+        width: 100%;
+    }
+
+
+    .bill-item {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr) 35px 80px;
+
+        width: 100%;
+
+        page-break-inside: avoid;
+
+        break-inside: avoid;
+    }
+
+
+    .bill-item-main {
+        grid-column: 1;
+
+        min-width: 0;
+    }
+
+
+    .bill-item-qty {
+        grid-column: 2;
+
+        text-align: center;
+    }
+
+
+    .bill-item-total {
+        grid-column: 3;
+
+        text-align: right;
+    }
+
+
+    .bill-item-discount {
+        grid-column: 1 / -1;
+    }
+
+
+    /* =====================================
+       SUMMARY
+    ====================================== */
+
+    .bill-summary {
+        page-break-inside: avoid;
+
+        break-inside: avoid;
+    }
+
+
+    /* =====================================
+       FOOTER
+    ====================================== */
+
+    .bill-footer {
+        page-break-inside: avoid;
+
+        break-inside: avoid;
+    }
+
 }

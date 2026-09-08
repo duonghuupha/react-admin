@@ -1,4 +1,4 @@
-function SellersCard({item, index, page, pageSize, onDetail}){
+function SellersCard({item, index, page, pageSize, onDetail, onDelete}){
     const stt = (page - 1) * pageSize + index + 1;
 
     return (
@@ -35,6 +35,7 @@ function SellersCard({item, index, page, pageSize, onDetail}){
             </div>
             <div className="product-card-actions">
                 <button className="btn btn-sm btn-success" onClick={() => onDetail(item)}>Chi tiết</button>
+                <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)}>Xóa</button>
             </div>
         </div>
     ); 

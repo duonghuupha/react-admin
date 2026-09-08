@@ -2,7 +2,7 @@ import MobileCardList from "../../../common/MobileCardList";
 import SellersCard from "./SellersCard";
 import Pagination from "../../../common/Pagination";
 
-function SellersMobileList({data, loading, page, pageSize, total, onDetail, onPageChange, onPageSizeChange}){
+function SellersMobileList({data, loading, page, pageSize, total, onDetail, onDelete, onPageChange, onPageSizeChange}){
     return (
         <MobileCardList
             data={data}
@@ -14,6 +14,7 @@ function SellersMobileList({data, loading, page, pageSize, total, onDetail, onPa
                     page={page}
                     pageSize={pageSize}
                     onDetail={onDetail}
+                    onDelete={onDelete}
                 />
             )}
             pagination={

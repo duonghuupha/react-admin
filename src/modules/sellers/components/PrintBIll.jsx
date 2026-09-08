@@ -5,59 +5,69 @@ import useSeller from "../hooks/useSellers";
 import { useEffect } from "react";
 
 const PrintBill = () => {
-    const {id} = useParams();
+    const { id } = useParams();
+
     const {fetchSellerInfo, sellerInfo, fetchSellerItems, sellerItems, fetchSellerPayment, sellerpayment} = useSeller();
 
-    useEffect (() => {
-        if(!id) return;
-        console.log("ID hóa đơn: ", id);
-        fetchSellerInfo(id); fetchSellerItems(id); fetchSellerPayment(id);
+    useEffect(() => {
+        if (!id) return;
+        fetchSellerInfo(id);
+        fetchSellerItems(id);
+        fetchSellerPayment(id);
     }, [id, fetchSellerInfo, fetchSellerItems, fetchSellerPayment]);
 
-    console.log("Thông tin hóa đơn: ", sellerInfo);
-    console.log("Danh sách sản phẩm: ", sellerItems);
-    console.log("Thanh toán: ", sellerpayment);
+    const invoiceData = sellerInfo?.[0] || {};
+    const paymentData = sellerpayment?.[0] || {};
+    const items = sellerItems || [];
 
-    // DATA DEMO
-    const invoice = {
-        code: "HD-20260817-BZW0",
-        date: "17/08/2026 21:19",
-        customer: "Trần Thu Hương",
-        phone: "035 444 2585",
+    useEffect(() => {
+        if (!invoiceData.id) {
+            console.log("PRINT BILL - CHƯA CÓ HÓA ĐƠN");
+            return;
+        }
+        if (!items.length) {
+            console.log("PRINT BILL - CHƯA CÓ SẢN PHẨM");
+            return;
+        }
+        if (!Array.isArray(sellerpayment)) {
+            console.log("PRINT BILL - ĐANG CHỜ PAYMENT");
+            return;
+        }
+        const timer = setTimeout(() => {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const bill = document.querySelector(".print-bill");
+                    console.log("PRINT BILL - DOM:", bill);
+                    if (!bill) {
+                        console.log("PRINT BILL - KHÔNG TÌM THẤY DOM");
+                        return;
+                    }
+                    console.log("PRINT BILL - DOM ĐÃ RENDER, GỌI WINDOW.PRINT()");
+                    window.print();
+                });
+            });
+        }, 500);
+        return () => {clearTimeout(timer);};
 
-        items: [
-            {
-                id: 1,
-                code: "624156",
-                name: "Pate Snappy Tom 400g",
-                unit: "Lon",
-                quantity: 1,
-                price: 35000,
-                discount: 0,
-                total: 35000,
-            },
-            {
-                id: 2,
-                code: "276249",
-                name: "7 Dental Effects 160g",
-                unit: "Gói",
-                quantity: 1,
-                price: 70000,
-                discount: 0,
-                total: 70000,
-            },
-        ],
-
-        total: 105000,
-        discount: 0,
-        finalTotal: 105000,
-        paid: 105000,
-        cash: 105000,
-        change: 0,
-    };
+    }, [invoiceData.id, items.length, sellerpayment]);
 
     const formatMoney = (value) => {
         return Number(value || 0).toLocaleString("vi-VN");
+    };
+
+    const getPaymentMethod = (method) => {
+        switch (method) {
+            case "cash":
+                return "Tiền mặt";
+            case "bank":
+                return "Chuyển khoản";
+            case "transfer":
+                return "Chuyển khoản";
+            case "card":
+                return "Thẻ";
+            default:
+                return method || "";
+        }
     };
 
     return (
@@ -74,67 +84,65 @@ const PrintBill = () => {
                         SĐT: 0899 315 115
                     </div>
                 </div>
-
                 <div className="bill-title">
                     HÓA ĐƠN BÁN HÀNG
                 </div>
-
-                {/* THÔNG TIN HÓA ĐƠN */}
                 <div className="bill-info">
                     <div>
-                        <span>Mã HĐ:</span> {sellerInfo?.[0]?.code}
+                        <span>Mã HĐ:</span>{" "}
+                        {invoiceData.code || ""}
                     </div>
-
                     <div>
-                        <span>Ngày:</span> {sellerInfo?.[0]?.created_at}
+                        <span>Ngày:</span>{" "}
+                        {invoiceData.created_at || ""}
                     </div>
                 </div>
-
-                {/* KHÁCH HÀNG */}
                 <div className="bill-customer">
-                    <div>
-                        <span>Khách hàng:</span> {sellerInfo?.[0]?.customer_name}
-                    </div>
-
-                    {sellerInfo?.[0]?.customer_phone && (
+                    {invoiceData.customer_name && (
                         <div>
-                            <span>SĐT:</span> {sellerInfo?.[0]?.customer_phone}
+                            <span>Khách hàng:</span>{" "}
+                            {invoiceData.customer_name}
+                        </div>
+                    )}
+                    {invoiceData.customer_phone && (
+                        <div>
+                            <span>SĐT:</span>{" "}
+                            {invoiceData.customer_phone}
+                        </div>
+                    )}
+                    {invoiceData.customer_address && (
+                        <div>
+                            <span>Địa chỉ:</span>{" "}
+                            {invoiceData.customer_address}
                         </div>
                     )}
                 </div>
-
                 <div className="bill-line" />
-
-                {/* DANH SÁCH SẢN PHẨM */}
                 <div className="bill-items">
                     <div className="bill-item-header">
-                        <div className="item-name">
-                            Sản phẩm
-                        </div>
-                        <div className="item-qty">
-                            SL
-                        </div>
-                        <div className="item-total">
-                            T.Tiền
-                        </div>
+                        <div className="item-name">Sản phẩm</div>
+                        <div className="item-qty">SL</div>
+                        <div className="item-total">T.Tiền</div>
                     </div>
-                    {sellerItems?.map((item) => (
-                        <div className="bill-item" key={item.product_id}>
-                            <div className="bill-item-name">
-                                {item.product_name}
+                    {items.map((item, index) => (
+                        <div className="bill-item" key={item.product_id || index}>
+                            <div className="bill-item-main">
+                                <div className="bill-item-name">{item.product_name}</div>
                                 <div className="bill-item-code">
-                                    {item.product_code} - {item.unit_name}
+                                    {item.product_code}
+                                    {item.unit_name && (<> - {item.unit_name}</>)}
                                 </div>
                                 <div className="bill-item-price">
-                                    {formatMoney(item.price)}đ
+                                    Đơn giá: {formatMoney(item.price)}đ
                                 </div>
                             </div>
-                            <div className="bill-item-qty">
-                                {item.qty}
-                            </div>
-                            <div className="bill-item-total">
-                                {formatMoney(item.total)}đ
-                            </div>
+                            <div className="bill-item-qty">{item.qty}</div>
+                            <div className="bill-item-total">{formatMoney(item.total)}đ</div>
+                            {Number(item.discount || 0) > 0 && (
+                                <div className="bill-item-discount">
+                                    Giảm giá: {formatMoney(item.discount)}đ
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -143,55 +151,45 @@ const PrintBill = () => {
                     <div className="summary-row">
                         <span>Tạm tính:</span>
                         <strong>
-                            {formatMoney(invoice.total)}đ
+                            {formatMoney(invoiceData.total_amount)}đ
                         </strong>
                     </div>
                     <div className="summary-row">
                         <span>Giảm giá:</span>
                         <strong>
-                            {formatMoney(invoice.discount)}đ
+                            {formatMoney(invoiceData.discount_amount)}đ
                         </strong>
                     </div>
                     <div className="summary-row summary-total">
                         <span>TỔNG TIỀN:</span>
                         <strong>
-                            {formatMoney(invoice.finalTotal)}đ
+                            {formatMoney(invoiceData.final_amount)}đ
                         </strong>
                     </div>
                     <div className="summary-row">
                         <span>Đã thanh toán:</span>
                         <strong>
-                            {formatMoney(invoice.paid)}đ
+                            {formatMoney(invoiceData.paid_amount)}đ
                         </strong>
                     </div>
                     <div className="summary-row">
-                        <span>Tiền mặt:</span>
+                        <span>Phương thức:</span>
                         <strong>
-                            {formatMoney(invoice.cash)}đ
+                            {getPaymentMethod(paymentData.method)}
                         </strong>
                     </div>
                     <div className="summary-row">
-                        <span>Khách trả lại:</span>
+                        <span>Còn nợ:</span>
                         <strong>
-                            {formatMoney(invoice.change)}đ
+                            {formatMoney(invoiceData.debt_amount)}đ
                         </strong>
                     </div>
-
                 </div>
-
                 <div className="bill-line" />
-
-                {/* FOOTER */}
                 <div className="bill-footer">
-                    <div className="bill-thanks">
-                        Cảm ơn quý khách!
-                    </div>
-
-                    <div>
-                        Hẹn gặp lại!
-                    </div>
+                    <div className="bill-thanks">Cảm ơn quý khách!</div>
+                    <div>Hẹn gặp lại!</div>
                 </div>
-
             </div>
         </div>
     );

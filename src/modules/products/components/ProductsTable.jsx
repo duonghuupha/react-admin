@@ -30,7 +30,7 @@ function ProductsTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                     <td className="text-center">{item.category_name}</td>
                     <td className="text-right">{item.import_price.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.sell_price.toLocaleString('vi-VN')}</td>
-                    <td className="text-center">{item.stock >= 0 ? item.stock : ''}</td>
+                    <td className="text-center">{item.stock >= 0 ? item.stock : <span style={{ color: 'red' }}>Hết hàng</span>}</td>
                     <td className="text-center">{item.is_vacxin ? "Có" : "Không"}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>

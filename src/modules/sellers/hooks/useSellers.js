@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { getSellersApi, createSellersApi, getSellerItmeApi, getPaymentApi, getSellerInfoApi } from "../services/sellers.service";
+import { getSellersApi, createSellersApi, getSellerItmeApi, getPaymentApi, getSellerInfoApi, deleteSellersApi } from "../services/sellers.service";
 
 export default function useSellers(){
     const [sellers, setSellers] = useState([]);
@@ -104,6 +104,7 @@ export default function useSellers(){
         fetchSellerItems,
         fetchSellerPayment,
         fetchSellerInfo,
-        sellerInfo
+        sellerInfo,
+        deleteSellersApi
     };
 }
