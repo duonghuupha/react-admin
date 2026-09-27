@@ -3,7 +3,7 @@ import FormFiled from "../../../common/FormField";
 
 function ProductsForm({data, comboUnits, comboCategories, onChange}){
     const defaultForm = {
-        code: '', name: '', unit_id: 0, category_id: 0, import_price: 0, sell_price: 0, is_vacxin: 0
+        code: '', name: '', unit_id: 0, category_id: 0, import_price: 0, sell_price: 0, is_vacxin: 0, uoms: []
     };
     const [form, setForm] = useState(defaultForm);
 
@@ -14,7 +14,10 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
 
     useEffect(() => {
         const initForm = data
-            ? data
+            ? {
+                ...data,
+                uoms: Array.isArray(data.uoms) ? data.uoms : []
+            }
             : {...defaultForm, code: generateCode()};
         setForm(initForm);
         onChange?.(initForm);
@@ -22,6 +25,39 @@ function ProductsForm({data, comboUnits, comboCategories, onChange}){
 
     const handleChange = (name, value) => {
         const newForm = {...form, [name] : value};
+        setForm(newForm);
+        onChange?.(newForm);
+    };
+
+    const getAvilableUnits = (currentIndex = -1) => {
+        const usedUnitIds = form.uoms
+            .filter((_, index) => index !== currentIndex)
+            .map(item => Number(item.unit_id));
+        return (comboUnits || []).filter(option => {
+            const unitId = Number(option.value);
+            return unitId !== Number(form.unit_id) && !usedUnitIds.includes(unitId);
+        });
+    }
+
+    const adduom = () => {
+        const availableUnits = getAvilableUnits();
+        if(availableUnits.length === 0) return;
+        const newUom = {
+            unit_id: availableUnits[0].value,
+            conversion_factor: 1,
+            sell_price: 0
+        };
+
+        const newForm = {...form, uoms: [...form.uoms, newUom]};
+        setForm(newForm);
+        onChange?.(newForm);
+    };
+
+    const updateUom = (index, name, value) => {
+        const newUoms = form.uoms.map((item, i) => 
+            i === index ? {...item, [name]: value} : item
+        );
+        const newForm = {...form, uoms: newUoms};
         setForm(newForm);
         onChange?.(newForm);
     };
