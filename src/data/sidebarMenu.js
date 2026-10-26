@@ -99,19 +99,19 @@ const sidebarMenu = [
         permission: "report",
         children: [
             {
-                key: "cate-product",
+                key: "report-seller",
                 title: "Bán hàng",
                 path: "/report-seller",
                 permission: "report.seller"
             },
             {
-                key: "cate-product",
+                key: "report-revenue",
                 title: "Thu",
                 path: "/report-revenue",
                 permission: "report.revenue"
             },
             {
-                key: "cate-product",
+                key: "report-expenditure",
                 title: "Chi",
                 path: "/report-expenditure",
                 permission: "report.expenditure"
