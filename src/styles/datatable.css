@@ -4,16 +4,23 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 0;
 }
 
-/* TABLE CHUNG */
+/* Header và body dùng cùng định nghĩa cột; header được bù đúng phần scrollbar. */
+.data-table-header {
+    flex: 0 0 auto;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #ccc;
+}
+
 .data-table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
 }
 
-/* HEADER */
 .header-table th {
     background: #ccc;
     font-weight: 600;
@@ -23,10 +30,11 @@
     text-align: left;
 }
 
-/* BODY */
 .data-table-body {
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: auto;
 }
 
 .body-table td {
@@ -36,10 +44,10 @@
     word-break: break-word;
 }
 
-/* BORDER CELL (PC) */
 .body-table td,
 .header-table th {
     border-right: 1px solid #ccc;
+    box-sizing: border-box;
 }
 
 .body-table td:last-child,
@@ -47,7 +55,6 @@
     border-right: none;
 }
 
-/* STATES */
 .table-loading,
 .table-empty {
     text-align: center;
@@ -55,7 +62,6 @@
     color: #64748b;
 }
 
-/* PAGINATION */
 .data-table-pagination {
     padding: 10px 12px;
     border-top: 1px solid #e5e7eb;
