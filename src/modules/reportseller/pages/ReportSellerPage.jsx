@@ -9,7 +9,7 @@ import ReportSellerTable from  "../components/ReportSellerTable";
 //import SellersMobileList from "../components/SellersMobileList";
 
 function ReportSellerPage(){
-    const {sellers, loading, page, pageSize, total, setPage, setPageSize, setKeyword} = useReportSeller();
+    const {reportsellers, loading, page, pageSize, total, setPage, setPageSize, setKeyword} = useReportSeller();
 
     // detect Mobile
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -22,6 +22,9 @@ function ReportSellerPage(){
         return () => window.removeEventListener("resize", handleSize);
     }, []);
     
+
+    console.log(reportsellers);
+
     return (
         <div className="module-page">
             <div className="row">
@@ -31,7 +34,7 @@ function ReportSellerPage(){
                 <div className="col-12 col-md-9">
                     <div className="module-table desktop-only">
                         <ReportSellerTable
-                            data={sellers}
+                            data={reportsellers}
                             loading={loading}
                             page={page}
                             pageSize={pageSize}
