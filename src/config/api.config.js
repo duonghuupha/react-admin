@@ -1,5 +1,5 @@
 const API_CONFIG = {
-    BASE_URL: "http://10.145.196.30/framework",
+    BASE_URL: "http://172.17.220.179/framework",
     //BASE_URL: "http://192.168.1.172/framework",
 };
 

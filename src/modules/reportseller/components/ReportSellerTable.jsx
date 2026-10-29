@@ -9,12 +9,11 @@ const formatMoney = (value) => {
 function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange }) {
     const columns = [
         { key: "_index", title: "#", width: "5%" },
-        { key: "code", title: "Mã hóa đơn", width: "15%" },
-        { key: "created_at", title: "Thời gian", width: "12%" },
-        { key: "customer_name", title: "Khách hàng", width: "20%" },
-        { key: "total_amount", title: "Tổng tiền hàng", width: "16%" },
-        { key: "discount_amount", title: "Giảm giá", width: "12%" },
-        { key: "final_amount", title: "Tổng tiền sau giảm", width: "20%" },
+        { key: "report_date", title: "Ngày bán", width: "15%" },
+        { key: "invoice_count", title: "Số hóa đơn", width: "12%" },
+        { key: "total_amount", title: "Tổng tiền hàng", width: "20%" },
+        { key: "discount_amount", title: "Tổng giảm giá", width: "16%" },
+        { key: "final_amount", title: "Doanh thu sau giảm", width: "20%" },
     ];
 
     return (
@@ -25,9 +24,8 @@ function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageCh
             renderRow={(item, index) => (
                 <>
                     <td className="text-center">{(page - 1) * pageSize + index + 1}</td>
-                    <td className="text-center">{item.code ?? "—"}</td>
-                    <td className="text-center">{item.created_at ?? "—"}</td>
-                    <td>{item.customer_name ?? "—"}</td>
+                    <td className="text-center">{item.report_date ?? "—"}</td>
+                    <td className="text-center">{item.invoice_count ?? "—"}</td>
                     <td className="text-right">{formatMoney(item.total_amount)}</td>
                     <td className="text-right">{formatMoney(item.discount_amount)}</td>
                     <td className="text-right">{formatMoney(item.final_amount)}</td>
