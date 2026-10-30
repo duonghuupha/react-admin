@@ -5,7 +5,7 @@ import {highlight} from "../../../utils/sellers/highlight";
 function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, onDelete, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã hóa đơn", width: "8%"},
+        {key: "code", title: "Mã hóa đơn", width: "12%"},
         {key: "created_at", title: "Thời gian", width: "10%"},
         {key: "customer_name", title: "Khách hàng", width: "20%"},
         {key: "total_amount", title: "Tổng tiền hàng", width: "10%"},
