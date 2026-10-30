@@ -5,13 +5,13 @@ import {highlight} from "../../../utils/sellers/highlight";
 function SellersTable({data, loading, page, pageSize, total, keyword, onDetail, onDelete, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
-        {key: "code", title: "Mã hóa đơn", width: "15%"},
+        {key: "code", title: "Mã hóa đơn", width: "18%"},
         {key: "created_at", title: "Thời gian", width: "10%"},
         {key: "customer_name", title: "Khách hàng", width: "20%"},
         {key: "total_amount", title: "Tổng tiền hàng", width: "10%"},
         {key: "discount_amount", title: "Giảm giá", width: "10%"},
         {key: "final_amount", title: "Tổng tiền sau giảm", width: "10%"},
-        {key: "action", title: "Thao tác", width: "10%"}
+        {key: "action", title: "Thao tác", width: "15%"}
     ];
 
     const handlePrintBill = (id) => {
