@@ -94,6 +94,11 @@ function SellersHeader({products, onAddProduct, onSearch}){
         setShowDropDown(false);
         inputRef.current.focus();
     }
+
+    const formatMoney = (value) => {
+        const amount = Number(value);
+        return Number.isFinite(amount) ? amount.toLocaleString("vi-VN") : "0";
+    };
     
     return (
         <div className="imports-search mb-2" ref={wrapperRef}>
@@ -132,10 +137,10 @@ function SellersHeader({products, onAddProduct, onSearch}){
                                     </div>
                                     <div className="text-end small">
                                         <div>
-                                            Tồn kho: <b>{item.stock || 0}</b>
+                                            Tồn kho: <b>{formatMoney(item.stock || 0)}</b>
                                         </div>
                                         <div className="text-primary">
-                                            {Number(item.sell_price || 0).toLocaleString("vi-VN")}
+                                            {formatMoney(item.sell_price || 0)}
                                         </div>
                                     </div>
                                 </div>
