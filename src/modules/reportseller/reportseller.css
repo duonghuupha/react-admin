@@ -547,3 +547,16 @@ td {
     font-size: 13px;
     color: #666;
 }
+
+.report-seller-clickable-row {
+    cursor: pointer;
+}
+
+.report-seller-clickable-row:hover {
+    background-color: #f1f6ff;
+}
+
+.report-seller-date-link {
+    color: #0d6efd;
+    font-weight: 500;
+}

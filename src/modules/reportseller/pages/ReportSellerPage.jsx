@@ -6,6 +6,7 @@ import useReportSeller from "../hooks/usereportseller";
 
 import ReportSellerFilter from "../components/ReportSellerFilter";
 import ReportSellerTable from  "../components/ReportSellerTable";
+import ReportSellerDetailDialog from "../components/ReportSellerDetailDialog";
 //import SellersMobileList from "../components/SellersMobileList";
 
 function ReportSellerPage(){
@@ -13,6 +14,8 @@ function ReportSellerPage(){
 
     // detect Mobile
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+    const [modelOpen, setModelOpen] = useState(false);
+    const [selectedSeller, setSelectedSeller] = useState({});
 
     useEffect(() => {
         const handleSize = () => {
@@ -20,7 +23,13 @@ function ReportSellerPage(){
         };
         window.addEventListener("resize", handleSize);
         return () => window.removeEventListener("resize", handleSize);
-    }, []);
+    }, []);  
+
+    const handleDetail = (item) => {
+        console.log("Detail item", item);
+        setSelectedSeller(item);
+        setModelOpen(true);
+    }   
 
     return (
         <div className="module-page">
@@ -38,6 +47,7 @@ function ReportSellerPage(){
                             total={total}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
+                            onViewDetail={handleDetail}
                         />  
                     </div>
                     {/**
@@ -57,6 +67,11 @@ function ReportSellerPage(){
                     */}
                 </div>
             </div>
+            <ReportSellerDetailDialog
+                open={modelOpen}
+                onClose={() => setModelOpen(false)}
+                header={selectedSeller}
+            />
         </div>
     );
 }

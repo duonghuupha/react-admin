@@ -1,5 +1,5 @@
-import {useEffect, useState} from "react";
-import {getReportSellerApi} from "../services/reportseller.service";
+import {useEffect, useState, useCallback} from "react";
+import {getReportSellerApi, getReportSellerDetailApi} from "../services/reportseller.service";
 
 export default function useReportSeller(){
     const [reportSellers, setReportSellers] = useState([]);
@@ -15,6 +15,14 @@ export default function useReportSeller(){
 
     //reload trigger
     const [reloadKey, setReloadKey] = useState(0);
+
+    // Chi tiết hóa đơn theo ngày
+    const [reportSellerDetail, setReportSellerDetail] = useState([]);
+    const [detailLoading, setDetailLoading] = useState(false);
+    const [detailPage, setDetailPage] = useState(1);
+    const [detailPageSize, setDetailPageSize] = useState(20);
+    const [detailTotal, setDetailTotal] = useState(0);
+    const [selectedReportDate, setSelectedReportDate] = useState(null);
 
     //Fetch report sellers
     const fetchReportSellers = async () => {
@@ -40,9 +48,51 @@ export default function useReportSeller(){
         }
     };
 
+    const fetchReportSellerDetail = useCallback(async (
+        date,
+        currentPage = 1,
+        currentPageSize = 20
+    ) => {
+        if (!date) return;
+
+        try {
+            setDetailLoading(true);
+
+            const res = await getReportSellerDetailApi({
+                date,
+                page: currentPage,
+                limit: currentPageSize,
+            });
+
+            setReportSellerDetail(res.data?.rows || []);
+            setDetailTotal(res.data?.pagination?.total || 0);
+        } catch (error) {
+            console.error("fetchReportSellerDetail error:", error);
+            setReportSellerDetail([]);
+            setDetailTotal(0);
+        } finally {
+            setDetailLoading(false);
+        }
+    }, []);
+
     useEffect(() => {
         fetchReportSellers();
     }, [page, pageSize, keyword, reloadKey]);
+
+    useEffect(() => {
+        if (!selectedReportDate?.report_date) return;
+
+        fetchReportSellerDetail(
+            selectedReportDate.report_date,
+            detailPage,
+            detailPageSize
+        );
+    }, [
+        selectedReportDate,
+        detailPage,
+        detailPageSize,
+        fetchReportSellerDetail,
+    ]);
 
     return {
         reportSellers,
@@ -55,6 +105,13 @@ export default function useReportSeller(){
         keyword,
         setKeyword,
         reloadKey,
-        setReloadKey
+        setReloadKey,
+        reportSellerDetail,
+        detailLoading,
+        detailPage,
+        detailPageSize,
+        detailTotal,
+        selectedReportDate,
+        setSelectedReportDate,
     };
 }

@@ -6,7 +6,15 @@ const formatMoney = (value) => {
     return Number.isFinite(amount) ? amount.toLocaleString("vi-VN") : "0";
 };
 
-function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange }) {
+const formatDate = (value) => {
+    if (!value) return "—";
+    const parts = String(value).slice(0, 10).split("-");
+    return parts.length === 3
+        ? `${parts[2]}-${parts[1]}-${parts[0]}`
+        : value;
+};
+
+function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange, onViewDetail }) {
     const columns = [
         { key: "_index", title: "#", width: "5%" },
         { key: "report_date", title: "Ngày bán", width: "15%" },
@@ -24,7 +32,12 @@ function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageCh
             renderRow={(item, index) => (
                 <>
                     <td className="text-center">{(page - 1) * pageSize + index + 1}</td>
-                    <td className="text-center">{item.report_date ?? "—"}</td>
+                    <td className="text-center">
+                        <span className="customer-code-link" onClick={() => onViewDetail(item)}>
+                            {formatDate(item.report_date)}
+                        </span>
+                        
+                    </td>
                     <td className="text-center">{item.invoice_count ?? "—"}</td>
                     <td className="text-right">{formatMoney(item.total_amount)}</td>
                     <td className="text-right">{formatMoney(item.discount_amount)}</td>
