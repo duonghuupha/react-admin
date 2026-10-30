@@ -3,6 +3,11 @@ import JsBarcode from "jsbarcode";
 
 function ProductLabel({product, config}) {
 
+    const formatMoney = (value) => {
+        const amount = Number(value);
+        return Number.isFinite(amount) ? amount.toLocaleString("vi-VN") : "0";
+    };
+
     const barcodeRef = useRef(null);
     useEffect(() => {
         if (!barcodeRef.current || !product?.product_code) {
@@ -35,7 +40,7 @@ function ProductLabel({product, config}) {
             <div className="product-label-barcode">
                 <svg ref={barcodeRef}/>
             </div>
-            <div className="product-label-price">{product.product_price.toLocaleString('vi-VN')}đ</div>
+            <div className="product-label-price">{formatMoney(product.product_price)}đ</div>
         </div>
 
     );
