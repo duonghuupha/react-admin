@@ -27,7 +27,7 @@ export const getSellersApi = async (params) => {
  */
 export const createSellersApi = async (data) => {
     try{
-        const res = await axios.post("/selleimportrs", data);
+        const res = await axios.post("/sellers", data);
 
         if(res.data.status !== "success") {
             throw new Error(res.data.message || "Không thể tạo mới hóa đơn");
