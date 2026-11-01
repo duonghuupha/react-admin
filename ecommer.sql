@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Sep 27, 2026 at 09:30 PM
--- Server version: 8.4.11-0ubuntu0.26.04.1
--- PHP Version: 8.1.34
+-- Host: 127.0.0.1
+-- Generation Time: Nov 01, 2026 at 01:52 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.1.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,15 +28,15 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `customers` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `phone` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `address` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci,
-  `debt_total` double DEFAULT '0',
-  `points` int DEFAULT '0',
-  `is_default` tinyint DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `code` varchar(50) DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `phone` varchar(50) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `debt_total` double DEFAULT 0,
+  `points` int(11) DEFAULT 0,
+  `is_default` tinyint(4) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `customers`
@@ -1230,7 +1230,10 @@ INSERT INTO `customers` (`id`, `code`, `name`, `phone`, `address`, `debt_total`,
 (1205, 'KH-108906', 'Em Phong_Gấu_Fox sóc', '0904282386', '', 0, 0, 0),
 (1206, 'KH-627118', 'Anh Trung_poodle_Milo', '0975222497', 'Khoan tế', 0, 0, 0),
 (1207, 'KH-73574', 'Em Kinh Thanh_Chó lai_Mít', '0877628875', 'Khoan tế', 0, 0, 0),
-(1208, 'KH-810394', 'Em Hạnh_Pug _Sam', '0386420065', 'Chợ Bún', 0, 0, 0);
+(1208, 'KH-810394', 'Em Hạnh_Pug _Sam', '0386420065', 'Chợ Bún', 0, 0, 0),
+(1210, 'KH-988926', 'Em Dương_Mèo lai_Hổ', '0901241981', '', 0, 0, 0),
+(1211, 'KH-180110', 'Đào Minh Tùng', '0834568896', '', 0, 0, 0),
+(1212, 'KH-189471', 'Chị Phạm Hoài Linh_mèo lai_Mây', '0856591529', 'Khoan Tế_Bát Tràng', 0, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -1239,10 +1242,10 @@ INSERT INTO `customers` (`id`, `code`, `name`, `phone`, `address`, `debt_total`,
 --
 
 CREATE TABLE `dm_categories` (
-  `id` int NOT NULL,
-  `parent_id` int DEFAULT '0',
-  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `parent_id` int(11) DEFAULT 0,
+  `name` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `dm_categories`
@@ -1285,12 +1288,12 @@ INSERT INTO `dm_categories` (`id`, `parent_id`, `name`) VALUES
 --
 
 CREATE TABLE `dm_suppliers` (
-  `id` int NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `phone` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `address` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci,
-  `debt_total` double DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `phone` varchar(50) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `debt_total` double DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `dm_suppliers`
@@ -1310,9 +1313,9 @@ INSERT INTO `dm_suppliers` (`id`, `name`, `phone`, `address`, `debt_total`) VALU
 --
 
 CREATE TABLE `dm_units` (
-  `id` int NOT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `name` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `dm_units`
@@ -1345,18 +1348,18 @@ INSERT INTO `dm_units` (`id`, `name`) VALUES
 --
 
 CREATE TABLE `expenses` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT 'Mã phiếu chi',
-  `types` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL COMMENT 'Loại phiếu thu',
-  `supplier_id` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Mã phiếu chi',
+  `types` varchar(20) DEFAULT NULL COMMENT 'Loại phiếu thu',
+  `supplier_id` int(11) DEFAULT NULL,
   `cash_amount` double NOT NULL COMMENT 'Chi tiền mặt',
   `bank_amount` double NOT NULL COMMENT 'Chi chuyển khoản',
   `total_amount` double NOT NULL COMMENT 'Tổng chi',
   `date_expense` date NOT NULL COMMENT 'Ngày chi',
-  `note` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci,
-  `status` tinyint NOT NULL DEFAULT '1',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `note` text DEFAULT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `expenses`
@@ -1372,11 +1375,11 @@ INSERT INTO `expenses` (`id`, `code`, `types`, `supplier_id`, `cash_amount`, `ba
 --
 
 CREATE TABLE `expense_cancel` (
-  `id` int NOT NULL,
-  `expense_id` int NOT NULL,
-  `cancel_by` int NOT NULL,
-  `cancel_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `id` int(11) NOT NULL,
+  `expense_id` int(11) NOT NULL,
+  `cancel_by` int(11) NOT NULL,
+  `cancel_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `reason` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1393,16 +1396,16 @@ INSERT INTO `expense_cancel` (`id`, `expense_id`, `cancel_by`, `cancel_at`, `rea
 --
 
 CREATE TABLE `imports` (
-  `id` int NOT NULL,
-  `code` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `supplier_id` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `code` varchar(255) DEFAULT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
   `total_amount` double DEFAULT NULL,
   `paid_amount` double DEFAULT NULL,
   `debt_amount` double DEFAULT NULL,
-  `status` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `note` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `status` varchar(20) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `note` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `imports`
@@ -2032,7 +2035,11 @@ INSERT INTO `imports` (`id`, `code`, `supplier_id`, `total_amount`, `paid_amount
 (629, 'PN-461844', 5, 700000, NULL, NULL, 'completed', '2025-10-30 00:00:00', ''),
 (634, 'PN-20260315-S8O2', 1, 130000, NULL, NULL, 'completed', '2026-03-14 00:00:00', ''),
 (637, 'PN-20260426-7PH7', 1, 28000, 0, 28000, 'debt', '2026-04-26 18:58:30', ''),
-(638, 'PN-20260427-RIE1', 1, 61900, 0, 61900, 'debt', '2026-04-27 05:53:16', '');
+(638, 'PN-20260427-RIE1', 1, 61900, 0, 61900, 'debt', '2026-04-27 05:53:16', ''),
+(639, 'PN-20261031-D9O4', 5, 408000, 0, 408000, 'debt', '2026-10-31 12:55:44', ''),
+(640, 'PN-20261031-OV9U', 5, 1240000, 0, 1240000, 'debt', '2026-10-31 12:58:02', ''),
+(641, 'PN-20261031-6ABM', 1, 93000, 0, 93000, 'debt', '2026-10-31 13:15:15', ''),
+(642, 'PN-20261031-9YGR', 5, 720000, 0, 720000, 'debt', '2026-10-31 13:20:12', '');
 
 -- --------------------------------------------------------
 
@@ -2041,13 +2048,13 @@ INSERT INTO `imports` (`id`, `code`, `supplier_id`, `total_amount`, `paid_amount
 --
 
 CREATE TABLE `import_items` (
-  `id` int NOT NULL,
-  `import_id` int DEFAULT NULL,
-  `product_id` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `import_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
   `qty` double DEFAULT NULL,
   `price` double DEFAULT NULL,
   `total` double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `import_items`
@@ -3676,7 +3683,12 @@ INSERT INTO `import_items` (`id`, `import_id`, `product_id`, `qty`, `price`, `to
 (1619, 636, 8, 1, 28000, 28000),
 (1620, 637, 8, 1, 28000, 28000),
 (1621, 638, 8, 1, 28000, 28000),
-(1622, 638, 9, 1, 33900, 33900);
+(1622, 638, 9, 1, 33900, 33900),
+(1623, 639, 353, 6, 68000, 408000),
+(1624, 640, 863, 4, 310000, 1240000),
+(1625, 641, 12, 1, 25000, 25000),
+(1626, 641, 10, 1, 68000, 68000),
+(1627, 642, 867, 12, 60000, 720000);
 
 -- --------------------------------------------------------
 
@@ -3685,11 +3697,11 @@ INSERT INTO `import_items` (`id`, `import_id`, `product_id`, `qty`, `price`, `to
 --
 
 CREATE TABLE `internal_transfers` (
-  `id` int NOT NULL,
-  `code` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `note` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `code` varchar(255) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `note` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3698,13 +3710,13 @@ CREATE TABLE `internal_transfers` (
 --
 
 CREATE TABLE `internal_transfer_items` (
-  `id` int NOT NULL,
-  `transfer_id` int DEFAULT NULL,
-  `product_from_id` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `transfer_id` int(11) DEFAULT NULL,
+  `product_from_id` int(11) DEFAULT NULL,
   `qty_from` double DEFAULT NULL,
-  `product_to_id` int DEFAULT NULL,
+  `product_to_id` int(11) DEFAULT NULL,
   `qty_to` double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3713,18 +3725,18 @@ CREATE TABLE `internal_transfer_items` (
 --
 
 CREATE TABLE `medical_invoices` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu dịch vụ',
-  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám / bệnh án',
-  `customer_id` int NOT NULL COMMENT 'Khách hàng',
-  `pet_id` int NOT NULL COMMENT 'Thú cưng',
-  `subtotal` double NOT NULL DEFAULT '0' COMMENT 'Tổng tiền trước giảm giá',
-  `discount` double NOT NULL DEFAULT '0' COMMENT 'Giảm giá tổng phiếu',
-  `total_amount` double NOT NULL DEFAULT '0' COMMENT 'Tổng tiền phải thanh toán',
-  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: hủy',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Mã phiếu dịch vụ',
+  `medical_record_id` int(11) NOT NULL COMMENT 'Phiếu khám / bệnh án',
+  `customer_id` int(11) NOT NULL COMMENT 'Khách hàng',
+  `pet_id` int(11) NOT NULL COMMENT 'Thú cưng',
+  `subtotal` double NOT NULL DEFAULT 0 COMMENT 'Tổng tiền trước giảm giá',
+  `discount` double NOT NULL DEFAULT 0 COMMENT 'Giảm giá tổng phiếu',
+  `total_amount` double NOT NULL DEFAULT 0 COMMENT 'Tổng tiền phải thanh toán',
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1: đang sử dụng, 0: hủy',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3734,19 +3746,19 @@ CREATE TABLE `medical_invoices` (
 --
 
 CREATE TABLE `medical_invoice_items` (
-  `id` int NOT NULL,
-  `medical_invoice_id` int NOT NULL COMMENT 'Phiếu dịch vụ',
-  `service_id` int DEFAULT NULL COMMENT 'ID dịch vụ',
-  `service_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm lập phiếu',
-  `service_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ tại thời điểm lập phiếu',
-  `quantity` double NOT NULL DEFAULT '1' COMMENT 'Số lượng',
-  `unit` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Đơn vị tính',
-  `unit_price` double NOT NULL DEFAULT '0' COMMENT 'Đơn giá',
-  `discount` double NOT NULL DEFAULT '0' COMMENT 'Nếu <=100 là %, nếu >100 là số tiền',
-  `total_amount` double NOT NULL DEFAULT '0' COMMENT 'Thành tiền',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id` int(11) NOT NULL,
+  `medical_invoice_id` int(11) NOT NULL COMMENT 'Phiếu dịch vụ',
+  `service_id` int(11) DEFAULT NULL COMMENT 'ID dịch vụ',
+  `service_code` varchar(50) DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm lập phiếu',
+  `service_name` varchar(255) NOT NULL COMMENT 'Tên dịch vụ tại thời điểm lập phiếu',
+  `quantity` double NOT NULL DEFAULT 1 COMMENT 'Số lượng',
+  `unit` varchar(30) DEFAULT NULL COMMENT 'Đơn vị tính',
+  `unit_price` double NOT NULL DEFAULT 0 COMMENT 'Đơn giá',
+  `discount` double NOT NULL DEFAULT 0 COMMENT 'Nếu <=100 là %, nếu >100 là số tiền',
+  `total_amount` double NOT NULL DEFAULT 0 COMMENT 'Thành tiền',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3756,19 +3768,19 @@ CREATE TABLE `medical_invoice_items` (
 --
 
 CREATE TABLE `medical_procedures` (
-  `id` int NOT NULL,
-  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám',
-  `service_id` int DEFAULT NULL COMMENT 'Dịch vụ được chỉ định',
-  `service_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm chỉ định',
-  `service_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ tại thời điểm chỉ định',
-  `status` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending' COMMENT 'pending: chờ thực hiện, completed: hoàn thành, cancelled: hủy',
-  `result` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Kết quả thực hiện',
-  `conclusion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Kết luận',
-  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ/người thực hiện',
+  `id` int(11) NOT NULL,
+  `medical_record_id` int(11) NOT NULL COMMENT 'Phiếu khám',
+  `service_id` int(11) DEFAULT NULL COMMENT 'Dịch vụ được chỉ định',
+  `service_code` varchar(50) DEFAULT NULL COMMENT 'Mã dịch vụ tại thời điểm chỉ định',
+  `service_name` varchar(255) NOT NULL COMMENT 'Tên dịch vụ tại thời điểm chỉ định',
+  `status` varchar(30) NOT NULL DEFAULT 'pending' COMMENT 'pending: chờ thực hiện, completed: hoàn thành, cancelled: hủy',
+  `result` text DEFAULT NULL COMMENT 'Kết quả thực hiện',
+  `conclusion` text DEFAULT NULL COMMENT 'Kết luận',
+  `doctor_id` int(11) DEFAULT NULL COMMENT 'Bác sĩ/người thực hiện',
   `procedure_date` datetime DEFAULT NULL COMMENT 'Thời gian thực hiện',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3778,16 +3790,16 @@ CREATE TABLE `medical_procedures` (
 --
 
 CREATE TABLE `medical_procedure_files` (
-  `id` int NOT NULL,
-  `procedure_id` int NOT NULL COMMENT 'Thủ thuật',
-  `file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên file',
-  `file_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Đường dẫn file',
-  `file_type` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'image, pdf, video, document, ...',
-  `mime_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'MIME type',
-  `file_size` bigint DEFAULT NULL COMMENT 'Dung lượng file',
-  `sort_order` int NOT NULL DEFAULT '0',
-  `note` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
+  `id` int(11) NOT NULL,
+  `procedure_id` int(11) NOT NULL COMMENT 'Thủ thuật',
+  `file_name` varchar(255) NOT NULL COMMENT 'Tên file',
+  `file_path` varchar(500) NOT NULL COMMENT 'Đường dẫn file',
+  `file_type` varchar(30) DEFAULT NULL COMMENT 'image, pdf, video, document, ...',
+  `mime_type` varchar(100) DEFAULT NULL COMMENT 'MIME type',
+  `file_size` bigint(20) DEFAULT NULL COMMENT 'Dung lượng file',
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `note` varchar(255) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3797,14 +3809,14 @@ CREATE TABLE `medical_procedure_files` (
 --
 
 CREATE TABLE `medical_progress` (
-  `id` int NOT NULL,
-  `medical_record_id` int NOT NULL COMMENT 'Phiếu khám / bệnh án',
-  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ/người cập nhật',
+  `id` int(11) NOT NULL,
+  `medical_record_id` int(11) NOT NULL COMMENT 'Phiếu khám / bệnh án',
+  `doctor_id` int(11) DEFAULT NULL COMMENT 'Bác sĩ/người cập nhật',
   `progress_date` datetime NOT NULL COMMENT 'Thời gian ghi nhận',
-  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Diễn biến điều trị',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `content` text NOT NULL COMMENT 'Diễn biến điều trị',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3814,26 +3826,26 @@ CREATE TABLE `medical_progress` (
 --
 
 CREATE TABLE `medical_records` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã phiếu khám',
-  `customer_id` int NOT NULL COMMENT 'Khách hàng',
-  `pet_id` int NOT NULL COMMENT 'Thú cưng',
-  `doctor_id` int DEFAULT NULL COMMENT 'Bác sĩ phụ trách',
+  `id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Mã phiếu khám',
+  `customer_id` int(11) NOT NULL COMMENT 'Khách hàng',
+  `pet_id` int(11) NOT NULL COMMENT 'Thú cưng',
+  `doctor_id` int(11) DEFAULT NULL COMMENT 'Bác sĩ phụ trách',
   `visit_date` datetime NOT NULL COMMENT 'Ngày giờ khám',
   `weight` double DEFAULT NULL COMMENT 'Cân nặng kg',
   `temperature` double DEFAULT NULL COMMENT 'Nhiệt độ',
-  `vaccination_status` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa rõ/chưa đủ, 1: đã tiêm phòng',
-  `deworming_status` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa rõ/chưa tẩy, 1: đã tẩy giun',
-  `history` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Tiền sử: thức ăn, bệnh cũ, tiêm phòng, tẩy giun...',
-  `symptoms` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Triệu chứng',
-  `clinical_exam` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Thông tin khám lâm sàng',
-  `diagnosis` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Chẩn đoán',
-  `treatment_plan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Phác đồ điều trị',
-  `treatment_type` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'outpatient' COMMENT 'outpatient: ngoại trú, inpatient: nội trú, no_treatment: không điều trị',
-  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang điều trị, 2: hoàn thành, 0: hủy',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `vaccination_status` tinyint(4) NOT NULL DEFAULT 0 COMMENT '0: chưa rõ/chưa đủ, 1: đã tiêm phòng',
+  `deworming_status` tinyint(4) NOT NULL DEFAULT 0 COMMENT '0: chưa rõ/chưa tẩy, 1: đã tẩy giun',
+  `history` text DEFAULT NULL COMMENT 'Tiền sử: thức ăn, bệnh cũ, tiêm phòng, tẩy giun...',
+  `symptoms` text DEFAULT NULL COMMENT 'Triệu chứng',
+  `clinical_exam` text DEFAULT NULL COMMENT 'Thông tin khám lâm sàng',
+  `diagnosis` text DEFAULT NULL COMMENT 'Chẩn đoán',
+  `treatment_plan` text DEFAULT NULL COMMENT 'Phác đồ điều trị',
+  `treatment_type` varchar(30) NOT NULL DEFAULT 'outpatient' COMMENT 'outpatient: ngoại trú, inpatient: nội trú, no_treatment: không điều trị',
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1: đang điều trị, 2: hoàn thành, 0: hủy',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3843,18 +3855,18 @@ CREATE TABLE `medical_records` (
 --
 
 CREATE TABLE `pets` (
-  `id` int NOT NULL,
-  `customer_id` int NOT NULL COMMENT 'ID chủ thú cưng',
-  `name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên thú cưng',
-  `breed_id` int DEFAULT NULL COMMENT 'ID giống',
-  `gender` tinyint NOT NULL DEFAULT '0' COMMENT '0: chưa xác định, 1: đực, 2: cái',
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) NOT NULL COMMENT 'ID chủ thú cưng',
+  `name` varchar(150) NOT NULL COMMENT 'Tên thú cưng',
+  `breed_id` int(11) DEFAULT NULL COMMENT 'ID giống',
+  `gender` tinyint(4) NOT NULL DEFAULT 0 COMMENT '0: chưa xác định, 1: đực, 2: cái',
   `birthday` date DEFAULT NULL COMMENT 'Ngày sinh',
-  `color` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Màu lông',
-  `microchip` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'Mã microchip',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `color` varchar(100) DEFAULT NULL COMMENT 'Màu lông',
+  `microchip` varchar(100) DEFAULT NULL COMMENT 'Mã microchip',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3864,12 +3876,12 @@ CREATE TABLE `pets` (
 --
 
 CREATE TABLE `pet_breeds` (
-  `id` int NOT NULL,
-  `name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên giống thú cưng',
-  `species` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Loài: dog, cat, ...',
-  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id` int(11) NOT NULL,
+  `name` varchar(150) NOT NULL COMMENT 'Tên giống thú cưng',
+  `species` varchar(50) NOT NULL COMMENT 'Loài: dog, cat, ...',
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3886,27 +3898,27 @@ INSERT INTO `pet_breeds` (`id`, `name`, `species`, `status`, `created_at`, `upda
 --
 
 CREATE TABLE `products` (
-  `id` int NOT NULL,
-  `code` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
-  `unit_id` int DEFAULT NULL,
-  `category_id` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `code` varchar(255) DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `unit_id` int(11) DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
   `import_price` decimal(15,2) DEFAULT NULL,
   `sell_price` decimal(15,2) DEFAULT NULL,
-  `stock` decimal(18,4) NOT NULL DEFAULT '0.0000',
-  `is_active` tinyint DEFAULT '1'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `stock` decimal(18,4) NOT NULL DEFAULT 0.0000,
+  `is_active` tinyint(4) DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `products`
 --
 
 INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_price`, `sell_price`, `stock`, `is_active`) VALUES
-(8, '624156', 'Pate Snappy Tom 400g', 11, 2, 28000.00, 35000.00, 91.0000, 1),
-(9, '287897', 'Pate Whiskas lon', 11, 2, 33900.00, 45000.00, 49.0000, 1),
-(10, '415289', 'Catsrang lẻ', 9, 2, 68000.00, 95000.00, -98.0000, 1),
+(8, '624156', 'Pate Snappy Tom 400g', 11, 2, 28000.00, 35000.00, 92.0000, 1),
+(9, '287897', 'Pate Whiskas lon', 11, 2, 33900.00, 45000.00, 50.0000, 1),
+(10, '415289', 'Catsrang lẻ', 9, 2, 68000.00, 95000.00, -97.0000, 1),
 (11, '184404', 'CatsEye lẻ', 9, 2, 60000.00, 85000.00, 16.0000, 1),
-(12, '237047', 'Doby', 9, 1, 25000.00, 60000.00, 1.0000, 1),
+(12, '237047', 'Doby', 9, 1, 25000.00, 60000.00, 2.0000, 1),
 (13, '46110', 'Sữa tắm SOS', 12, 7, 65000.00, 100000.00, -95.0000, 1),
 (14, '556177', 'Sữa Predogen cho chó', 3, 1, 32000.00, 50000.00, -4.0000, 1),
 (15, '636363', 'Sữa Precaten cho mèo', 3, 1, 32000.00, 50000.00, 2.0000, 1),
@@ -3934,14 +3946,14 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (37, '360126', 'Dây dắt yếm 2 lớp 1.5cm', 1, 14, 24250.00, 50000.00, 16.0000, 1),
 (38, '624770', 'Sữa tắm Petgel Plus', 12, 7, 140000.00, 185000.00, 13.0000, 1),
 (39, '648867', 'Men tiêu hóa Hanlacvet', 8, 11, 1800.00, 10000.00, 0.0000, 1),
-(40, '518275', 'Sữa Bio Milk', 8, 30, 27500.00, 40000.00, -167.0000, 1),
+(40, '518275', 'Sữa Bio Milk', 8, 30, 27500.00, 40000.00, -168.0000, 1),
 (41, '745532', 'Sữa tắm Derma', 12, 7, 47000.00, 70000.00, 28.0000, 1),
 (42, '959962', 'Khăn tắm có hộp', 3, 14, 24250.00, 50000.00, 321.0000, 1),
 (43, '519165', 'Gel dinh dưỡng Nutrigel', 3, 30, 170000.00, 220000.00, -1.0000, 1),
 (44, '384826', 'Găng tay tắm', 2, 14, 6000.00, 15000.00, 325.0000, 1),
 (45, '210768', 'Găng tay chải lông chó mèo', 2, 14, 15000.00, 40000.00, 17.0000, 1),
 (46, '870034', 'Dưỡng lông Megaderm', 3, 1, 185000.00, 350000.00, 14.0000, 1),
-(47, '886538', 'Dưỡng lông Megaderm gói', 8, 1, 6429.00, 12500.00, -52.0000, 1),
+(47, '886538', 'Dưỡng lông Megaderm gói', 8, 1, 6429.00, 12500.00, -67.0000, 1),
 (48, '663328', 'Mitecyn 50ml', 3, 1, 70000.00, 150000.00, 35.0000, 1),
 (50, '856243', 'Funikur 50ml', 4, 11, 70000.00, 150000.00, 22.0000, 1),
 (51, '728164', 'Men Elac 10g', 8, 11, 3500.00, 10000.00, 51.0000, 1),
@@ -4007,7 +4019,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (159, '245002', 'Sữa tắm Armageddon', 4, 14, 150000.00, 200000.00, -3.0000, 1),
 (160, '577883', 'Men tiêu hóa Pharma', 8, 14, 1100.00, 5000.00, 900.0000, 1),
 (162, '585301', 'Cát Neko 5L', 9, 14, 50000.00, 65000.00, -104.0000, 1),
-(163, '730592', 'Cát Nhật 10L', 9, 14, 74000.00, 110000.00, -15.0000, 1),
+(163, '730592', 'Cát Nhật 10L', 9, 14, 74000.00, 110000.00, -16.0000, 1),
 (164, '87654', 'Pate snappy Tom gói 85g', 8, 2, 9500.00, 15000.00, -59.0000, 1),
 (165, '698074', 'Pate Ciao gói', 8, 2, 10000.00, 15000.00, -154.0000, 1),
 (166, '931721', 'Me-O Hải sản', 8, 2, 22550.00, 25000.00, -48.0000, 1),
@@ -4033,7 +4045,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (189, '971949', 'Trụ mèo cào', 1, 1, 105000.00, 189000.00, 2.0000, 1),
 (190, '171051', 'Vx 5 bệnh', 13, 26, 82000.00, 150000.00, -80.0000, 1),
 (191, '380059', 'VX 7 bệnh Pháp', 13, 26, 84000.00, 200000.00, 54.0000, 1),
-(192, '196733', 'VX Dại', 13, 26, 16000.00, 70000.00, 15.0000, 1),
+(192, '196733', 'VX Dại', 13, 26, 16000.00, 70000.00, 14.0000, 1),
 (193, '860760', 'VX Mèo Nobivac', 13, 26, 120000.00, 250000.00, -6.0000, 1),
 (194, '806410', 'VX 7 bệnh USA', 13, 26, 107000.00, 220000.00, 57.0000, 1),
 (195, '614568', 'VX Mèo Pháp', 13, 26, 135000.00, 250000.00, 0.0000, 1),
@@ -4042,17 +4054,17 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (198, '49397', 'Kháng sinh gói bio', 8, 26, 4500.00, 10000.00, 81.0000, 1),
 (199, '330013', 'Bio - gut tab', 6, 26, 12000.00, 25000.00, -345.0000, 1),
 (201, '56715', 'Spa trọn gói 0 - <3kg', 16, 24, 0.00, 250000.00, 999347.0000, 1),
-(202, '661258', 'Spa trọn gói 3 - <5kg', 16, 24, 0.00, 300000.00, 999247.0000, 1),
-(203, '539829', 'Spa trọn gói 5 - 10kg', 16, 24, 0.00, 350000.00, 999823.0000, 1),
+(202, '661258', 'Spa trọn gói 3 - <5kg', 16, 24, 0.00, 300000.00, 999246.0000, 1),
+(203, '539829', 'Spa trọn gói 5 - 10kg', 16, 24, 0.00, 350000.00, 999822.0000, 1),
 (204, '203488', 'Spa trọn gói 10 - 15 kg', 16, 24, 0.00, 500000.00, 999955.0000, 1),
 (205, '873103', 'Spa mèo trọn gói 3 - 5', 16, 24, 0.00, 300000.00, 999911.0000, 1),
 (206, '950508', 'Spa khác', 16, 24, 0.00, 50000.00, 999807.0000, 1),
 (207, '806570', 'Tắm mèo từ <3kg', 16, 25, 0.00, 120000.00, 999625.0000, 1),
 (208, '867362', 'Tắm mèo 3 - 5kg', 16, 25, 0.00, 150000.00, 999451.0000, 1),
-(209, '798407', 'Tắm chó 3 - 5 kg', 16, 25, 0.00, 150000.00, 999139.0000, 1),
+(209, '798407', 'Tắm chó 3 - 5 kg', 16, 25, 0.00, 150000.00, 999138.0000, 1),
 (210, '832962', 'Tắm chó 5 - 10kg', 16, 25, 0.00, 200000.00, 999665.0000, 1),
 (211, '614983', 'Nội trú điều trị < 3', 17, 33, 0.00, 250000.00, 998818.5000, 1),
-(212, '243467', 'Nội trú điều trị 3 - 5kg', 17, 33, 0.00, 300000.00, 999277.0000, 1),
+(212, '243467', 'Nội trú điều trị 3 - 5kg', 17, 33, 0.00, 300000.00, 999275.0000, 1),
 (213, '87464', 'Nội trú thường', 17, 33, 0.00, 100000.00, 998824.0000, 1),
 (214, '316975', 'Điều trị nội trú 5 - 10kg', 17, 33, 0.00, 300000.00, 999745.5000, 1),
 (215, '855807', 'Tiêm + truyền chó mèo < 5kg', 16, 34, 0.00, 120000.00, 999757.0000, 1),
@@ -4078,7 +4090,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (235, '37532', 'Test FPV', 16, 26, 40000.00, 150000.00, -13.0000, 1),
 (236, '988450', 'Test FIP', 16, 26, 73000.00, 250000.00, 0.0000, 1),
 (237, '535173', 'Siêu âm thai lần 1', 16, 26, 0.00, 200000.00, 999855.0000, 1),
-(238, '105255', 'Siêu âm thai lần 2', 16, 26, 0.00, 100000.00, 999959.0000, 1),
+(238, '105255', 'Siêu âm thai lần 2', 16, 26, 0.00, 100000.00, 999958.0000, 1),
 (239, '553448', 'Siêu âm ổ bụng', 16, 26, 0.00, 150000.00, 999709.0000, 1),
 (240, '518020', 'Xét nghiệm máu', 16, 26, 215000.00, 300000.00, 999931.0000, 1),
 (241, '199171', 'Xét nghiệm da', 16, 26, 0.00, 100000.00, 999969.0000, 1),
@@ -4099,7 +4111,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (256, '787142', 'Loa chống liếm 8', 1, 29, 15000.00, 35000.00, 21.0000, 1),
 (257, '741258', 'Loa chống liếm 7', 1, 29, 16000.00, 35000.00, -11.0000, 1),
 (258, '981300', 'Loa chống liếm 6', 1, 29, 10670.00, 35000.00, 181.0000, 1),
-(259, '425504', 'Loa chống liếm 5', 1, 29, 14550.00, 35000.00, 9.0000, 1),
+(259, '425504', 'Loa chống liếm 5', 1, 29, 14550.00, 35000.00, 8.0000, 1),
 (260, '847993', 'Loa chống liếm 4', 1, 29, 15520.00, 35000.00, 9.0000, 1),
 (261, '440940', 'Loa chống liếm 3', 1, 29, 35000.00, 70000.00, -2.0000, 1),
 (262, '374212', 'Loa chống liếm 2', 1, 29, 28000.00, 60000.00, -2.0000, 1),
@@ -4204,7 +4216,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (361, '110268', 'Chụp X Quang', 13, 5, 200000.00, 350000.00, 222144.0000, 1),
 (362, '216403', 'Khám, tư vấn', 16, 11, 0.00, 50000.00, 9999805.0000, 1),
 (363, '218386', 'Triệt sản mèo đực', 16, 11, 0.00, 350000.00, 9999873.0000, 1),
-(364, '639397', 'Cỏ mèo ống', 4, 13, 9700.00, 20000.00, 16.0000, 1),
+(364, '639397', 'Cỏ mèo ống', 4, 13, 9700.00, 20000.00, 15.0000, 1),
 (365, '561102', 'Kit bộ trồng cỏ mèo', 3, 13, 12000.00, 30000.00, 2.0000, 1),
 (366, '256000', 'Hộp tắm silicon', 3, 14, 10185.00, 25000.00, 124.0000, 1),
 (367, '416138', 'Kéo 5 món', 3, 14, 190000.00, 300000.00, 0.0000, 1),
@@ -4308,7 +4320,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (466, '532581', 'Nano bạc xịt', 4, 11, 95000.00, 200000.00, 1.0000, 1),
 (467, '587703', 'Thức ăn  mèo Snappytom 1.5kg', 8, 2, 102000.00, 135000.00, 236.0000, 1),
 (468, '76254', 'Thức ăn cho Hug chó 2kg', 8, 2, 105000.00, 150000.00, 12.0000, 1),
-(469, '524680', 'Pate Hug Lamb cho chó', 8, 2, 12000.00, 18000.00, -22.0000, 1),
+(469, '524680', 'Pate Hug Lamb cho chó', 8, 2, 12000.00, 18000.00, -24.0000, 1),
 (470, '456871', 'Balo trong', 1, 29, 100000.00, 250000.00, -2.0000, 1),
 (471, '905537', 'Mother&Baby 4kg', 8, 2, 829600.00, 975000.00, -1.0000, 1),
 (472, '875267', 'Bát inox 26cm', 2, 2, 34000.00, 70000.00, 6.0000, 1),
@@ -4637,7 +4649,7 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (795, '285808', 'Cắt dũa móng ', 16, 34, 0.00, 30000.00, -2.0000, 1),
 (796, '723023', 'Hạt Happy 100', 8, 2, 11000.00, 135000.00, 38.0000, 1),
 (797, '156017', 'Tấm lót 1.2kg -  size M', 8, 5, 63500.00, 95000.00, 0.0000, 1),
-(798, '80887', 'Phẫu thuật mổ đẻ + triệt sản ', 16, 34, 200000.00, 1500000.00, -4.0000, 1),
+(798, '80887', 'Phẫu thuật mổ đẻ + triệt sản ', 16, 34, 200000.00, 1500000.00, -5.0000, 1),
 (799, '610206', 'Tỉa lông mặt đầu', 16, 34, 0.00, 50000.00, 0.0000, 1),
 (800, '564427', 'Bác sĩ đến nhà khám', 16, 34, 0.00, 200000.00, -4.0000, 1),
 (801, '296153', 'Mổ nội soi ', 16, 33, 800000.00, 1500000.00, -2.0000, 1),
@@ -4699,7 +4711,12 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 (857, '8049', 'Tắm mèo 5 - 10kg', 16, 34, 50000.00, 200000.00, -4.0000, 1),
 (858, '638956', 'Nexgard combo 2.5 - 7.5kg', 5, 28, 227000.00, 310000.00, 4.0000, 1),
 (859, '141933', 'Pate Mu', 11, 2, 3500.00, 9000.00, 354.0000, 1),
-(862, '119618', 'Test sản phẩm Uom', 8, 1, 10000.00, 15000.00, 0.0000, 1);
+(862, '119618', 'Test sản phẩm Uom', 8, 1, 10000.00, 15000.00, 0.0000, 1),
+(863, '552765', 'Langlike 5kg', 8, 30, 310000.00, 400000.00, 3.0000, 1),
+(864, '552765', 'Langlike 5kg', 8, 30, 310000.00, 400000.00, 0.0000, 1),
+(865, '552765', 'Langlike 5kg', 8, 30, 310000.00, 400000.00, 0.0000, 1),
+(866, '552765', 'Langlike 5kg', 8, 30, 310000.00, 400000.00, 0.0000, 1),
+(867, '324775', 'Langlike lẻ', 8, 2, 60000.00, 95000.00, 12.0000, 1);
 
 -- --------------------------------------------------------
 
@@ -4708,16 +4725,16 @@ INSERT INTO `products` (`id`, `code`, `name`, `unit_id`, `category_id`, `import_
 --
 
 CREATE TABLE `product_uoms` (
-  `id` int NOT NULL,
-  `product_id` int NOT NULL,
-  `unit_id` int NOT NULL,
-  `conversion_factor` decimal(18,6) NOT NULL DEFAULT '1.000000',
+  `id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `unit_id` int(11) NOT NULL,
+  `conversion_factor` decimal(18,6) NOT NULL DEFAULT 1.000000,
   `sale_price` decimal(15,2) DEFAULT NULL,
-  `is_base` tinyint(1) NOT NULL DEFAULT '0',
-  `is_active` tinyint(1) NOT NULL DEFAULT '1',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `is_base` tinyint(1) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `product_uoms`
@@ -5521,7 +5538,12 @@ INSERT INTO `product_uoms` (`id`, `product_id`, `unit_id`, `conversion_factor`, 
 (794, 857, 16, 1.000000, 200000.00, 1, 1, '2026-09-13 22:16:44', '2026-09-13 22:16:44'),
 (795, 858, 5, 1.000000, 310000.00, 1, 1, '2026-09-13 22:16:44', '2026-09-13 22:16:44'),
 (796, 859, 11, 1.000000, 9000.00, 1, 1, '2026-09-13 22:16:44', '2026-09-13 22:16:44'),
-(797, 862, 8, 1.000000, 15000.00, 1, 1, '2026-09-16 15:49:26', '2026-09-16 15:49:26');
+(797, 862, 8, 1.000000, 15000.00, 1, 1, '2026-09-16 15:49:26', '2026-09-16 15:49:26'),
+(798, 863, 8, 1.000000, 400000.00, 1, 1, '2026-10-31 18:57:35', '2026-10-31 18:57:35'),
+(799, 864, 8, 1.000000, 400000.00, 1, 1, '2026-10-31 18:57:35', '2026-10-31 18:57:35'),
+(800, 865, 8, 1.000000, 400000.00, 1, 1, '2026-10-31 18:57:35', '2026-10-31 18:57:35'),
+(801, 866, 8, 1.000000, 400000.00, 1, 1, '2026-10-31 18:57:35', '2026-10-31 18:57:35'),
+(802, 867, 8, 1.000000, 95000.00, 1, 1, '2026-10-31 19:18:54', '2026-10-31 19:18:54');
 
 -- --------------------------------------------------------
 
@@ -5530,27 +5552,28 @@ INSERT INTO `product_uoms` (`id`, `product_id`, `unit_id`, `conversion_factor`, 
 --
 
 CREATE TABLE `receipts` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT 'Mã phiếu thu',
-  `customer_id` int DEFAULT NULL COMMENT 'Id khách hàng',
-  `types` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT 'Loại phiếu thu',
-  `cash_amount` double DEFAULT '0' COMMENT 'Thanh toán tiền mặt',
-  `bank_amount` double DEFAULT '0' COMMENT 'Thanh toán chuyển khoản',
+  `id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Mã phiếu thu',
+  `customer_id` int(11) DEFAULT NULL COMMENT 'Id khách hàng',
+  `types` varchar(20) NOT NULL COMMENT 'Loại phiếu thu',
+  `cash_amount` double DEFAULT 0 COMMENT 'Thanh toán tiền mặt',
+  `bank_amount` double DEFAULT 0 COMMENT 'Thanh toán chuyển khoản',
   `total_amount` double DEFAULT NULL COMMENT 'Tổng tiền thanh toán',
   `date_receipt` date NOT NULL COMMENT 'Ngày phiếu thu',
-  `note` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci,
-  `status` tinyint NOT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci COMMENT='Bảng phiếu thu';
+  `note` text DEFAULT NULL,
+  `status` tinyint(4) NOT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='Bảng phiếu thu';
 
 --
 -- Dumping data for table `receipts`
 --
 
 INSERT INTO `receipts` (`id`, `code`, `customer_id`, `types`, `cash_amount`, `bank_amount`, `total_amount`, `date_receipt`, `note`, `status`, `created_at`) VALUES
-(1, 'PT-20260803-7YUL', 2, 'debt', 500000, 0, 500000, '2026-08-03', 'Thanh toán hóa đơn mua hàng', 1, '2026-08-03 09:28:19'),
+(1, 'PT-20260803-7YUL', 2, 'debt', 500000, 0, 500000, '2026-08-03', 'Thanh toán hóa đơn mua hàng', 0, '2026-08-03 09:28:19'),
 (2, 'PT-20260803-OQ9V', 3, 'debt', 500000, 0, 500000, '2026-08-03', 'Thanh thoán hóa đơn mua hàng 1', 0, '2026-08-03 09:29:01'),
-(3, 'PT-20260806-LBO8', 3, 'debt', 80000, 0, 80000, '2026-08-06', 'Thu tiền khách hàng thanh toán hóa đơn đã mua', 1, '2026-08-06 08:48:11');
+(3, 'PT-20260806-LBO8', 3, 'debt', 80000, 0, 80000, '2026-08-06', 'Thu tiền khách hàng thanh toán hóa đơn đã mua', 0, '2026-08-06 08:48:11'),
+(4, 'PT-20261101-4D85', 945, 'debt', 2031000, 0, 2031000, '2026-11-01', 'thu công nợ', 1, '2026-11-01 18:06:07');
 
 -- --------------------------------------------------------
 
@@ -5559,11 +5582,11 @@ INSERT INTO `receipts` (`id`, `code`, `customer_id`, `types`, `cash_amount`, `ba
 --
 
 CREATE TABLE `receipt_cancel` (
-  `id` int NOT NULL,
-  `receipt_id` int NOT NULL,
-  `cancel_by` int NOT NULL,
-  `cancel_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `id` int(11) NOT NULL,
+  `receipt_id` int(11) NOT NULL,
+  `cancel_by` int(11) NOT NULL,
+  `cancel_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `reason` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5571,7 +5594,9 @@ CREATE TABLE `receipt_cancel` (
 --
 
 INSERT INTO `receipt_cancel` (`id`, `receipt_id`, `cancel_by`, `cancel_at`, `reason`) VALUES
-(3, 2, 1, '2026-08-06 08:41:37', 'Chọn sai khách hàng');
+(3, 2, 1, '2026-08-06 08:41:37', 'Chọn sai khách hàng'),
+(4, 3, 1, '2026-10-30 19:30:54', 'demo'),
+(5, 1, 1, '2026-10-30 19:31:03', 'Demo');
 
 -- --------------------------------------------------------
 
@@ -5580,19 +5605,19 @@ INSERT INTO `receipt_cancel` (`id`, `receipt_id`, `cancel_by`, `cancel_at`, `rea
 --
 
 CREATE TABLE `sellers` (
-  `id` int NOT NULL,
-  `code` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL COMMENT 'Mã hoa đơn',
-  `customer_id` int DEFAULT NULL COMMENT 'Id của Khách hàng',
+  `id` int(11) NOT NULL,
+  `code` varchar(255) DEFAULT NULL COMMENT 'Mã hoa đơn',
+  `customer_id` int(11) DEFAULT NULL COMMENT 'Id của Khách hàng',
   `total_amount` double DEFAULT NULL COMMENT 'Tổng tiền hàng chưa giảm giá',
   `discount_amount` double DEFAULT NULL COMMENT 'Giảm giá',
   `final_amount` double DEFAULT NULL COMMENT 'Số tiền khách hàng phải trả sau giảm giá',
   `paid_amount` double DEFAULT NULL COMMENT 'Khách đã thanh toán',
   `debt_amount` double DEFAULT NULL COMMENT 'Công nợ của khách trên hóa đơn này',
-  `status` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL COMMENT 'Trạng thái hóa đơn paid đã thanh toán hết hoặc debt còn nợ retured trả hàng',
+  `status` varchar(20) DEFAULT NULL COMMENT 'Trạng thái hóa đơn paid đã thanh toán hết hoặc debt còn nợ retured trả hàng',
   `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT 'ngày tạo hóa đơn',
-  `active` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `created_at` datetime DEFAULT current_timestamp() COMMENT 'ngày tạo hóa đơn',
+  `active` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `sellers`
@@ -13819,8 +13844,16 @@ INSERT INTO `sellers` (`id`, `code`, `customer_id`, `total_amount`, `discount_am
 (8322, 'HD-524059', 497, 390000, 0, 390000, 390000, 0, 'completed', '', '2025-10-31 17:57:15', 0),
 (8323, 'HD-515539', 1113, 108000, 0, 108000, 110000, -2000, 'completed', '', '2025-10-31 19:40:02', 0),
 (8324, 'HD-522868', 1205, 150000, 0, 150000, 150000, 0, 'completed', '', '2025-10-31 19:40:59', 0),
-(8328, 'HĐ-20260804-ZYTH', 3, 80000, 0, 80000, 0, 80000, 'debt', '', '2026-08-04 15:57:58', 0),
-(8329, 'HĐ-20260817-BZW0', 5, 105000, 0, 105000, 105000, 0, 'completed', '', '2026-08-17 21:19:31', 1);
+(8328, 'HĐ-20260804-ZYTH', 3, 80000, 0, 80000, 0, 80000, 'debt', '', '2026-08-04 15:57:58', 1),
+(8329, 'HĐ-20260817-BZW0', 5, 105000, 0, 105000, 105000, 0, 'completed', '', '2026-08-17 21:19:31', 1),
+(8330, 'HĐ-20261031-Q4PX', 3, 250000, 0, 250000, 250000, 0, 'completed', '', '2026-10-31 19:14:17', 1),
+(8331, 'HĐ-20261031-F1TJ', 1152, 300000, 0, 300000, 300000, 0, 'completed', '', '2026-10-31 19:17:35', 0),
+(8332, 'HĐ-20261031-PDSP', 945, 2576000, 100000, 2476000, 0, 2476000, 'debt', '', '2026-10-31 19:25:41', 0),
+(8333, 'HĐ-20261031-KPWH', 1211, 150000, 30000, 120000, 120000, 0, 'completed', '', '2026-10-31 19:29:37', 0),
+(8334, 'HĐ-20261031-6RWW', 530, 970000, 0, 970000, 970000, 0, 'completed', '', '2026-10-31 19:31:04', 0),
+(8335, 'HĐ-20261031-P0AP', 2, 620000, 0, 620000, 0, 620000, 'debt', '', '2026-10-31 19:42:15', 0),
+(8336, 'HĐ-20261101-B68F', 1212, 90000, 0, 90000, 90000, 0, 'completed', '', '2026-11-01 16:44:10', 0),
+(8337, 'HĐ-20261101-LNDA', 8, 110000, 0, 110000, 110000, 0, 'completed', '', '2026-11-01 17:10:27', 0);
 
 -- --------------------------------------------------------
 
@@ -13829,15 +13862,15 @@ INSERT INTO `sellers` (`id`, `code`, `customer_id`, `total_amount`, `discount_am
 --
 
 CREATE TABLE `seller_items` (
-  `id` int NOT NULL,
-  `seller_id` int DEFAULT NULL COMMENT 'Id hóa đơn',
-  `product_id` int DEFAULT NULL COMMENT 'Id sản phẩm',
+  `id` int(11) NOT NULL,
+  `seller_id` int(11) DEFAULT NULL COMMENT 'Id hóa đơn',
+  `product_id` int(11) DEFAULT NULL COMMENT 'Id sản phẩm',
   `qty` double DEFAULT NULL COMMENT 'Số lượng',
   `price` double DEFAULT NULL COMMENT 'Đơn giá (trước giảm)',
   `discount` double DEFAULT NULL COMMENT 'Giảm giá nếu có',
   `final_price` double DEFAULT NULL COMMENT 'Đơn giá sau giảm',
   `total` double DEFAULT NULL COMMENT 'Tổng tiền sau giảm giá của tổng số sản phẩm'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `seller_items`
@@ -31452,7 +31485,23 @@ INSERT INTO `seller_items` (`id`, `seller_id`, `product_id`, `qty`, `price`, `di
 (17594, 8328, 8, 1, 35000, 0, 35000, 35000),
 (17595, 8328, 9, 1, 45000, 0, 45000, 45000),
 (17596, 8329, 8, 1, 35000, 0, 35000, 35000),
-(17597, 8329, 313, 1, 70000, 0, 70000, 70000);
+(17597, 8329, 313, 1, 70000, 0, 70000, 70000),
+(17598, 8330, 201, 1, 250000, 0, 250000, 250000),
+(17599, 8331, 202, 1, 300000, 0, 300000, 300000),
+(17600, 8332, 798, 1, 1800000, 0, 1800000, 1800000),
+(17601, 8332, 212, 2, 300000, 50000, 250000, 500000),
+(17602, 8332, 469, 2, 18000, 0, 18000, 36000),
+(17603, 8332, 40, 1, 40000, 0, 40000, 40000),
+(17604, 8332, 238, 1, 100000, 0, 100000, 100000),
+(17605, 8333, 209, 1, 150000, 30000, 120000, 120000),
+(17606, 8334, 353, 6, 95000, 0, 95000, 570000),
+(17607, 8334, 863, 1, 400000, 0, 400000, 400000),
+(17608, 8335, 203, 1, 350000, 0, 350000, 350000),
+(17609, 8335, 259, 1, 45000, 0, 45000, 45000),
+(17610, 8335, 47, 15, 15000, 0, 15000, 225000),
+(17611, 8336, 192, 1, 70000, 0, 70000, 70000),
+(17612, 8336, 364, 1, 20000, 0, 20000, 20000),
+(17613, 8337, 163, 1, 110000, 0, 110000, 110000);
 
 -- --------------------------------------------------------
 
@@ -31461,12 +31510,12 @@ INSERT INTO `seller_items` (`id`, `seller_id`, `product_id`, `qty`, `price`, `di
 --
 
 CREATE TABLE `seller_payments` (
-  `id` int NOT NULL,
-  `seller_id` int DEFAULT NULL COMMENT 'Id của hóa đơn',
-  `method` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL COMMENT 'Phương thức thanh toán: cash tiền mặt, bank chuyển khoản, cash_bank cả hai',
+  `id` int(11) NOT NULL,
+  `seller_id` int(11) DEFAULT NULL COMMENT 'Id của hóa đơn',
+  `method` varchar(20) DEFAULT NULL COMMENT 'Phương thức thanh toán: cash tiền mặt, bank chuyển khoản, cash_bank cả hai',
   `amount` double DEFAULT NULL COMMENT 'Số tiền',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT 'NGày tạo'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `created_at` datetime DEFAULT current_timestamp() COMMENT 'NGày tạo'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `seller_payments`
@@ -39679,7 +39728,13 @@ INSERT INTO `seller_payments` (`id`, `seller_id`, `method`, `amount`, `created_a
 (8196, 8322, 'cash', 390000, '2025-10-31 00:00:00'),
 (8197, 8323, 'cash', 108000, '2025-10-31 00:00:00'),
 (8198, 8324, 'cash', 150000, '2025-10-31 00:00:00'),
-(8199, 8329, 'cash', 105000, '2026-08-17 21:19:31');
+(8199, 8329, 'cash', 105000, '2026-08-17 21:19:31'),
+(8200, 8330, 'bank', 250000, '2026-10-31 19:14:17'),
+(8201, 8331, 'bank', 300000, '2026-10-31 19:17:35'),
+(8202, 8333, 'bank', 120000, '2026-10-31 19:29:37'),
+(8203, 8334, 'cash', 970000, '2026-10-31 19:31:04'),
+(8204, 8336, 'bank', 90000, '2026-11-01 16:44:10'),
+(8205, 8337, 'bank', 110000, '2026-11-01 17:10:27');
 
 -- --------------------------------------------------------
 
@@ -39688,16 +39743,16 @@ INSERT INTO `seller_payments` (`id`, `seller_id`, `method`, `amount`, `created_a
 --
 
 CREATE TABLE `services` (
-  `id` int NOT NULL,
-  `code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mã dịch vụ',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Tên dịch vụ',
-  `type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Module sử dụng: medical, beauty, ...',
-  `price` double NOT NULL DEFAULT '0' COMMENT 'Giá dịch vụ',
-  `duration` int DEFAULT NULL COMMENT 'Thời gian thực hiện, phút',
-  `status` tinyint NOT NULL DEFAULT '1' COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
-  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT 'Ghi chú',
-  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `id` int(11) NOT NULL,
+  `code` varchar(50) NOT NULL COMMENT 'Mã dịch vụ',
+  `name` varchar(255) NOT NULL COMMENT 'Tên dịch vụ',
+  `type` varchar(50) NOT NULL COMMENT 'Module sử dụng: medical, beauty, ...',
+  `price` double NOT NULL DEFAULT 0 COMMENT 'Giá dịch vụ',
+  `duration` int(11) DEFAULT NULL COMMENT 'Thời gian thực hiện, phút',
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1: đang sử dụng, 0: ngừng sử dụng',
+  `note` text DEFAULT NULL COMMENT 'Ghi chú',
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -39720,12 +39775,12 @@ INSERT INTO `services` (`id`, `code`, `name`, `type`, `price`, `duration`, `stat
 --
 
 CREATE TABLE `users` (
-  `id` int NOT NULL,
-  `username` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `password` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `fullname` text CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `active` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `id` int(11) NOT NULL,
+  `username` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `fullname` text NOT NULL,
+  `active` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `users`
@@ -39741,20 +39796,20 @@ INSERT INTO `users` (`id`, `username`, `password`, `fullname`, `active`) VALUES
 -- (See below for the actual view)
 --
 CREATE TABLE `v_expenses` (
-`bank_amount` double
-,`cash_amount` double
+`id` int(11)
 ,`code` varchar(50)
-,`created_at` datetime
-,`date_expense` date
-,`id` int
-,`note` text
-,`status` tinyint
-,`supplier_address` text
-,`supplier_id` int
+,`status` tinyint(4)
+,`types` varchar(20)
+,`supplier_id` int(11)
 ,`supplier_name` varchar(255)
 ,`supplier_phone` varchar(50)
+,`supplier_address` text
+,`cash_amount` double
+,`bank_amount` double
 ,`total_amount` double
-,`types` varchar(20)
+,`date_expense` date
+,`note` text
+,`created_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -39764,16 +39819,16 @@ CREATE TABLE `v_expenses` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_imports` (
-`code` varchar(255)
-,`created_at` datetime
-,`debt_amount` double
-,`id` int
-,`note` text
-,`paid_amount` double
-,`status` varchar(20)
-,`supplier_id` int
-,`supplier_name` varchar(255)
+`id` int(11)
+,`code` varchar(255)
+,`supplier_id` int(11)
 ,`total_amount` double
+,`paid_amount` double
+,`debt_amount` double
+,`status` varchar(20)
+,`created_at` datetime
+,`note` text
+,`supplier_name` varchar(255)
 );
 
 -- --------------------------------------------------------
@@ -39783,16 +39838,16 @@ CREATE TABLE `v_imports` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_products` (
-`category_id` int
-,`category_name` varchar(255)
+`id` int(11)
 ,`code` varchar(255)
-,`id` int
-,`import_price` decimal(15,2)
 ,`name` varchar(255)
+,`unit_id` int(11)
+,`category_id` int(11)
+,`import_price` decimal(15,2)
 ,`sell_price` decimal(15,2)
 ,`stock` decimal(18,4)
-,`unit_id` int
 ,`unit_name` varchar(255)
+,`category_name` varchar(255)
 );
 
 -- --------------------------------------------------------
@@ -39802,20 +39857,20 @@ CREATE TABLE `v_products` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_receipts` (
-`bank_amount` double
-,`cash_amount` double
+`id` int(11)
 ,`code` varchar(50)
-,`created_at` datetime
-,`customer_address` text
-,`customer_id` int
+,`customer_id` int(11)
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
-,`date_receipt` date
-,`id` int
-,`note` text
-,`status` tinyint
-,`total_amount` double
+,`customer_address` text
 ,`types` varchar(20)
+,`cash_amount` double
+,`bank_amount` double
+,`total_amount` double
+,`date_receipt` date
+,`note` text
+,`status` tinyint(4)
+,`created_at` datetime
 );
 
 -- --------------------------------------------------------
@@ -39825,21 +39880,66 @@ CREATE TABLE `v_receipts` (
 -- (See below for the actual view)
 --
 CREATE TABLE `v_sellers` (
-`active` int
+`id` int(11)
 ,`code` varchar(255)
-,`created_at` datetime
-,`customer_address` text
-,`customer_id` int
+,`customer_id` int(11)
 ,`customer_name` varchar(255)
 ,`customer_phone` varchar(50)
-,`debt_amount` double
+,`customer_address` text
+,`total_amount` double
 ,`discount_amount` double
 ,`final_amount` double
-,`id` int
 ,`paid_amount` double
+,`debt_amount` double
 ,`status` varchar(20)
-,`total_amount` double
+,`created_at` datetime
+,`active` int(11)
 );
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_expenses`
+--
+DROP TABLE IF EXISTS `v_expenses`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_expenses`  AS SELECT `p`.`id` AS `id`, `p`.`code` AS `code`, `p`.`status` AS `status`, `p`.`types` AS `types`, `p`.`supplier_id` AS `supplier_id`, `s`.`name` AS `supplier_name`, `s`.`phone` AS `supplier_phone`, `s`.`address` AS `supplier_address`, `p`.`cash_amount` AS `cash_amount`, `p`.`bank_amount` AS `bank_amount`, `p`.`total_amount` AS `total_amount`, `p`.`date_expense` AS `date_expense`, `p`.`note` AS `note`, `p`.`created_at` AS `created_at` FROM (`expenses` `p` left join `dm_suppliers` `s` on(`s`.`id` = `p`.`supplier_id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_imports`
+--
+DROP TABLE IF EXISTS `v_imports`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_imports`  AS SELECT `i`.`id` AS `id`, `i`.`code` AS `code`, `i`.`supplier_id` AS `supplier_id`, `i`.`total_amount` AS `total_amount`, `i`.`paid_amount` AS `paid_amount`, `i`.`debt_amount` AS `debt_amount`, `i`.`status` AS `status`, `i`.`created_at` AS `created_at`, `i`.`note` AS `note`, `s`.`name` AS `supplier_name` FROM (`imports` `i` left join `dm_suppliers` `s` on(`s`.`id` = `i`.`supplier_id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_products`
+--
+DROP TABLE IF EXISTS `v_products`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_products`  AS SELECT `p`.`id` AS `id`, `p`.`code` AS `code`, `p`.`name` AS `name`, `p`.`unit_id` AS `unit_id`, `p`.`category_id` AS `category_id`, `p`.`import_price` AS `import_price`, `p`.`sell_price` AS `sell_price`, `p`.`stock` AS `stock`, `u`.`name` AS `unit_name`, `c`.`name` AS `category_name` FROM ((`products` `p` left join `dm_units` `u` on(`u`.`id` = `p`.`unit_id`)) left join `dm_categories` `c` on(`c`.`id` = `p`.`category_id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_receipts`
+--
+DROP TABLE IF EXISTS `v_receipts`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_receipts`  AS SELECT `r`.`id` AS `id`, `r`.`code` AS `code`, `r`.`customer_id` AS `customer_id`, `c`.`name` AS `customer_name`, `c`.`phone` AS `customer_phone`, `c`.`address` AS `customer_address`, `r`.`types` AS `types`, `r`.`cash_amount` AS `cash_amount`, `r`.`bank_amount` AS `bank_amount`, `r`.`total_amount` AS `total_amount`, `r`.`date_receipt` AS `date_receipt`, `r`.`note` AS `note`, `r`.`status` AS `status`, `r`.`created_at` AS `created_at` FROM (`receipts` `r` left join `customers` `c` on(`c`.`id` = `r`.`customer_id`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_sellers`
+--
+DROP TABLE IF EXISTS `v_sellers`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_sellers`  AS SELECT `s`.`id` AS `id`, `s`.`code` AS `code`, `s`.`customer_id` AS `customer_id`, `c`.`name` AS `customer_name`, `c`.`phone` AS `customer_phone`, `c`.`address` AS `customer_address`, `s`.`total_amount` AS `total_amount`, `s`.`discount_amount` AS `discount_amount`, `s`.`final_amount` AS `final_amount`, `s`.`paid_amount` AS `paid_amount`, `s`.`debt_amount` AS `debt_amount`, `s`.`status` AS `status`, `s`.`created_at` AS `created_at`, `s`.`active` AS `active` FROM (`sellers` `s` left join `customers` `c` on(`c`.`id` = `s`.`customer_id`)) ;
 
 --
 -- Indexes for dumped tables
@@ -40066,208 +40166,163 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1210;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1213;
 
 --
 -- AUTO_INCREMENT for table `dm_categories`
 --
 ALTER TABLE `dm_categories`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `dm_suppliers`
 --
 ALTER TABLE `dm_suppliers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `dm_units`
 --
 ALTER TABLE `dm_units`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `expenses`
 --
 ALTER TABLE `expenses`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `expense_cancel`
 --
 ALTER TABLE `expense_cancel`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `imports`
 --
 ALTER TABLE `imports`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=639;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=643;
 
 --
 -- AUTO_INCREMENT for table `import_items`
 --
 ALTER TABLE `import_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1623;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1628;
 
 --
 -- AUTO_INCREMENT for table `internal_transfers`
 --
 ALTER TABLE `internal_transfers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `internal_transfer_items`
 --
 ALTER TABLE `internal_transfer_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_invoices`
 --
 ALTER TABLE `medical_invoices`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_invoice_items`
 --
 ALTER TABLE `medical_invoice_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_procedures`
 --
 ALTER TABLE `medical_procedures`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_procedure_files`
 --
 ALTER TABLE `medical_procedure_files`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_progress`
 --
 ALTER TABLE `medical_progress`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `medical_records`
 --
 ALTER TABLE `medical_records`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pets`
 --
 ALTER TABLE `pets`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pet_breeds`
 --
 ALTER TABLE `pet_breeds`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=863;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=868;
 
 --
 -- AUTO_INCREMENT for table `product_uoms`
 --
 ALTER TABLE `product_uoms`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=798;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=803;
 
 --
 -- AUTO_INCREMENT for table `receipts`
 --
 ALTER TABLE `receipts`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `receipt_cancel`
 --
 ALTER TABLE `receipt_cancel`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `sellers`
 --
 ALTER TABLE `sellers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8330;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8338;
 
 --
 -- AUTO_INCREMENT for table `seller_items`
 --
 ALTER TABLE `seller_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17598;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17614;
 
 --
 -- AUTO_INCREMENT for table `seller_payments`
 --
 ALTER TABLE `seller_payments`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8200;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8206;
 
 --
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
--- --------------------------------------------------------
-
---
--- Structure for view `v_expenses`
---
-DROP TABLE IF EXISTS `v_expenses`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_expenses`  AS SELECT `p`.`id` AS `id`, `p`.`code` AS `code`, `p`.`status` AS `status`, `p`.`types` AS `types`, `p`.`supplier_id` AS `supplier_id`, `s`.`name` AS `supplier_name`, `s`.`phone` AS `supplier_phone`, `s`.`address` AS `supplier_address`, `p`.`cash_amount` AS `cash_amount`, `p`.`bank_amount` AS `bank_amount`, `p`.`total_amount` AS `total_amount`, `p`.`date_expense` AS `date_expense`, `p`.`note` AS `note`, `p`.`created_at` AS `created_at` FROM (`expenses` `p` left join `dm_suppliers` `s` on((`s`.`id` = `p`.`supplier_id`))) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `v_imports`
---
-DROP TABLE IF EXISTS `v_imports`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_imports`  AS SELECT `i`.`id` AS `id`, `i`.`code` AS `code`, `i`.`supplier_id` AS `supplier_id`, `i`.`total_amount` AS `total_amount`, `i`.`paid_amount` AS `paid_amount`, `i`.`debt_amount` AS `debt_amount`, `i`.`status` AS `status`, `i`.`created_at` AS `created_at`, `i`.`note` AS `note`, `s`.`name` AS `supplier_name` FROM (`imports` `i` left join `dm_suppliers` `s` on((`s`.`id` = `i`.`supplier_id`))) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `v_products`
---
-DROP TABLE IF EXISTS `v_products`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_products`  AS SELECT `p`.`id` AS `id`, `p`.`code` AS `code`, `p`.`name` AS `name`, `p`.`unit_id` AS `unit_id`, `p`.`category_id` AS `category_id`, `p`.`import_price` AS `import_price`, `p`.`sell_price` AS `sell_price`, `p`.`stock` AS `stock`, `u`.`name` AS `unit_name`, `c`.`name` AS `category_name` FROM ((`products` `p` left join `dm_units` `u` on((`u`.`id` = `p`.`unit_id`))) left join `dm_categories` `c` on((`c`.`id` = `p`.`category_id`))) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `v_receipts`
---
-DROP TABLE IF EXISTS `v_receipts`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_receipts`  AS SELECT `r`.`id` AS `id`, `r`.`code` AS `code`, `r`.`customer_id` AS `customer_id`, `c`.`name` AS `customer_name`, `c`.`phone` AS `customer_phone`, `c`.`address` AS `customer_address`, `r`.`types` AS `types`, `r`.`cash_amount` AS `cash_amount`, `r`.`bank_amount` AS `bank_amount`, `r`.`total_amount` AS `total_amount`, `r`.`date_receipt` AS `date_receipt`, `r`.`note` AS `note`, `r`.`status` AS `status`, `r`.`created_at` AS `created_at` FROM (`receipts` `r` left join `customers` `c` on((`c`.`id` = `r`.`customer_id`))) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `v_sellers`
---
-DROP TABLE IF EXISTS `v_sellers`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`admin`@`localhost` SQL SECURITY DEFINER VIEW `v_sellers`  AS SELECT `s`.`id` AS `id`, `s`.`code` AS `code`, `s`.`customer_id` AS `customer_id`, `c`.`name` AS `customer_name`, `c`.`phone` AS `customer_phone`, `c`.`address` AS `customer_address`, `s`.`total_amount` AS `total_amount`, `s`.`discount_amount` AS `discount_amount`, `s`.`final_amount` AS `final_amount`, `s`.`paid_amount` AS `paid_amount`, `s`.`debt_amount` AS `debt_amount`, `s`.`status` AS `status`, `s`.`created_at` AS `created_at`, `s`.`active` AS `active` FROM (`sellers` `s` left join `customers` `c` on((`c`.`id` = `s`.`customer_id`))) ;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
