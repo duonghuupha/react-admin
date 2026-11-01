@@ -44,17 +44,19 @@ function SellersPage(){
     }
 
     const handleConfirmDelete = async () => {
-        const res = await deleteSellersApi(selectItem.id);
-        if(res.status === "success"){
-            toast.success("Xóa thông tin hóa đơn thành công");
-            setConfirmOpen(false);
-            setSelectItem(null);
-            reload();
-        }else{
-            toast.error("Xóa thông tin hóa đơn không thành công");
-            setConfirmOpen(false);
-            setSelectItem(null);
-        }
+        try{
+            const res = await deleteSellersApi(selectItem.id);
+            if(res.status === "success"){
+                toast.success("Xóa thông tin hóa đơn thành công");
+                setConfirmOpen(false);
+                setSelectItem(null);
+                reload();
+            }else{
+                toast.error(res.message || "Có lỗi xảy ra khi xóa hóa đơn");
+            }
+        }catch(err){
+            toast.error(error.message || "Có lỗi xảy ra khi xóa hóa đơn");
+        }   
     }
 
     const handleDetail = (item) => {

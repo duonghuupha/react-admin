@@ -87,7 +87,7 @@ function ImportsProductsTable({products, onRemove, onUpdateQty, onUpdatePrice}){
                                         }}
                                     />
                                 </td>
-                                <td className="text-end">{(p.total).toLocaleString("vi-VN")}</td>
+                                <td className="text-end">{formatMoney(p.total)}</td>
                                 <td>
                                     <button  className="btn btn-sm btn-danger" onClick={()=>onRemove(index)}>
                                         <i className="bi bi-trash"></i>
