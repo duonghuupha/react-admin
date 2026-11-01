@@ -136,6 +136,7 @@ function FormField({type="text", className, format, label, labelAction, name, va
                     }}
                     isClearable
                     isSearchable
+                    filterOption={null}
                     openMenuOnFocus={true}
                     placeholder={placeholder || "--Chọn--"}
                     isDisabled={disabled}
