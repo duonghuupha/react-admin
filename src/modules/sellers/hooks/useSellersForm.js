@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { createSellersApi, getListComboCustomerApi, getListComboProductApi, getDebtCustomerApi } from "../services/sellers.service";
+import { createSellersApi, getListComboCustomerApi, getListComboProductApi, getDebtCustomerApi, createCustomerApi } from "../services/sellers.service";
 
 export default function useSellersForm(){
     //search
@@ -56,6 +56,14 @@ export default function useSellersForm(){
         }
     }
 
+    const handleCreateCustomer = async(data) => {
+        const res = await createCustomerApi(data);
+        if(res.status === "success"){
+            await fetchComboCustomer("");
+        }
+        return res;
+    }
+
     useEffect(() => {
         fetchComboCustomer();
     }, [customerKeyword])
@@ -73,6 +81,7 @@ export default function useSellersForm(){
         comboProduct,
         customerDebt,
         fetchCustomerDebt,
-        createSellersApi
+        createSellersApi,
+        createCustomer: handleCreateCustomer
     };
 }

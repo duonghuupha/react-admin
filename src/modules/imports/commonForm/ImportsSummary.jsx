@@ -14,6 +14,11 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
     const total = products.reduce((sum, p) => {
         return sum + (p.total || 0)
     }, 0);
+
+    const formatMoney = (value) => {
+        if (!value && value !== 0) return "";
+        return new Intl.NumberFormat("vi-VN").format(value);
+    };
     
     return (
         <div className="">
@@ -54,11 +59,11 @@ function ImportSummary({ products, comboManu, formData, onChange, onSubmit, onCa
             {/* Tổng tiền */}
             <div className="d-flex justify-content-between mb-2">
                 <span>Tổng tiền hàng</span>
-                <span className="fw-bold">{total.toLocaleString("vi-VN")}</span>
+                <span className="fw-bold">{formatMoney(total)}</span>
             </div>
             <div className="d-flex justify-content-between mb-3 fw-bold">
                 <span>Cần trả NCC</span>
-                <span className="text-primary">{total.toLocaleString("vi-VN")}</span>
+                <span className="text-primary">{formatMoney(total)}</span>
             </div>
             {/* Ghi chú */}
             <div className="mb-3">

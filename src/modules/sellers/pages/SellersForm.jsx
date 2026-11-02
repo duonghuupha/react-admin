@@ -20,7 +20,7 @@ import SellersSummary from "../commonForm/SellersSummary";
 
 function SellersForm(){
 
-    const {productKeyword, setProductKeyword, customerKeyword, setCustomerKeyword, comboCustomer, comboProduct, customerDebt, fetchCustomerDebt, createSellersApi} = useSellersForm();
+    const {productKeyword, setProductKeyword, customerKeyword, setCustomerKeyword, comboCustomer, comboProduct, customerDebt, fetchCustomerDebt, createSellersApi, createCustomer} = useSellersForm();
     const {toast} = useToast();
     const navigate = useNavigate();
     const [products, setProducts] = useState([]);
@@ -198,6 +198,7 @@ function SellersForm(){
                             onChange={updateFormData}
                             onSubmit={handleSubmit}
                             onCancel={handleCancel}
+                            onCreateCustomer={createCustomer}
                         />
                     </div>
                 </div>

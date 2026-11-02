@@ -117,6 +117,19 @@ export const getSellerInfoApi= async(id) => {
     }
 }
 
+export const createCustomerApi = async (data) => {
+    try{
+        const res = await axios.post("/customer", data);
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không thể thêm mới khách hàng");
+        }
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không thể thêm mới khách hàng";
+        throw new Error(message);
+    }
+};
+
 /*************************************************** Cac ham phu lien quan ******************************************* */
 
 /**

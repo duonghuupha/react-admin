@@ -111,17 +111,19 @@ function ReceiptsPage(){
     }
 
     const handleConfirmDelete = async ({id, reason}) => {
-        const res = await deleteReceiptsApi(id, reason);
-        if(res.status === "success"){
-            toast.success("Hủy phiếu thu thành công");
-            setConfirmOpen(false);
-            setSelectItem(null);
-            reload();
-        }else{
-            toast.error("Hủy phiếu thu không thành công");
-            setConfirmOpen(false);
-            setSelectItem(null);
-        }
+        try{
+            const res = await deleteReceiptsApi(id, reason);
+            if(res.status === "success"){
+                toast.success("Xóa phiếu thu thành công");
+                setConfirmOpen(false);
+                setSelectItem(null);
+                setReloadKey(prev => prev + 1);
+            }else{
+                toast.error(res.message || "Có lỗi xảy ra khi xóa phiếu thu");
+            }
+        }catch(err){
+            toast.error(error.message || "Có lỗi xảy ra khi xóa phiếu thu");
+        }   
        //console.log("Delete receipt", id, reason);
     }
     
