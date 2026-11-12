@@ -33,7 +33,7 @@ function CustomerTable({data, loading, page, pageSize, total, onEdit, onDelete, 
                     <td>{item.name}</td>
                     <td className="text-center">{item.phone}</td>
                     <td>{item.address}</td>
-                    <td className="text-right">{item.debt_total.toLocaleString('vi-VN')}</td>
+                    <td className="text-right">{(item.seller_amount - item.receipt_amount)?.toLocaleString('vi-VN')}</td>
                     <td className="text-center">{item.points}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-success" onClick={() => onEdit(item)}>
