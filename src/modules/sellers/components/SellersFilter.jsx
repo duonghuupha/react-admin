@@ -1,6 +1,5 @@
 import { useState } from "react";
 import FormField from "../../../common/FormField";
-import { Form } from "react-router-dom";
 
 function SellersFilter({onSearch, onCreate, isMobile = false}){
     const [form, setForm] = useState ({

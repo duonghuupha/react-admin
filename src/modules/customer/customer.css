@@ -659,3 +659,476 @@ td {
     }
 
 }
+
+/****************************************************************/
+/* Customer detail responsive layout. Loaded after the existing customer.css. */
+.customer-detail-layout {
+    width: 100%;
+    min-width: 0;
+}
+
+.customer-detail-layout>.row {
+    align-items: flex-start;
+}
+
+.customer-detail-left-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.customer-detail-left-stack .customer-detail-card,
+.customer-detail-right {
+    min-width: 0;
+    width: 100%;
+}
+
+.customer-detail-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.customer-detail-card-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.customer-detail-card-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.customer-detail-card-body {
+    padding: 16px;
+}
+
+.customer-summary-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.customer-summary-item {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 3px solid #94a3b8;
+}
+
+.customer-summary-incurred {
+    border-left-color: #3b82f6;
+}
+
+.customer-summary-paid {
+    border-left-color: #16a34a;
+}
+
+.customer-summary-debt {
+    border-left-color: #d97706;
+    background: #fffbeb;
+}
+
+.customer-summary-label {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.customer-summary-value {
+    color: #172033;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.customer-summary-paid .customer-summary-value {
+    color: #15803d;
+}
+
+.customer-summary-debt .customer-summary-value {
+    color: #b45309;
+}
+
+.customer-history-filter {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) repeat(2, minmax(140px, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 16px;
+}
+
+.customer-history-filter>div {
+    min-width: 0;
+}
+
+.customer-history-filter label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.customer-history-filter .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.customer-history-filter .customer-purchase-search-button .btn {
+    min-height: 38px;
+    white-space: nowrap;
+}
+
+.customer-history-desktop {
+    display: block;
+    min-width: 0;
+}
+
+.customer-history-mobile {
+    display: none;
+}
+
+.customer-transaction-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.customer-transaction-sale {
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.customer-transaction-receipt {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.customer-amount-incurred {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.customer-history-state {
+    padding: 24px 12px;
+    text-align: center;
+    color: #64748b;
+}
+
+@media (max-width: 991.98px) {
+    .customer-detail-left-stack {
+        gap: 12px;
+    }
+
+    .customer-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .customer-summary-item {
+        padding: 10px;
+    }
+
+    .customer-summary-value {
+        font-size: 16px;
+    }
+
+    .customer-history-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customer-history-filter .customer-purchase-search {
+        grid-column: 1 / -1;
+    }
+
+    .customer-history-filter .customer-purchase-search-button {
+        grid-column: 1 / -1;
+    }
+
+    .customer-history-filter .customer-purchase-search-button .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .customer-detail-layout .row {
+        --bs-gutter-x: 12px;
+        --bs-gutter-y: 12px;
+    }
+
+    .customer-detail-card-header {
+        padding: 12px 14px;
+    }
+
+    .customer-detail-card-body {
+        padding: 12px;
+    }
+
+    .customer-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-summary-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .customer-summary-label {
+        margin: 0;
+    }
+
+    .customer-summary-value {
+        font-size: 16px;
+        text-align: right;
+    }
+
+    .customer-history-filter {
+        gap: 10px;
+    }
+
+    .customer-history-desktop {
+        display: none;
+    }
+
+    .customer-history-mobile {
+        display: block;
+    }
+
+    .customer-history-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .customer-history-item {
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 9px;
+        background: #fff;
+    }
+
+    .customer-history-item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .customer-history-item-date {
+        margin-top: 6px;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .customer-history-item-amounts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #edf0f2;
+    }
+
+    .customer-history-item-amounts>div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .customer-history-item-amounts span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .customer-history-item-amounts strong {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .customer-history-mobile-pagination .data-table-pagination {
+        margin-top: 12px;
+    }
+
+    .customer-history-mobile-pagination .pagination-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+    }
+}
+
+/* Compact customer debt summary: two metrics on the first row, debt on the second. */
+.customer-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.customer-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 10px;
+}
+
+.customer-summary-debt {
+    grid-column: 1 / -1;
+}
+
+.customer-summary-label {
+    margin: 0;
+    font-size: 12px;
+}
+
+.customer-summary-value {
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: right;
+}
+
+@media (max-width: 575.98px) {
+    .customer-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customer-summary-item {
+        padding: 8px;
+    }
+
+    .customer-summary-value {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   CUSTOMER DETAIL LEFT - COMPACT HEIGHT
+   Reduce customer information card height without JSX/API changes.
+   ========================================================= */
+
+.customer-detail-left-stack .customer-detail-card-header {
+    min-height: 42px;
+    padding: 9px 14px;
+}
+
+.customer-detail-left-stack .customer-detail-card-body {
+    padding: 10px 14px;
+}
+
+.customer-detail-left .customer-detail-field {
+    margin-bottom: 9px;
+}
+
+.customer-detail-left .customer-detail-label {
+    margin-bottom: 2px;
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+.customer-detail-left .customer-detail-value {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+/* Desktop: two-column customer information to reduce vertical height */
+@media (min-width: 992px) {
+    .customer-detail-left .customer-detail-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 8px;
+    }
+
+    .customer-detail-left .customer-detail-field {
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+    .customer-detail-left .customer-detail-field-full {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Tablet/mobile: keep a single column with tighter spacing */
+@media (max-width: 991.98px) {
+    .customer-detail-left .customer-detail-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 9px;
+    }
+
+    .customer-detail-left .customer-detail-field {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .customer-detail-left-stack .customer-detail-card-header {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+
+    .customer-detail-left-stack .customer-detail-card-body {
+        padding: 10px 12px;
+    }
+
+    .customer-detail-left .customer-detail-info {
+        row-gap: 8px;
+    }
+}
+
+
+/* =========================================================
+   CUSTOMER HISTORY FILTER - DESKTOP ROW / MOBILE STACK
+   Four separate controls: invoice code, start date, end date, search.
+   ========================================================= */
+.customer-detail-right .customer-purchase-filter {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 170px 170px auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.customer-detail-right .customer-purchase-filter > div {
+    min-width: 0;
+    margin: 0;
+}
+.customer-detail-right .customer-purchase-filter .form-control {
+    width: 100%;
+    min-width: 0;
+}
+.customer-detail-right .customer-purchase-search-button {
+    display: flex;
+    align-items: flex-end;
+}
+.customer-detail-right .customer-purchase-search-button .btn {
+    min-height: 38px;
+    white-space: nowrap;
+}
+@media (max-width: 767.98px) {
+    .customer-detail-right .customer-purchase-filter {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+    .customer-detail-right .customer-purchase-filter > div {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+    .customer-detail-right .customer-purchase-search-button .btn {
+        width: 100%;
+    }
+}
