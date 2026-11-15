@@ -14,6 +14,7 @@ function CustomerMobileList({data, loading, page, pageSize, total, onEdit, onDel
                     page={page}
                     pageSize={pageSize}
                     onEdit={onEdit}
+                    onDelete={onDelete}
                 />
             )}
             pagination={

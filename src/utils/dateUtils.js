@@ -25,3 +25,29 @@ export const todayDisplay = () => {
 export const todayDatabase = () => {
     return new Date().toISOString().slice(0, 10);
 };
+
+
+/**
+ * Format ngày giờ dùng chung toàn hệ thống
+ * Mặc định: H:i:s d-m-Y
+ */
+export const formatDateTime = (value, format = "H:i:s d-m-Y") => {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "";
+
+    const pad = (number) => String(number).padStart(2, "0");
+
+    const formats = {
+        H: pad(date.getHours()),
+        i: pad(date.getMinutes()),
+        s: pad(date.getSeconds()),
+        d: pad(date.getDate()),
+        m: pad(date.getMonth() + 1),
+        Y: date.getFullYear()
+    };
+
+    return format.replace(/[HisdmY]/g, key => formats[key]);
+};

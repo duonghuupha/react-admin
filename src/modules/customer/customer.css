@@ -1132,3 +1132,263 @@ td {
         width: 100%;
     }
 }
+
+
+/* =========================================================
+   CUSTOMER DETAIL - FIT HISTORY PANEL TO VIEWPORT
+   Desktop: keep the history card 10px above the footer.
+   The transaction list scrolls inside its panel, not the page.
+   ========================================================= */
+
+@media (min-width: 768px) {
+    .customer-detail-layout {
+        height: calc(100vh - 140px);
+        height: calc(100dvh - 140px);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .customer-detail-layout > .row {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .customer-detail-layout > .row > [class*="col-"] {
+        min-height: 0;
+    }
+
+    .customer-detail-right {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .customer-detail-right > .customer-detail-card,
+    .customer-detail-right .customer-detail-card {
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .customer-detail-right .customer-detail-card-header {
+        flex: 0 0 auto;
+    }
+
+    .customer-detail-right .customer-detail-card-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .customer-detail-right .customer-purchase-filter {
+        flex: 0 0 auto;
+    }
+
+    .customer-detail-right .module-page {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .customer-detail-right .module-table.desktop-only {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .customer-detail-right .customer-purchase-table-wrapper {
+        max-height: 100%;
+        overflow: auto;
+    }
+}
+
+/* On smaller screens the detail sections flow naturally and the page
+   may scroll vertically; do not force a viewport-fixed history panel. */
+@media (max-width: 767.98px) {
+    .customer-detail-layout {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .customer-detail-layout > .row {
+        height: auto;
+    }
+
+    .customer-detail-right,
+    .customer-detail-right .customer-detail-card {
+        height: auto;
+        min-height: 0;
+    }
+
+    .customer-detail-right .customer-detail-card-body {
+        overflow: visible;
+    }
+
+    .customer-detail-right .module-page,
+    .customer-detail-right .module-table.desktop-only {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+
+/* =========================================================
+   FIX: LIMIT CUSTOMER HISTORY CARD HEIGHT TO VIEWPORT
+   The video shows the whole page scrolling because the history
+   card/table is still taking the height of all rows.
+   Keep the card within the visible area; scroll the table area.
+   ========================================================= */
+
+@media (min-width: 768px) {
+    /* The card starts below the app header and breadcrumb.
+       Keep its bottom about 10px above the fixed footer. */
+    .customer-detail-right {
+        height: calc(100vh - 160px) !important;
+        height: calc(100dvh - 160px) !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .customer-detail-right > .customer-detail-card,
+    .customer-detail-right .customer-detail-card {
+        height: 100% !important;
+        max-height: 100% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .customer-detail-right .customer-detail-card-header {
+        flex: 0 0 auto !important;
+    }
+
+    .customer-detail-right .customer-detail-card-body {
+        flex: 1 1 auto !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .customer-detail-right .customer-purchase-filter {
+        flex: 0 0 auto !important;
+    }
+
+    .customer-detail-right .module-page {
+        flex: 1 1 auto !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .customer-detail-right .module-table.desktop-only {
+        flex: 1 1 auto !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        overflow: auto !important;
+        display: block !important;
+    }
+
+    /* If the table component has its own wrapper, constrain it too. */
+    .customer-detail-right .customer-purchase-table-wrapper {
+        max-height: 100% !important;
+        overflow: auto !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .customer-detail-right {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .customer-detail-right .customer-detail-card,
+    .customer-detail-right .customer-detail-card-body,
+    .customer-detail-right .module-page,
+    .customer-detail-right .module-table.desktop-only {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+
+/* =========================================================
+   CUSTOMER HISTORY FILTER - ALIGN SEARCH BUTTON
+   The FormField wrapper has bottom spacing; compensate so the
+   button baseline matches the date inputs on desktop.
+   ========================================================= */
+
+.customer-detail-right .customer-purchase-filter {
+    align-items: end;
+}
+
+.customer-detail-right .customer-purchase-search-button {
+    align-self: end;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+.customer-detail-right .customer-purchase-search-button .btn {
+    margin: 0;
+    height: 38px;
+    min-height: 38px;
+}
+
+/* Mobile: button is its own full-width row, no vertical offset */
+@media (max-width: 767.98px) {
+    .customer-detail-right .customer-purchase-search-button {
+        align-self: stretch;
+        margin-bottom: 0;
+    }
+
+    .customer-detail-right .customer-purchase-search-button .btn {
+        width: 100%;
+    }
+}
+
+
+/* FINAL OVERRIDE: align search button with the bottom of date inputs */
+@media (min-width: 768px) {
+    .customer-detail-right .customer-purchase-filter
+    .customer-purchase-search-button {
+        position: relative !important;
+        top: -16px !important;
+        align-self: end !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .customer-detail-right .customer-purchase-filter
+    .customer-purchase-search-button .btn {
+        margin: 0 !important;
+        height: 38px !important;
+        min-height: 38px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .customer-detail-right .customer-purchase-filter
+    .customer-purchase-search-button {
+        position: static !important;
+        top: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .customer-detail-right .customer-purchase-filter
+    .customer-purchase-search-button .btn {
+        width: 100% !important;
+    }
+}

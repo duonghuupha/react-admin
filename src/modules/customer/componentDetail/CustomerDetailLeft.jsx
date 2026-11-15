@@ -7,7 +7,8 @@ function SummaryCard({ title, value, tone = "neutral" }) {
     );
 }
 
-function CustomerDetailLeft({ customer }) {
+function CustomerDetailLeft({ customer, customerDebt }) {
+    console.log("customerDebt: ", customerDebt);
     const formatMoney = (value) =>
         value === null || value === undefined
             ? "—"
@@ -22,17 +23,17 @@ function CustomerDetailLeft({ customer }) {
                     <div className="customer-summary-grid">
                         <SummaryCard
                             title="Tổng phát sinh"
-                            value={0}
+                            value={formatMoney(customerDebt?.total_incurred)}
                             tone="incurred"
                         />
                         <SummaryCard
                             title="Tổng thanh toán"
-                            value={0}
+                            value={formatMoney(customerDebt?.total_paid)}
                             tone="paid"
                         />
                         <SummaryCard
                             title="Công nợ hiện tại"
-                            value={0}
+                            value={formatMoney(customerDebt?.current_debt)}
                             tone="debt"
                         />
                     </div>

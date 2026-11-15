@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getCustomerHistoryApi, getCustomerInfoApi } from "../services/customerDetail.service";
+import { getCustomerHistoryApi, getCustomerInfoApi, getDebtCustomerApi } from "../services/customerDetail.service";
 
 export default function useCustomerDetail(){
     const {id} = useParams();
@@ -8,6 +8,7 @@ export default function useCustomerDetail(){
 
     const [history, setHistory] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [customerDebt, setCustomerDebt] = useState(0);
 
     //pagination
     const [page, setPage] = useState(1);
@@ -57,6 +58,18 @@ export default function useCustomerDetail(){
         }
     }
 
+    const fetchCustomerDebt = async (customerId) => {
+        if(!customerId) return;
+        try{
+            const res = await getDebtCustomerApi(customerId);
+            const debt = res.data;
+            setCustomerDebt(debt);
+        }catch(err){
+            console.error("fetchCustomerDebt error:", err);
+            setCustomerDebt(0);
+        }
+    }
+
     const reload = () => {
         setReloadKey((k) => k + 1);
     }
@@ -66,10 +79,14 @@ export default function useCustomerDetail(){
     }, [id]);
 
     useEffect(() => {
+        fetchCustomerDebt(id);
+    }, [id]);
+
+    useEffect(() => {
         fetchCustomerHistory(id);
     }, [page, pageSize, keyword, reloadKey])
 
     return {
-        id, customerInfo, history, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload
+        id, customerInfo, history, loading, page, pageSize, total, keyword, setPage, setPageSize, setKeyword, reload, fetchCustomerDebt, customerDebt
     }
 }

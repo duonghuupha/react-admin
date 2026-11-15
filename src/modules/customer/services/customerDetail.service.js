@@ -25,3 +25,16 @@ export const getCustomerHistoryApi = async (id, params) => {
         throw new Error(message);
     }
 }
+
+export const getDebtCustomerApi = async (customerId) => {
+    try{
+        const res = await await axios.get(`/customer/${customerId}/debtDetail`);
+        if(res.data.status !== "success") {
+            throw new Error(res.data.message || "Không lấy được công nợ khách hàng");
+        }      
+        return res.data;
+    }catch(error){
+        const message = error.response?.data?.message || error.message || "Không lấy được công nợ khách hàng";
+        throw new Error(message);
+    }
+}

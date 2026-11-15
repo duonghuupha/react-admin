@@ -1,5 +1,6 @@
 import CustomerDetailRightHeader from "./CustomerDetailRightHeader";
 import CustomerTableHistory from "./CustomerTableHistory";
+import CustomerDetailMobileList from "./CustomerDetailMobileList";
 
 function CustomerDetailRight({
     data, loading, page, pageSize, total,
@@ -16,6 +17,17 @@ function CustomerDetailRight({
                     <div className="module-page">
                         <div className="module-table desktop-only">
                             <CustomerTableHistory
+                                data={data}
+                                loading={loading}
+                                page={page}
+                                pageSize={pageSize}
+                                total={total}
+                                onPageChange={onPageChange}
+                                onPageSizeChange={onPageSizeChange}
+                            />
+                        </div>
+                        <div className="mobile-only">
+                            <CustomerDetailMobileList
                                 data={data}
                                 loading={loading}
                                 page={page}

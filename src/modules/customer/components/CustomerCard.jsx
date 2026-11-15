@@ -1,11 +1,18 @@
+import { useNavigate } from "react-router-dom";
+
 function CustomerCard({item, index, page, pageSize, onEdit, onDelete}){
+    const navigate = useNavigate();
     const stt = (page - 1)  *pageSize + index + 1;
 
     return (
         <div className="product-card">
             <div className="product-card-header">
                 <span className="product-index">#{stt}</span>
-                <span className="product-name">{item.title}</span>
+                <span className="product-name">
+                    <span className="customer-code-link" onClick={() => navigate(`/customer/detail/${item.id}`)}>
+                        {item.name}
+                    </span>
+                </span>
             </div>
             <div className="card-grid">
                 <div className="card-item">
@@ -15,6 +22,16 @@ function CustomerCard({item, index, page, pageSize, onEdit, onDelete}){
                 <div className="card-item">
                     <span>Địa chỉ:</span>
                     <strong>{item.address}</strong>
+                </div>
+            </div>
+            <div className="card-grid">
+                <div className="card-item">
+                    <span>Tổng công nợ:</span>
+                    <strong>{(item.seller_amount - item.receipt_amount)?.toLocaleString('vi-VN')}</strong>
+                </div>
+                <div className="card-item">
+                    <span>Điểm:</span>
+                    <strong>{item.points}</strong>
                 </div>
             </div>
             <div className="product-card-actions">
