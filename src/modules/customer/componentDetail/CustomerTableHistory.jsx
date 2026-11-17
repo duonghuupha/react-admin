@@ -2,6 +2,7 @@ import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
 import {formatDateTime} from "../../../utils/dateUtils";
+import TransactionPreview from "./TransactionPreview";
 
 function CustomerTableHistory({data, loading, page, pageSize, total, onPageChange, onPageSizeChange}){
     const customerTableHistory = [
@@ -25,7 +26,9 @@ function CustomerTableHistory({data, loading, page, pageSize, total, onPageChang
                     </td>
                     <td className="text-center">{formatDateTime(item.created_at)}</td>
                     <td className="text-center">{(item.transaction_type === 'seller') ? 'Bán hàng' : 'Thu tiền'}</td>
-                    <td className="text-center">{item.code}</td>
+                    <td className="text-center">
+                        <TransactionPreview transaction={item} />
+                    </td>
                     <td className="text-right">{item.incurred_amount.toLocaleString('vi-VN')}</td>
                     <td className="text-right">{item.paid_amount.toLocaleString('vi-VN')}</td>
                 </>
