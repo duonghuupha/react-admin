@@ -1,6 +1,6 @@
-
 import { useRef, useState } from "react";
 import "../TransactionPreview.css";
+import {createPortal} from "react-dom";
 
 const cache = new Map();
 
@@ -55,6 +55,7 @@ function TransactionPreview({ transaction, loadDetails }) {
     const [loading, setLoading] = useState(false);
     const [details, setDetails] = useState(null);
     const [error, setError] = useState("");
+    const [position, setPosition] = useState({top: 0, left: 0});
 
     const timer = useRef(null);
     const triggerRef = useRef(null);
@@ -63,6 +64,42 @@ function TransactionPreview({ transaction, loadDetails }) {
 
     const handleOpen = async () => {
         clearTimeout(timer.current);
+
+        const rect = triggerRef.current.getBoundingClientRect();
+
+        const popupWidth = 390;
+        const popupHeight = 480;
+        const gap = 10;
+        const margin = 12;
+
+        // Ưu tiên hiển thị bên phải
+        let left = rect.right + gap;
+
+        // Nếu không đủ chỗ thì chuyển sang trái
+        if (left + popupWidth > window.innerWidth - margin) {
+            left = rect.left - popupWidth - gap;
+        }
+
+        // Trường hợp màn hình quá hẹp
+        left = Math.max(
+            margin,
+            Math.min(left, window.innerWidth - popupWidth - margin)
+        );
+
+        // Căn theo chiều dọc với mã giao dịch
+        let top = rect.top;
+
+        // Không đủ chỗ phía dưới thì căn đáy popup theo mã
+        if (top + popupHeight > window.innerHeight - margin) {
+            top = rect.bottom - popupHeight;
+        }
+
+        top = Math.max(
+            margin,
+            Math.min(top, window.innerHeight - popupHeight - margin)
+        );
+
+        setPosition({ top, left });
         setOpened(true);
 
         if (cache.has(cacheKey)) {
@@ -74,10 +111,7 @@ function TransactionPreview({ transaction, loadDetails }) {
         setError("");
 
         try {
-            const result = loadDetails
-                ? await loadDetails(transaction)
-                : getDemoData(transaction);
-
+            const result = loadDetails ? await loadDetails(transaction) : getDemoData(transaction);
             cache.set(cacheKey, result);
             setDetails(result);
         } catch (err) {
@@ -94,25 +128,21 @@ function TransactionPreview({ transaction, loadDetails }) {
     const dateText = (value) => {
         if (!value) return "—";
         const date = new Date(value);
-        return Number.isNaN(date.getTime())
-            ? value
-            : date.toLocaleString("vi-VN");
+        return Number.isNaN(date.getTime()) ? value : date.toLocaleString("vi-VN");
     };
 
     return (
-        <span
-            className="transaction-preview-wrapper"
-            ref={triggerRef}
-            onMouseEnter={handleOpen}
-            onMouseLeave={handleClose}
-        >
+        <span className="transaction-preview-wrapper" ref={triggerRef} onMouseEnter={handleOpen} onMouseLeave={handleClose}>
             <span className="transaction-preview-code">
                 {transaction.code}
             </span>
-
-            {opened && (
-                <div
-                    className="transaction-preview-popup"
+            {opened && createPortal(
+                <div className="transaction-preview-popup"
+                    style={{
+                        position: "fixed",
+                        top: position.top,
+                        left: position.left
+                    }}
                     onMouseEnter={() => clearTimeout(timer.current)}
                     onMouseLeave={handleClose}
                 >
@@ -126,10 +156,7 @@ function TransactionPreview({ transaction, loadDetails }) {
                             <h4>{transaction.code}</h4>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={() => setOpened(false)}
-                        >
+                        <button type="button" onClick={() => setOpened(false)}>
                             ×
                         </button>
                     </div>
@@ -174,13 +201,9 @@ function TransactionPreview({ transaction, loadDetails }) {
                             {type === "seller" ? (
                                 <>
                                     <h5>Chi tiết hàng hóa</h5>
-
                                     <div className="preview-items">
                                         {details.items.map((item, index) => (
-                                            <div
-                                                className="preview-item"
-                                                key={index}
-                                            >
+                                            <div className="preview-item" key={index}>
                                                 <div>
                                                     <strong>{item.name}</strong>
                                                     <small>
@@ -231,7 +254,8 @@ function TransactionPreview({ transaction, loadDetails }) {
                             </div>
                         </div>
                     )}
-                </div>
+                </div>,
+                document.body
             )}
         </span>
     );
