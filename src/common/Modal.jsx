@@ -14,7 +14,7 @@ function Modal({open, title, onClose, children, footer, width = "900px", bodyCla
     if (!modalRoot) return null;
 
     return createPortal(
-        <div className="modal-overlay" onClick={onClose}>
+        <div className="modal-overlay">
             <div className="app-modal" style={{ maxWidth:width, maxHeight: '80vh', overflow: 'auto' }} onClick={(e) => e.stopPropagation()}>
                 <div className="app-modal-header">
                     <h3>{title}</h3>
