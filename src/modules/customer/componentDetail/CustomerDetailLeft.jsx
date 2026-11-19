@@ -8,7 +8,6 @@ function SummaryCard({ title, value, tone = "neutral" }) {
 }
 
 function CustomerDetailLeft({ customer, customerDebt }) {
-    console.log("customerDebt: ", customerDebt);
     const formatMoney = (value) =>
         value === null || value === undefined
             ? "—"
