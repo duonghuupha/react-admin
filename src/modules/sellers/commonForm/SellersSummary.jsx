@@ -61,10 +61,6 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     return (
         <>
             <div className="seller-summary" style={{"fontSize": "16px"}}>
-                {/* Mã phiếu */}
-                <div className="mb-2">
-                    <FormField col="col-12" label="Số hóa đơn" name="code" value={formData.code} disabled required/>
-                </div>
                 {/* Khách hàng */}
                 <div className="mb-2">
                     <FormField
