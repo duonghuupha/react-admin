@@ -1,6 +1,9 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
+import {formatDateTime} from "../../../utils/dateUtils";
+import {formatMoney} from "../../../utils/settings";
+
 function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail, onDelete, onPageChange, onPageSizeChange}){
     const receiptsColumns = [
         {key: "_index", title: "#", width: "5%"},
@@ -22,13 +25,13 @@ function ReceiptsTable({data, loading, page, pageSize, total, keyword, onDetail,
                         {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="text-center">{item.code}</td>
-                    <td className="text-center">{item.date_receipt}</td>
+                    <td className="text-center">{formatDateTime(item.created_at)}</td>
                     <td>
                         {item.customer_name}<br/>
                         <small style={{"color": "gray"}}>{item.customer_phone} - {item.customer_address}</small>
                     </td>
-                    <td className="text-right">{item.total_amount.toLocaleString('vi-VN')}</td>
-                    <td className="text-center">{item.created_at}</td>
+                    <td className="text-right">{formatMoney(item.total_amount)}</td>
+                    <td className="text-center">{formatDateTime(item.created_at)}</td>
                     <td className="text-center">
                         <button className="btn btn-sm btn-danger" onClick={() => onDelete(item)}>
                             <i className="bi bi-trash"></i>

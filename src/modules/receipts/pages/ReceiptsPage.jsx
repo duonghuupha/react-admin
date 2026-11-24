@@ -10,6 +10,7 @@ import ReceiptsTable from "../components/ReceiptsTable";
 import ReceiptsMobileList from "../components/ReceiptsMobileList";
 import ReceiptsModal from "../components/ReceiptsModal";
 import ReceiptsConfirmDelete from "../components/ReceiptsConfirmDelete";
+import ReceiptsDetailModal from "../components/ReceiptsDetailModal";
 
 function ReceiptsPage(){
     const {
@@ -39,6 +40,7 @@ function ReceiptsPage(){
     const [modalOpen, setModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
+    const [modalOpenDetail, setModalOpenDetail] = useState(false);
 
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     useEffect(() => {
@@ -101,8 +103,8 @@ function ReceiptsPage(){
     }
 
     const handleDetail = (item) => {
-        //setSelectItem(item);
-        //setModalOpen(true);
+        setSelectItem(item);
+        setModalOpenDetail(true);
     }
 
     const handleDelete = async(item) => {
@@ -146,7 +148,7 @@ function ReceiptsPage(){
                             pageSize={pageSize}
                             total={total}
                             keyword={keyword}
-                            onDetail={setSelectItem}
+                            onDetail={handleDetail}
                             onDelete={handleDelete}
                             onPageChange={setPage}
                             onPageSizeChange={setPageSize}
@@ -181,6 +183,11 @@ function ReceiptsPage(){
                 item={selectItem}
                 onConfirm={handleConfirmDelete}
                 onCancel={() => setConfirmOpen(false)}
+            />
+            <ReceiptsDetailModal
+                open={modalOpenDetail}
+                item={selectItem}
+                OnClose={() => setModalOpenDetail(false)}
             />
         </div>
     );

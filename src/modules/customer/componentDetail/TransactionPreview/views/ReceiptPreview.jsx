@@ -6,7 +6,7 @@ function ReceiptPreview({ details }) {
             <div className="preview-info">
                 <div>
                     <label>Ngày giao dịch</label>
-                    <strong>{formatDateTime(details.date)}</strong>
+                    <strong>{formatDateTime(details.created_at)}</strong>
                 </div>
             </div>
             <div className="preview-receipt">
@@ -15,15 +15,18 @@ function ReceiptPreview({ details }) {
                     <strong>{formatMoney(details.amount)}</strong>
                 </div>
                 <div>
-                    <label>Hình thức thanh toán</label>
-                    <b>{details.method || "—"}</b>
+                    <label>Tiền mặt</label>
+                    <b>{formatMoney(details.cash_amount)}</b>
+                </div>
+                <div>
+                    <label>Chuyển khoản</label>
+                    <b>{formatMoney(details.bank_amount)}</b>
                 </div>
                 <div>
                     <label>Ghi chú</label>
                     <b>{details.note || "—"}</b>
                 </div>
             </div>
-            <div className="preview-demo-note">Dữ liệu minh họa</div>
         </div>
     );
 }

@@ -11,7 +11,7 @@ import useCustomerTransaction from "../../hooks/useCustomerTransaction";
 const previewCache = new Map();
 
 function TransactionPreview({ transaction, loadDetails }) {
-    const { fetchCustomerSeller } = useCustomerTransaction();
+    const { fetchCustomerSeller, receiptDetail, fetchReceiptDetail } = useCustomerTransaction();
     const [opened, setOpened] = useState(false);
     const [loading, setLoading] = useState(false);
     const [details, setDetails] = useState(null);
@@ -76,7 +76,48 @@ function TransactionPreview({ transaction, loadDetails }) {
                         : "Đã thanh toán"
                 };
             } else {
-                throw new Error("API chi tiết phiếu thu chưa được triển khai.");
+                const receiptId = transaction?.receipt_id ?? transaction?.id;
+
+                if (!receiptId) {
+                    throw new Error("Không tìm thấy ID phiếu thu");
+                }
+
+                // Gọi API chi tiết phiếu thu thông qua Hook
+                const apiReceipt = await fetchReceiptDetail(receiptId);
+
+                if (!apiReceipt) {
+                    throw new Error("Không lấy được thông tin phiếu thu");
+                }
+
+                // Chuẩn hóa dữ liệu API theo cấu trúc ReceiptPreview đang sử dụng
+                const receipt = Array.isArray(apiReceipt)
+                    ? apiReceipt[0] || {}
+                    : apiReceipt;
+
+                const cashAmount = Number(receipt.cash_amount || 0);
+                const bankAmount = Number(receipt.bank_amount || 0);
+
+                let method = receipt.payment_method || receipt.method || "";
+
+                if (!method) {
+                    if (cashAmount > 0 && bankAmount > 0) {
+                        method = "Tiền mặt + Chuyển khoản";
+                    } else if (cashAmount > 0) {
+                        method = "Tiền mặt";
+                    } else if (bankAmount > 0) {
+                        method = "Chuyển khoản";
+                    }
+                }
+
+                result = {
+                    ...receipt,
+                    code: receipt.code || transaction.code,
+                    date: receipt.date_receipt || receipt.created_at || transaction.created_at,
+                    customer: receipt.customer_name || transaction.customer_name || "—",
+                    amount: Number(receipt.total_amount || transaction.paid_amount || 0),
+                    method: method || "—",
+                    note: receipt.note || ""
+                };
             }
 
             previewCache.set(cacheKey, result);
