@@ -51,3 +51,12 @@ export const formatDateTime = (value, format = "H:i:s d-m-Y") => {
 
     return format.replace(/[HisdmY]/g, key => formats[key]);
 };
+
+
+export const formatDate = (value) => {
+    if (!value) return "—";
+    const parts = String(value).slice(0, 10).split("-");
+    return parts.length === 3
+        ? `${parts[2]}-${parts[1]}-${parts[0]}`
+        : value;
+};

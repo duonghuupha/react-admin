@@ -2,24 +2,13 @@ import Modal from "../../../common/Modal";
 import useReportSeller from "../hooks/usereportseller";
 import ReportSellerDetailTable from "./ReportSellerDetailTable";
 
+import {formatDate} from "../../../utils/dateUtils";
+import {formatMoney} from "../../../utils/settings";
+
 function ReportSellerDetailDialog ({open, onClose, header = {}}){
-
-    const {reportSellerDetail, detailLoading, detailPage, detailPageSize, detailTotal, selectedReportDate, setSelectedReportDate, } = useReportSeller();
-
-    const formatMoney = (value) => {
-        const amount = Number(value);
-        return Number.isFinite(amount) ? amount.toLocaleString("vi-VN") : "0";
-    };
-
-    const formatDate = (value) => {
-        if (!value) return "—";
-        const parts = String(value).slice(0, 10).split("-");
-        return parts.length === 3
-            ? `${parts[2]}-${parts[1]}-${parts[0]}`
-            : value;
-    };
-
-     return (
+    const {reportSellerDetail, detailLoading, detailPage, detailPageSize, detailTotal, setDetailPage, setDetailPageSize, setDetailTotal, setSelectedReportDate, } = useReportSeller();
+    console.log(reportSellerDetail); 
+    return (
         <Modal
             open={open}
             title={`CHI TIẾT HÓA ĐƠN BÁN HÀNG NGÀY :: ${formatDate(header.report_date) ?? ""}`}
@@ -75,13 +64,13 @@ function ReportSellerDetailDialog ({open, onClose, header = {}}){
             <div className="module-page">
                 <div className="module-table desktop-only">
                     <ReportSellerDetailTable
-                        data={header.invoices ?? []}
+                        data={reportSellerDetail}
                         loading={false}
-                        page={1}
-                        pageSize={10}
-                        total={header.invoice_count ?? 0}
-                        onPageChange={() => {}}
-                        onPageSizeChange={() => {}}
+                        page={detailPage}
+                        pageSize={detailPageSize}
+                        total={detailTotal}
+                        onPageChange={setDetailPage}
+                        onPageSizeChange={setDetailPageSize}
                     /> 
                 </div>
             </div>

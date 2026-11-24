@@ -26,7 +26,6 @@ function ReportSellerPage(){
     }, []);  
 
     const handleDetail = (item) => {
-        console.log("Detail item", item);
         setSelectedSeller(item);
         setModelOpen(true);
     }   

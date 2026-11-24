@@ -1,18 +1,8 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
-const formatMoney = (value) => {
-    const amount = Number(value);
-    return Number.isFinite(amount) ? amount.toLocaleString("vi-VN") : "0";
-};
-
-const formatDate = (value) => {
-    if (!value) return "—";
-    const parts = String(value).slice(0, 10).split("-");
-    return parts.length === 3
-        ? `${parts[2]}-${parts[1]}-${parts[0]}`
-        : value;
-};
+import {formatDate} from "../../../utils/dateUtils";
+import {formatMoney} from "../../../utils/settings";
 
 function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange, onViewDetail }) {
     const columns = [

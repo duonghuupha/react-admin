@@ -48,22 +48,15 @@ export default function useReportSeller(){
         }
     };
 
-    const fetchReportSellerDetail = useCallback(async (
-        date,
-        currentPage = 1,
-        currentPageSize = 20
-    ) => {
+    const fetchReportSellerDetail = useCallback(async (date, currentPage = 1, currentPageSize = 20) => {
         if (!date) return;
-
         try {
             setDetailLoading(true);
-
             const res = await getReportSellerDetailApi({
                 date,
                 page: currentPage,
                 limit: currentPageSize,
             });
-
             setReportSellerDetail(res.data?.rows || []);
             setDetailTotal(res.data?.pagination?.total || 0);
         } catch (error) {
@@ -111,6 +104,10 @@ export default function useReportSeller(){
         detailPage,
         detailPageSize,
         detailTotal,
+        setDetailPage,
+        setDetailPageSize,
+        setDetailTotal,
+        fetchReportSellerDetail,
         selectedReportDate,
         setSelectedReportDate,
     };

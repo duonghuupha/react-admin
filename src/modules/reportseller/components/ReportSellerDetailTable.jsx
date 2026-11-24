@@ -11,7 +11,7 @@ function ReportSellerDetailTable({data, loading, page, pageSize, total, keyword,
         {key: "discount_amount", title: "Giảm giá", width: "10%"},
         {key: "final_amount", title: "Tổng tiền sau giảm", width: "10%"}
     ];
-
+    
     return (
         <DataTable
             columns={productColumns}
