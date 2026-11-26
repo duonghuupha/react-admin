@@ -1,7 +1,7 @@
 import DataTable from "../../../common/DataTable";
 import Pagination from "../../../common/Pagination";
 
-function ReportSellerDetailTable({data, loading, page, pageSize, total, keyword, onPageChange, onPageSizeChange}){
+function ReportSellerDetailTable({data, loading, page, pageSize, total, onPageChange, onPageSizeChange}){
     const productColumns = [
         {key: "_index", title: "#", width: "5%"},
         {key: "code", title: "Mã hóa đơn", width: "15%"},
@@ -11,7 +11,7 @@ function ReportSellerDetailTable({data, loading, page, pageSize, total, keyword,
         {key: "discount_amount", title: "Giảm giá", width: "10%"},
         {key: "final_amount", title: "Tổng tiền sau giảm", width: "10%"}
     ];
-    
+
     return (
         <DataTable
             columns={productColumns}

@@ -1,13 +1,10 @@
 import Modal from "../../../common/Modal";
-import useReportSeller from "../hooks/usereportseller";
 import ReportSellerDetailTable from "./ReportSellerDetailTable";
 
 import {formatDate} from "../../../utils/dateUtils";
 import {formatMoney} from "../../../utils/settings";
 
-function ReportSellerDetailDialog ({open, onClose, header = {}}){
-    const {reportSellerDetail, detailLoading, detailPage, detailPageSize, detailTotal, setDetailPage, setDetailPageSize, setDetailTotal, setSelectedReportDate, } = useReportSeller();
-    console.log(reportSellerDetail); 
+function ReportSellerDetailDialog ({open, data, loading, page, pageSize, total, onPageChange, onPageSizeChange, onClose, header = {}}){
     return (
         <Modal
             open={open}
@@ -64,13 +61,13 @@ function ReportSellerDetailDialog ({open, onClose, header = {}}){
             <div className="module-page">
                 <div className="module-table desktop-only">
                     <ReportSellerDetailTable
-                        data={reportSellerDetail}
-                        loading={false}
-                        page={detailPage}
-                        pageSize={detailPageSize}
-                        total={detailTotal}
-                        onPageChange={setDetailPage}
-                        onPageSizeChange={setDetailPageSize}
+                        data={data}
+                        loading={loading}
+                        page={page}
+                        pageSize={pageSize}
+                        total={total}
+                        onPageChange={onPageChange}
+                        onPageSizeChange={onPageSizeChange}
                     /> 
                 </div>
             </div>

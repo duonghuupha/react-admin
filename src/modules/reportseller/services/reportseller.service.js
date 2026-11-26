@@ -20,7 +20,14 @@ export const getReportSellerApi = async (params) => {
 
 export const getReportSellerDetailApi = async (params) => {
     try{
-        const res = await axios.get("/reportsellers/byDate", { params });
+        const date = params.date;
+        const res = await axios.get(`/reportsellers/byDate/${encodeURIComponent(date)}`, 
+        { 
+            params: {
+                page: params.page,
+                limit: params.limit
+            }
+        });
         if(res.data.status !== "success") {
             throw new Error(res.data.message || "Không lấy được chi tiết báo cáo");
         }

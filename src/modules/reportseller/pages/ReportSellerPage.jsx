@@ -10,7 +10,26 @@ import ReportSellerDetailDialog from "../components/ReportSellerDetailDialog";
 //import SellersMobileList from "../components/SellersMobileList";
 
 function ReportSellerPage(){
-    const {reportSellers, loading, page, pageSize, total, setPage, setPageSize, setKeyword} = useReportSeller();
+    const {
+        reportSellers, 
+        loading, 
+        page, 
+        pageSize, 
+        total, 
+        setPage, 
+        setPageSize, 
+        setKeyword, 
+        reportSellerDetail, 
+        detailLoading,
+        detailPage,
+        detailPageSize,
+        detailTotal,
+        setDetailPage,
+        setDetailPageSize,
+        setDetailTotal,
+        fetchReportSellerDetail,
+        selectedReportDate,
+        setSelectedReportDate} = useReportSeller();
 
     // detect Mobile
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -28,6 +47,8 @@ function ReportSellerPage(){
     const handleDetail = (item) => {
         setSelectedSeller(item);
         setModelOpen(true);
+        setSelectedReportDate(item);
+        setDetailPage(1);
     }   
 
     return (
@@ -70,6 +91,13 @@ function ReportSellerPage(){
                 open={modelOpen}
                 onClose={() => setModelOpen(false)}
                 header={selectedSeller}
+                data={reportSellerDetail}
+                loading={detailLoading}
+                page={detailPage}
+                pageSize={detailPageSize}
+                total={detailTotal}
+                onPageChange={setDetailPage}
+                onPageSizeChange={setDetailPageSize}
             />
         </div>
     );
