@@ -1,4 +1,4 @@
-import {useEffect, useState, useRef} from "react";
+import {useEffect, useState, useRef, useMemo} from "react";
 import FormField from "../../../common/FormField";
 import {toDisplayDate, todayDisplay} from "../../../utils/dateUtils";
 import {RECEIPT_TYPES, RECEIPT_TYPE_OPTIONS} from "../../../utils/receipts/receiptTypes";
@@ -11,13 +11,22 @@ function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onS
     const [form, setForm] = useState(defaultForm);
     const {toast} = useToast();
 
-    const customerOptions = (comboCustomer || []).map(item => ({
-        value: item.id,
-        label: item.title || item.name,
-        phone: item.phone,
-        address: item.address
-    }));
+    const customerOptions = useMemo(() => {
+        return (comboCustomer || []).map(item => ({
+            value: item.id,
+            label: item.title || item.name,
+            phone: item.phone,
+            address: item.address
+        }));
+    }, [comboCustomer]);
+
     const debounceRef = useRef(null);
+
+    useEffect (() => {
+        return () => {
+            clearTimeout(debounceRef.current)
+        }
+    })
 
     const generateCode = () => {
         const now = new Date();
@@ -134,7 +143,7 @@ function ReceiptsForm({data, comboCustomer, customerDebt, fetchCustomerDebt, onS
                             clearTimeout(debounceRef.current);
                             debounceRef.current = setTimeout(() => {
                                 onSearch(value); // Gọi API
-                            }, 300);
+                            }, 200);
                         }
                     }}
                 />            </div>

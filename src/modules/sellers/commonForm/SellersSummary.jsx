@@ -13,21 +13,21 @@ function SellersSummary({ products, comboCustomer, customerDebt, formData, onSea
     const {toast} = useToast();
 
     const customerOptions = useMemo(() => {
-            return (comboCustomer || []).map(item => ({
-                value: item.id,
-                label: item.title || item.name,
-                phone: item.phone,
-                address: item.address
-            }));
-        }, [comboCustomer]);
-    
-        const debounceRef = useRef(null);
-    
-        useEffect (() => {
-            return () => {
-                clearTimeout(debounceRef.current)
-            }
-        })
+        return (comboCustomer || []).map(item => ({
+            value: item.id,
+            label: item.title || item.name,
+            phone: item.phone,
+            address: item.address
+        }));
+    }, [comboCustomer]);
+
+    const debounceRef = useRef(null);
+
+    useEffect (() => {
+        return () => {
+            clearTimeout(debounceRef.current)
+        }
+    })
 
     const summary = calculateSummary({products, discount: formData.discount});
     const payment = calculatePayment({finalTotal: summary.finalTotal, cash_amount: formData.cash_amount, bank_amount: formData.bank_amount});
