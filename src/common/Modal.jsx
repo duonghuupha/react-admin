@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
-function Modal({open, title, onClose, children, footer, width = "900px", bodyClassName = ""}){
+function Modal({open, title, onClose, children, footer, height, width = "900px", bodyClassName = ""}){
     useEffect(() => {
         if(!open) return;
         const onEsc = (e) => e.key === 'Escape' && onClose();
@@ -15,7 +15,7 @@ function Modal({open, title, onClose, children, footer, width = "900px", bodyCla
 
     return createPortal(
         <div className="modal-overlay">
-            <div className="app-modal" style={{ maxWidth:width, maxHeight: '80vh', overflow: 'auto' }} onClick={(e) => e.stopPropagation()}>
+            <div className="app-modal" style={{ maxWidth:width, height: height, maxHeight: height === "auto" ? "80vh" : height, overflow: 'auto' }} onClick={(e) => e.stopPropagation()}>
                 <div className="app-modal-header">
                     <h3>{title}</h3>
                     <button className="app-modal-close" onClick={onClose}>
