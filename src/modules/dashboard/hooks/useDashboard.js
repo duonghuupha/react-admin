@@ -1,62 +1,52 @@
 import { useEffect, useState } from "react";
-import { getCustomerApi, createCustomerApi, updateCustomerApi, deleteCustomerApi } from "../services/customer.service";
+import { getDashboardApi } from "../services/dashboard.service";
 
-export default function useDashboard(){
-    const [dashboard, setDashboard] = useState([]);
+export default function useDashboard() {
+    const [dashboard, setDashboard] = useState({
+        summary: {},
+        latest_orders: [],
+    });
+
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
-    //pagination
-    const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(20);
-    const [total, setTotal] = useState(0);
-
-    //search
-    const [keyword, setKeyword] = useState('');
-
-    //reload trigger
+    // Trigger tải lại dữ liệu
     const [reloadKey, setReloadKey] = useState(0);
 
-    //Fetch customer
-    const fetchCuctomer = async () => {
-        try{
+    // Lấy dữ liệu Dashboard
+    const fetchDashboard = async () => {
+        try {
             setLoading(true);
-            const res = await getCustomerApi({
-                page,
-                limit: pageSize,
-                search: {
-                    name: keyword
-                },
+            setError("");
+            const res = await getDashboardApi();
+            // Dữ liệu trả về từ API
+            const data = res.data || {};
+            setDashboard({
+                summary: data.summary || {},
+                latest_orders: data.latest_orders || [],
             });
-            setCustomer(res.data.rows || []);
-            setTotal(res.data.pagination.total || 0);
-        }catch(err){
-            console.error("fetchCustomer error: ", err);
-        }finally{
+        } catch (err) {
+            console.error("fetchDashboard error:", err);
+            setError(err.message || "Không thể tải dữ liệu Dashboard");
+        } finally {
             setLoading(false);
         }
     };
-
+    // Tải lại dữ liệu
     const reload = () => {
-        setReloadKey((k) => k + 1);
+        setReloadKey((key) => key + 1);
     };
-
+    
     useEffect(() => {
-        fetchCuctomer();
-    }, [page, pageSize, keyword, reloadKey]);
+        fetchDashboard();
+    }, [reloadKey]);
 
     return {
-        customer,
+        dashboard,
+        summary: dashboard.summary,
+        latest_orders: dashboard.latest_orders,
         loading,
-        page,
-        pageSize,
-        total,
-        keyword,
-        setPage,
-        setPageSize,
-        setKeyword,
+        error,
         reload,
-        createCustomerApi,
-        updateCustomerApi,
-        deleteCustomerApi
     };
 }
