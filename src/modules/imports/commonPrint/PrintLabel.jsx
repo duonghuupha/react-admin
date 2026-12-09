@@ -1,33 +1,40 @@
+
+import { createPortal } from "react-dom";
 import ProductLabel from "./ProductLabel";
 
-function PrintLabel ({products, labelConfig}) {
-    return (
-        <div className="print-label-area" style={{
-            paddingTop:
-                `${labelConfig.marginTop}mm`,
+function PrintLabel({ products, labelConfig }) {
+    if (typeof document === "undefined") return null;
 
-            paddingLeft:
-                `${labelConfig.marginLeft}mm`,
+    const labels = products.flatMap(item => {
+        const quantity = Math.max(
+            0,
+            Number(item.labelQuantity) || 0
+        );
 
-            columnGap:
-                `${labelConfig.gap}mm`,
+        return Array.from({ length: quantity }, (_, index) => ({
+            ...item,
+            labelKey: `${item.id}-${index}`
+        }));
+    });
 
-            rowGap:
-                `${labelConfig.gap}mm`,
-        }}>
-            {products.map(item => {
-                const quantity = Number(item.labelQuantity) || 0;
-                return Array.from({length: quantity}).map(
-                    (_, index) => (
-                        <ProductLabel
-                            key={`${item.id}-${index}`}
-                            product={item}
-                            config={labelConfig}
-                        />
-                    )
-                );
-            })}
-        </div>
+    return createPortal(
+        <div
+            className="print-label-area"
+            style={{
+                paddingTop: `${labelConfig.marginTop}mm`,
+                paddingLeft: `${labelConfig.marginLeft}mm`,
+                "--label-gap": `${labelConfig.gap}mm`
+            }}
+        >
+            {labels.map(item => (
+                <ProductLabel
+                    key={item.labelKey}
+                    product={item}
+                    config={labelConfig}
+                />
+            ))}
+        </div>,
+        document.body
     );
 }
 
