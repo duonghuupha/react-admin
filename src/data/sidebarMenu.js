@@ -105,10 +105,10 @@ const sidebarMenu = [
                 permission: "report.seller"
             },
             {
-                key: "report-revenue",
+                key: "report-receipt",
                 title: "Thu",
-                path: "/report-revenue",
-                permission: "report.revenue"
+                path: "/report-receipt",
+                permission: "report.expenditure"
             },
             {
                 key: "report-expenditure",

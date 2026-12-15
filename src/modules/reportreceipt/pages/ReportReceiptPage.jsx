@@ -1,8 +1,8 @@
-import "../reportseller.css";
+import "../reportreceipt.css";
 
 import { useState, useEffect } from "react";
 
-import useReportSeller from "../hooks/usereportseller";
+import useReportSeller from "../hooks/usereportreceipt";
 
 import ReportSellerFilter from "../components/ReportSellerFilter";
 import ReportSellerTable from  "../components/ReportSellerTable";
