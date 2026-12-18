@@ -1,7 +1,8 @@
+import {todayYear} from "../utils/dateUtils";
 function Footer(){
     return (
         <footer className="footer-fixed">
-            © 2026 Your Company
+            © {todayYear()} Ivyvet Center
         </footer>
     );
 }

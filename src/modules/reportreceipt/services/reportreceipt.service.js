@@ -7,7 +7,7 @@ import axios from "../../../api/axios";
  */
 export const getReportReceiptApi = async (params) => {
     try{
-        const res = await axios.get("/reportreceipt", { params });
+        const res = await axios.get("/reportreceipts", { params });
         if(res.data.status !== "success") {
             throw new Error(res.data.message || "Không lấy được danh sách báo cáo");
         }
@@ -18,10 +18,10 @@ export const getReportReceiptApi = async (params) => {
     }
 };
 
-export const getReportSellerDetailApi = async (params) => {
+export const getReportReceiptDetailApi = async (params) => {
     try{
         const date = params.date;
-        const res = await axios.get(`/reportsellers/byDate/${encodeURIComponent(date)}`, 
+        const res = await axios.get(`/reportreceipts/byDate/${encodeURIComponent(date)}`, 
         { 
             params: {
                 page: params.page,

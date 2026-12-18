@@ -9,7 +9,7 @@ const INITIAL_FORM = {
     date_end: "",
 };
 
-function ReportSellerFilter({ onSearch, isMobile = false }) {
+function ReportReceiptFilter({ onSearch, isMobile = false }) {
     const [form, setForm] = useState(INITIAL_FORM);
     const [show, setShow] = useState(false);
 
@@ -95,4 +95,4 @@ function ReportSellerFilter({ onSearch, isMobile = false }) {
     );
 }
 
-export default ReportSellerFilter;
+export default ReportReceiptFilter;

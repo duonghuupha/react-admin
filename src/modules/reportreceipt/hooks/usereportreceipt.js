@@ -1,8 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import {
-    getReportReceiptApi,
-    getReportSellerDetailApi
-} from "../services/reportreceipt.service";
+import {getReportReceiptApi, getReportReceiptDetailApi} from "../services/reportreceipt.service";
 
 export default function useReportReceipt() {
     const [reportReceipts, setReportReceipts] = useState([]);
@@ -31,7 +28,6 @@ export default function useReportReceipt() {
     const fetchReportReceipts = async () => {
         try {
             setLoading(true);
-
             const res = await getReportReceiptApi({
                 page,
                 limit: pageSize,
@@ -42,10 +38,8 @@ export default function useReportReceipt() {
                     date_end: keyword.date_end
                 },
             });
-
             setReportReceipts(res.data.rows || []);
             setTotal(res.data.pagination.total || 0);
-
         } catch (err) {
             console.error("fetchReportReceipts error: ", err);
         } finally {
@@ -57,25 +51,19 @@ export default function useReportReceipt() {
     const fetchReportReceiptDetail = useCallback(
         async (date, currentPage = 1, currentPageSize = 20) => {
             if (!date) return;
-
             try {
                 setDetailLoading(true);
-
                 const res = await getReportSellerDetailApi({
                     date,
                     page: currentPage,
                     limit: currentPageSize,
                 });
-
                 setReportReceiptDetail(res.data?.rows || []);
                 setDetailTotal(res.data?.pagination?.total || 0);
-
             } catch (error) {
                 console.error("fetchReportReceiptDetail error:", error);
-
                 setReportReceiptDetail([]);
                 setDetailTotal(0);
-
             } finally {
                 setDetailLoading(false);
             }
@@ -91,13 +79,11 @@ export default function useReportReceipt() {
     // Theo dõi ngày được chọn và phân trang chi tiết
     useEffect(() => {
         if (!selectedReportDate?.report_date) return;
-
         fetchReportReceiptDetail(
             selectedReportDate.report_date,
             detailPage,
             detailPageSize
         );
-
     }, [
         selectedReportDate,
         detailPage,
@@ -108,7 +94,6 @@ export default function useReportReceipt() {
     return {
         reportReceipts,
         loading,
-
         // Pagination
         page,
         setPage,

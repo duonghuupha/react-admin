@@ -22,10 +22,19 @@ export const todayDisplay = () => {
     return `${day}/${month}/${year}`;
 };
 
+export const todayYear = () => {
+    const today = new Date();
+
+    //const day = String(today.getDate()).padStart(2, "0");
+    //const month = String(today.getMonth() + 1).padStart(2, "0");
+    const year = today.getFullYear();
+
+    return `${year}`;
+};
+
 export const todayDatabase = () => {
     return new Date().toISOString().slice(0, 10);
 };
-
 
 /**
  * Format ngày giờ dùng chung toàn hệ thống

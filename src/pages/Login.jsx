@@ -55,7 +55,7 @@ function Login() {
                         <i className="bi bi-lightning-charge-fill"></i>
                     </div>
                     <div className="logo-text">
-                        <span className="logo-bold">Admin</span>Panel
+                        <span className="logo-bold">IVYVET</span>Center
                     </div>
                 </div>
 

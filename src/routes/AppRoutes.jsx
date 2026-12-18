@@ -19,6 +19,7 @@ import examinationRoutes from "../modules/examination/examination.routes";
 import servicesRoutes from "../modules/services/services.routes";
 import supplierRoutes from "../modules/supplier/supplier.routes";
 import reportsellerRoutes from "../modules/reportseller/reportseller.routes";
+import reportreceiptRoutes from "../modules/reportreceipt/reportreceipt.routes";
 
 function AppRoutes() {
     return (
@@ -80,6 +81,10 @@ function AppRoutes() {
                 {reportsellerRoutes.map((routes, index) => (
                     <Route key={index} path={routes.path} element={routes.element}/>
                 ))} 
+
+                {reportreceiptRoutes.map((routes, index) => (
+                    <Route key={index} path={routes.path} element={routes.element}/>
+                ))}
 
                 <Route path="403" element={<Forbidden />} />
             </Route>

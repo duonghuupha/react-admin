@@ -4,14 +4,14 @@ import Pagination from "../../../common/Pagination";
 import {formatDate} from "../../../utils/dateUtils";
 import {formatMoney} from "../../../utils/settings";
 
-function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange, onViewDetail }) {
+function ReportReceiptTable({ data = [], loading, page, pageSize, total, onPageChange, onPageSizeChange, onViewDetail }) {
     const columns = [
         { key: "_index", title: "#", width: "5%" },
         { key: "report_date", title: "Ngày bán", width: "15%" },
-        { key: "invoice_count", title: "Số hóa đơn", width: "12%" },
-        { key: "total_amount", title: "Tổng tiền hàng", width: "20%" },
-        { key: "discount_amount", title: "Tổng giảm giá", width: "16%" },
-        { key: "final_amount", title: "Doanh thu sau giảm", width: "20%" },
+        { key: "transaction_count", title: "Số giao dịch", width: "12%" },
+        { key: "receipt_amount", title: "Tổng tiền phiếu thu", width: "20%" },
+        { key: "seller_amount", title: "Tổng tiền thu bán hàng", width: "20%" },
+        { key: "total_amount", title: "Tổng tiền thu trong ngày", width: "20%" }
     ];
 
     return (
@@ -28,10 +28,10 @@ function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageCh
                         </span>
                         
                     </td>
-                    <td className="text-center">{item.invoice_count ?? "—"}</td>
+                    <td className="text-center">{item.transaction_count ?? "—"}</td>
+                    <td className="text-right">{formatMoney(item.receipt_amount)}</td>
+                    <td className="text-right">{formatMoney(item.seller_amount)}</td>
                     <td className="text-right">{formatMoney(item.total_amount)}</td>
-                    <td className="text-right">{formatMoney(item.discount_amount)}</td>
-                    <td className="text-right">{formatMoney(item.final_amount)}</td>
                 </>
             )}
             pagination={
@@ -47,4 +47,4 @@ function ReportSellerTable({ data = [], loading, page, pageSize, total, onPageCh
     );
 }
 
-export default ReportSellerTable;
+export default ReportReceiptTable;

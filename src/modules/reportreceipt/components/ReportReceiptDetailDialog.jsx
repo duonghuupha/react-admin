@@ -1,10 +1,10 @@
 import Modal from "../../../common/Modal";
-import ReportSellerDetailTable from "./ReportSellerDetailTable";
+import ReportReceiptDetailTable from "./ReportReceiptDetailTable";
 
 import {formatDate} from "../../../utils/dateUtils";
 import {formatMoney} from "../../../utils/settings";
 
-function ReportSellerDetailDialog ({open, data, loading, page, pageSize, total, onPageChange, onPageSizeChange, onClose, header = {}}){
+function ReportReceiptDetailDialog ({open, data, loading, page, pageSize, total, onPageChange, onPageSizeChange, onClose, header = {}}){
     return (
         <Modal
             open={open}
@@ -78,9 +78,9 @@ function ReportSellerDetailDialog ({open, data, loading, page, pageSize, total, 
                         </div>
                     </div>
                 </div>
-                <div className="module-page report-seller-detail-page">
-                    <div className="module-table desktop-only report-seller-detail-table-area">
-                        <ReportSellerDetailTable
+                <div className="module-page report-receipt-detail-page">
+                    <div className="module-table desktop-only report-receipt-detail-table-area">
+                        <ReportReceiptDetailTable
                             data={data}
                             loading={loading}
                             page={page}
@@ -96,4 +96,4 @@ function ReportSellerDetailDialog ({open, data, loading, page, pageSize, total, 
      );
 }
 
-export default ReportSellerDetailDialog;
+export default ReportReceiptDetailDialog;

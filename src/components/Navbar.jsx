@@ -30,24 +30,19 @@ function Navbar({onToggleSidebar}){
     return (
         <header className="navbar-fixed">
             <div className="navbar-inner">
-                
                 <div className="navbar-left">
-
                     <button className="sidebar-toggle open" onClick={onToggleSidebar}>
                         <i className="bi bi-border-width"></i>
                     </button>
-
                     <img
                         src="\vite.svg"
                         alt="Logo"
                         className="navbar-logo"
                     />
-                    <span className="navbar-title">Admin System</span>
+                    <span className="navbar-title">IVYVET Center</span>
                 </div>
-
                 <div className="navbar-right">
                     {/*<ThemeToggle/>*/}
-
                     <div className="navbar-notify" onClick={() => setNotifyOpen(!notifyOpen)} ref={notifyRef}>
                         <button className="navbar-icon">
                             <i className="bi bi-bell"></i>
@@ -57,7 +52,6 @@ function Navbar({onToggleSidebar}){
                             <div className="dropdown-header">
                                 Thông báo mới
                             </div>
-
                             <div className="notify-list">
                                 <div className="notify-item">
                                     <i className="bi bi-info-circle"></i>
@@ -72,13 +66,11 @@ function Navbar({onToggleSidebar}){
                                     <span>Thông báo số 3</span>
                                 </div>
                             </div>
-
                             <div className="dropdown-footer">
                                 <a href="#">Xem thêm</a>
                             </div>
                         </div>
                     </div>
-
                     <div className="navbar-user dropdown-hover">
                         <img
                             src="\vite.svg"
@@ -102,7 +94,6 @@ function Navbar({onToggleSidebar}){
                         </div>
                     </div>
                 </div>
-
             </div>
         </header>
     );

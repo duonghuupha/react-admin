@@ -2,24 +2,27 @@ import "../reportreceipt.css";
 
 import { useState, useEffect } from "react";
 
-import useReportSeller from "../hooks/usereportreceipt";
+import useReportReceipt from "../hooks/usereportreceipt";
 
-import ReportSellerFilter from "../components/ReportSellerFilter";
-import ReportSellerTable from  "../components/ReportSellerTable";
-import ReportSellerDetailDialog from "../components/ReportSellerDetailDialog";
+import ReportReceiptFilter from "../components/ReportReceiptFilter";
+import ReportReceiptTable from  "../components/ReportReceiptTable";
+import ReportReceiptDetailDialog from "../components/ReportReceiptDetailDialog";
 //import SellersMobileList from "../components/SellersMobileList";
 
-function ReportSellerPage(){
+function ReportReceiptPage(){
     const {
-        reportSellers, 
-        loading, 
-        page, 
-        pageSize, 
-        total, 
-        setPage, 
-        setPageSize, 
-        setKeyword, 
-        reportSellerDetail, 
+        reportReceipts,
+        loading,
+        page,
+        setPage,
+        pageSize,
+        setPageSize,
+        total,
+        keyword,
+        setKeyword,
+        reloadKey,
+        setReloadKey,
+        reportReceiptDetail,
         detailLoading,
         detailPage,
         detailPageSize,
@@ -27,9 +30,10 @@ function ReportSellerPage(){
         setDetailPage,
         setDetailPageSize,
         setDetailTotal,
-        fetchReportSellerDetail,
+        fetchReportReceiptDetail,
         selectedReportDate,
-        setSelectedReportDate} = useReportSeller();
+        setSelectedReportDate,
+    } = useReportReceipt();
 
     // detect Mobile
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -55,12 +59,12 @@ function ReportSellerPage(){
         <div className="module-page">
             <div className="row">
                 <div className="col-12 col-md-3">
-                    <ReportSellerFilter onSearch={setKeyword} isMobile={isMobile}/>
+                    <ReportReceiptFilter onSearch={setKeyword} isMobile={isMobile}/>
                 </div>
                 <div className="col-12 col-md-9">
                     <div className="module-table desktop-only">
-                        <ReportSellerTable
-                            data={reportSellers}
+                        <ReportReceiptTable
+                            data={reportReceipts}
                             loading={loading}
                             page={page}
                             pageSize={pageSize}
@@ -87,11 +91,11 @@ function ReportSellerPage(){
                     */}
                 </div>
             </div>
-            <ReportSellerDetailDialog
+            <ReportReceiptDetailDialog
                 open={modelOpen}
                 onClose={() => setModelOpen(false)}
                 header={selectedSeller}
-                data={reportSellerDetail}
+                data={reportReceiptDetail}
                 loading={detailLoading}
                 page={detailPage}
                 pageSize={detailPageSize}
@@ -103,4 +107,4 @@ function ReportSellerPage(){
     );
 }
 
-export default ReportSellerPage;
+export default ReportReceiptPage;
